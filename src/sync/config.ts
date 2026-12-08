@@ -1,9 +1,7 @@
 import { createApi, type SyncApi } from './api';
 
-// Публичные значения (можно в репозиторий). Пустой ключ — синхронизация выключена.
-export const SUPABASE_URL = 'https://ywdmxmfpfmynfuymqmfz.supabase.co';
-export const SUPABASE_ANON_KEY = '';
+// Адрес веб-приложения Google Apps Script (server/apps-script.gs) — публичный, без кода семьи.
+// Пустой адрес — синхронизация выключена.
+export const SYNC_URL = '';
 
-export const defaultApi: SyncApi | null = SUPABASE_ANON_KEY
-  ? createApi({ url: SUPABASE_URL, key: SUPABASE_ANON_KEY })
-  : null;
+export const defaultApi: SyncApi | null = SYNC_URL ? createApi({ url: SYNC_URL }) : null;
