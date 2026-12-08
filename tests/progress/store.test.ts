@@ -1,5 +1,5 @@
 import { clear } from 'idb-keyval';
-import { appendEvent, getEvents, type ReviewEvent } from '../../src/progress/store';
+import { appendEvent, getCursor, getEvents, getPending, markSynced, mergeEvents, setCursor, type ReviewEvent } from '../../src/progress/store';
 
 const ev = (over: Partial<ReviewEvent>): ReviewEvent => ({
   id: crypto.randomUUID(), profileId: 'semyon', itemId: 'w-thalassa', exercise: 'intro',
@@ -28,4 +28,30 @@ test('concurrent appends are all kept', async () => {
 
 test('empty profile has no events', async () => {
   expect(await getEvents('katherine')).toEqual([]);
+});
+
+describe('sync bookkeeping', () => {
+  it('everything local is pending until marked synced', async () => {
+    const a = ev({ id: 'a' }); const b = ev({ id: 'b', at: '2026-12-08T10:00:01.000Z' });
+    await appendEvent(a); await appendEvent(b);
+    expect((await getPending('semyon')).map((e) => e.id)).toEqual(['a', 'b']);
+    await markSynced('semyon', ['a']);
+    expect((await getPending('semyon')).map((e) => e.id)).toEqual(['b']);
+    expect(await getPending('katherine')).toEqual([]);
+  });
+
+  it('mergeEvents adds only unknown ids, keeps them synced, and returns the count', async () => {
+    await appendEvent(ev({ id: 'a' }));
+    const added = await mergeEvents('semyon', [ev({ id: 'a' }), ev({ id: 'c', at: '2026-12-08T09:00:00.000Z' })]);
+    expect(added).toBe(1);
+    expect((await getEvents('semyon')).map((e) => e.id)).toEqual(['c', 'a']);
+    expect((await getPending('semyon')).map((e) => e.id)).toEqual(['a']);
+  });
+
+  it('cursor is stored per profile', async () => {
+    expect(await getCursor('semyon')).toBeNull();
+    await setCursor('semyon', '2026-12-08T10:00:00.000Z');
+    expect(await getCursor('semyon')).toBe('2026-12-08T10:00:00.000Z');
+    expect(await getCursor('katherine')).toBeNull();
+  });
 });
