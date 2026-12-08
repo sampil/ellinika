@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0d5eaf"/>
+  <rect y="350" width="512" height="40" fill="#fff" opacity=".9"/>
+  <rect y="430" width="512" height="40" fill="#fff" opacity=".9"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="260" font-weight="700" fill="#fff">Ελ</text>
+</svg>
