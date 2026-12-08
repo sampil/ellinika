@@ -37,13 +37,11 @@ function insertAt<T>(xs: T[], i: number, x: T): void {
   xs.splice(i, 0, x);
 }
 
-export function buildSession(input: SessionInput): Exercise[] {
-  const { items, states, events, now, hasVoice, rng } = input;
+function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
+  const { items, states, events, now } = input;
   const size = input.size ?? 12;
   const newPerDay = input.newPerDay ?? 8;
   const live = items.filter((i) => !i.retired);
-  const opts = { hasVoice, rng };
-
   const due = live
     .filter((i) => {
       const s = states.get(i.id);
@@ -51,6 +49,22 @@ export function buildSession(input: SessionInput): Exercise[] {
     })
     .sort((a, b) => states.get(a.id)!.card.due.getTime() - states.get(b.id)!.card.due.getTime())
     .slice(0, size);
+  const newBudget = Math.max(0, Math.min(newPerDay - introducedToday(events, now), size - due.length));
+  const fresh = live.filter((i) => !states.has(i.id)).slice(0, newBudget);
+  return { live, due, fresh };
+}
+
+/** Numbers for the home screen: due reviews, new items today, learned (level ≥ 2). */
+export function todayCounts(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
+  const { due, fresh } = plan(input);
+  const learned = input.items.filter((i) => !i.retired && (input.states.get(i.id)?.level ?? 0) >= 2).length;
+  return { due: due.length, fresh: fresh.length, learned };
+}
+
+export function buildSession(input: SessionInput): Exercise[] {
+  const { states, hasVoice, rng } = input;
+  const { live, due, fresh } = plan(input);
+  const opts = { hasVoice, rng };
 
   const reviews = withPairs(
     due.map((i) => makeExercise(i, states.get(i.id)!.level, live, opts)),
@@ -58,8 +72,6 @@ export function buildSession(input: SessionInput): Exercise[] {
   );
   const seq = shuffle(reviews, rng);
 
-  const newBudget = Math.max(0, Math.min(newPerDay - introducedToday(events, now), size - due.length));
-  const fresh = live.filter((i) => !states.has(i.id)).slice(0, newBudget);
   for (const item of fresh) {
     const introPos = Math.floor(rng() * (seq.length + 1));
     insertAt(seq, introPos, makeExercise(item, 0, live, opts));
