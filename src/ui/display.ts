@@ -6,5 +6,6 @@ export function elWithArticle(item: Item): string {
 }
 
 export function ruOf(item: Item): string {
-  return item.ru.join(', ');
+  // «отлично!, супер!» reads badly: exclamations and questions are joined with a slash
+  return item.ru.join(item.ru.some((r) => /[!?]$/.test(r)) ? ' / ' : ', ');
 }

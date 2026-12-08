@@ -102,7 +102,7 @@ export function App({ content, api = defaultApi }: AppProps) {
   return (
     <>
       <header className="header">
-        <span className="who">{PROFILES.find((p) => p.id === profile)?.name}</span>
+        <span className="who greek" lang="el">Ελληνικά</span>
         <button className="ghost" onClick={() => pick(null)}>Сменить</button>
       </header>
       <Home

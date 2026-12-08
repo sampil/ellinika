@@ -5,6 +5,15 @@ import { buildSession, todayCounts } from '../session/session';
 import type { Exercise } from '../session/exercises';
 import { itemsOfTopic, RECENT_TOPIC, recentItems, topicProgress } from '../session/topics';
 import { useProgress } from './useProgress';
+import { PROFILES } from '../profiles/profiles';
+
+/** Greek greeting for the time of day, with its Russian meaning. */
+export function greeting(hour: number): { el: string; ru: string } {
+  if (hour >= 4 && hour < 12) return { el: 'Καλημέρα!', ru: 'Доброе утро' };
+  if (hour >= 12 && hour < 18) return { el: 'Γεια σου!', ru: 'Привет' };
+  if (hour >= 18 && hour < 23) return { el: 'Καλησπέρα!', ru: 'Добрый вечер' };
+  return { el: 'Καληνύχτα!', ru: 'Доброй ночи' };
+}
 
 export type View = { kind: 'home' } | { kind: 'topic'; topic: Topic } | { kind: 'words' };
 
@@ -40,8 +49,15 @@ export function Home({ profileId, items, lessons, topics, hasVoice, onStart, onO
     ...topics.map((t) => ({ topic: t, items: itemsOfTopic(t, items) })),
   ];
 
+  const hello = greeting(new Date().getHours());
+  const name = PROFILES.find((p) => p.id === profileId)?.name;
+
   return (
     <div className="screen">
+      <h1 className="hello">
+        <span className="greek" lang="el">{hello.el}</span>
+        <span className="hello-ru">{hello.ru}{name ? `, ${name}` : ''}</span>
+      </h1>
       <div className="stats">
         <div className="stat" aria-label={`Повторить: ${counts.due}`}><b aria-hidden="true">{counts.due}</b><span aria-hidden="true">Повторить</span></div>
         <div className="stat" aria-label={`Новых: ${counts.fresh}`}><b aria-hidden="true">{counts.fresh}</b><span aria-hidden="true">Новых</span></div>
@@ -59,18 +75,19 @@ export function Home({ profileId, items, lessons, topics, hasVoice, onStart, onO
         {rows.map(({ topic, items: ti }) => {
           const p = topicProgress(ti, data.states);
           return (
-            <button key={topic.id} className="topic" onClick={() => onOpen({ kind: 'topic', topic })}>
-              <span className="topic-emoji" aria-hidden="true">{topic.emoji}</span>
+            <button key={topic.id} className={topic.id === RECENT_TOPIC.id ? 'topic recent' : 'topic'} onClick={() => onOpen({ kind: 'topic', topic })}>
+              <span className="ring" aria-hidden="true" style={{ '--p': Math.round((p.learned / Math.max(1, p.total)) * 100) } as React.CSSProperties}>
+                <span>{topic.emoji}</span>
+              </span>
               <span className="topic-title">{topic.title}</span>
-              <span className="topic-meta">{p.learned}/{p.total}</span>
-              <span className="bar" aria-hidden="true"><span style={{ width: `${(p.learned / Math.max(1, p.total)) * 100}%` }} /></span>
+              <span className="topic-meta">{p.learned} из {p.total}</span>
             </button>
           );
         })}
         <button className="topic" onClick={() => onOpen({ kind: 'words' })}>
-          <span className="topic-emoji" aria-hidden="true">📖</span>
+          <span className="ring" aria-hidden="true"><span>📖</span></span>
           <span className="topic-title">Все слова</span>
-          <span className="topic-meta">{items.length}</span>
+          <span className="topic-meta">{items.length} с поиском</span>
         </button>
       </div>
     </div>

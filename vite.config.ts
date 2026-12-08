@@ -8,6 +8,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // шрифты тоже в офлайн-кэш: приложение должно работать без сети
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         name: 'Ellinika',
@@ -17,8 +19,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/ellinika/',
         scope: '/ellinika/',
-        theme_color: '#0d5eaf',
-        background_color: '#111318',
+        theme_color: '#2459c9',
+        background_color: '#f1f3f0',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
