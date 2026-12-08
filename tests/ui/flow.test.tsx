@@ -21,7 +21,7 @@ beforeEach(async () => { await clear(); });
 
 test('pick a profile, start, fail the first check: the card follows, events go only to that profile', async () => {
   const user = userEvent.setup();
-  render(<App content={content} />);
+  render(<App content={content} api={null} />);
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
   expect(await screen.findByLabelText('Новых: 3')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Начать' }));
@@ -57,7 +57,7 @@ test('a check answered right on early material is stored as known, later materia
 
 test('switching profile returns to the picker', async () => {
   const user = userEvent.setup();
-  render(<App content={content} />);
+  render(<App content={content} api={null} />);
   await user.click(screen.getByRole('button', { name: 'Семён' }));
   await user.click(await screen.findByRole('button', { name: 'Сменить' }));
   expect(screen.getByText('Кто занимается?')).toBeInTheDocument();
@@ -65,7 +65,7 @@ test('switching profile returns to the picker', async () => {
 
 test('after a session, «Ещё занятие» starts the next one right away', async () => {
   const user = userEvent.setup();
-  render(<App content={{ items: [content.items[0]], lessons: content.lessons }} />);
+  render(<App content={{ items: [content.items[0]], lessons: content.lessons }} api={null} />);
   await user.click(screen.getByRole('button', { name: 'Семён' }));
   await user.click(await screen.findByRole('button', { name: 'Начать' }));
   await user.type(await screen.findByRole('textbox'), 'θάλασσα');
