@@ -6,6 +6,7 @@ import type { Exercise } from '../session/exercises';
 import { itemsOfTopic, RECENT_TOPIC, recentItems, topicProgress } from '../session/topics';
 import { useProgress } from './useProgress';
 import { PROFILES } from '../profiles/profiles';
+import { UpdateButton } from './UpdateButton';
 
 /** Greek greeting for the time of day, with its Russian meaning. */
 export function greeting(hour: number): { el: string; ru: string } {
@@ -90,6 +91,7 @@ export function Home({ profileId, items, lessons, topics, hasVoice, onStart, onO
           <span className="topic-meta">{items.length} с поиском</span>
         </button>
       </div>
+      <UpdateButton />
     </div>
   );
 }
