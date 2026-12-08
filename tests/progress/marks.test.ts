@@ -41,3 +41,17 @@ test('focused items come first in a session, even strong ones', () => {
   expect(ids).toContain('w-19');
   expect(ids).toContain('w-25');
 });
+
+test('«подтянуть» clears itself after 3 right answers in a row', () => {
+  const at = (m: number) => `2026-12-08T12:${String(m).padStart(2, '0')}:00.000Z`;
+  const focus = { ...event('w-a', 'focus', at(0)), exercise: 'manual' as const };
+  const ok = (m: number) => event('w-a', 'correct', at(m));
+  expect([...focusSet([focus, ok(1), ok(2)])]).toEqual(['w-a']);
+  expect([...focusSet([focus, ok(1), ok(2), event('w-a', 'known', at(3))])]).toEqual([]);
+  // a slip resets the count
+  expect([...focusSet([focus, ok(1), event('w-a', 'almost', at(2)), ok(3), ok(4)])]).toEqual(['w-a']);
+  // own «знаю» is not practice; answers before the mark do not count
+  const late = { ...focus, at: at(10) };
+  const know = { ...event('w-a', 'known', at(11)), exercise: 'manual' as const };
+  expect([...focusSet([ok(1), ok(2), ok(3), late, know, ok(12)])]).toEqual(['w-a']);
+});

@@ -13,12 +13,23 @@ export async function markItem(profileId: ProfileId, itemId: string, mark: Mark)
   });
 }
 
-/** Items marked «хочу подтянуть» (and not unmarked since). */
+/** Right answers in a row that take an item off «подтянуть» by themselves. */
+export const FOCUS_CLEAR_STREAK = 3;
+
+/**
+ * Items marked «хочу подтянуть» and not unmarked since — by hand, or by
+ * FOCUS_CLEAR_STREAK right answers in a row in exercises (own marks do not count).
+ */
 export function focusSet(events: ReviewEvent[]): Set<string> {
-  const set = new Set<string>();
+  const streak = new Map<string, number>();
   for (const e of [...events].sort((a, b) => a.at.localeCompare(b.at))) {
-    if (e.result === 'focus') set.add(e.itemId);
-    if (e.result === 'unfocus') set.delete(e.itemId);
+    if (e.result === 'focus') streak.set(e.itemId, 0);
+    else if (e.result === 'unfocus') streak.delete(e.itemId);
+    else if (streak.has(e.itemId) && e.exercise !== 'manual' && e.result !== 'intro') {
+      const n = e.result === 'correct' || e.result === 'known' ? streak.get(e.itemId)! + 1 : 0;
+      if (n >= FOCUS_CLEAR_STREAK) streak.delete(e.itemId);
+      else streak.set(e.itemId, n);
+    }
   }
-  return set;
+  return new Set(streak.keys());
 }
