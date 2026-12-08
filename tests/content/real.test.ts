@@ -16,6 +16,13 @@ describe('real content', () => {
   it('passes validation against the id lock', () => {
     expect(validate({ words, phrases, lessons, lock, topics } as never)).toEqual([]);
   });
+  it('every word has a short usage example in Greek with a Russian translation', () => {
+    for (const w of words as { id: string; retired?: boolean; example?: { el: string; ru: string } }[]) {
+      if (w.retired) continue;
+      expect(w.example?.el, w.id).toMatch(/[α-ωά-ώ]/i);
+      expect(w.example?.ru, w.id).toMatch(/[а-яё]/i);
+    }
+  });
   it('has at least 100 words', () => {
     expect(words.length).toBeGreaterThanOrEqual(100);
   });

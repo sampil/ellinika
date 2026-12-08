@@ -87,3 +87,10 @@ test('the article exercise says the word (without the article) when shown', () =
   render(<Article exercise={{ kind: 'article', item: thalassa }} onDone={() => {}} hasVoice />);
   expect(spoken()).toEqual(['θάλασσα']);
 });
+
+test('after an answer the feedback shows the word\'s usage example', () => {
+  const w = { ...thalassa, example: { el: 'Βλέπω τη θάλασσα.', ru: 'Я вижу море.' } };
+  render(<Feedback exercise={{ kind: 'type-el', item: w }} result="correct" hasVoice={false} onNext={() => {}} />);
+  expect(screen.getByText('Βλέπω τη θάλασσα.')).toBeInTheDocument();
+  expect(screen.getByText('Я вижу море.')).toBeInTheDocument();
+});

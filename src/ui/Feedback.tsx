@@ -21,6 +21,17 @@ const MARKS: { mark: Mark; label: string }[] = [
   { mark: 'focus', label: 'Подтянуть' },
 ];
 
+/** A short sentence showing how the word is used. */
+export function Example({ example, hasVoice }: { example: { el: string; ru: string }; hasVoice: boolean }) {
+  return (
+    <p className="example">
+      <span className="greek" lang="el">{example.el}</span>{' '}
+      {hasVoice && <SpeakButton text={example.el} />}
+      <span className="example-ru">{example.ru}</span>
+    </p>
+  );
+}
+
 export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) {
   const [marked, setMarked] = useState<Mark | null>(null);
   const item = 'item' in exercise ? exercise.item : null;
@@ -41,6 +52,7 @@ export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) 
           {hasVoice && <SpeakButton text={shown.el} />}
         </p>
       )}
+      {item && shown === item && item.type === 'word' && item.example && <Example example={item.example} hasVoice={hasVoice} />}
       {item && onMark && (
         <div className="mark-row">
           {MARKS.map(({ mark, label }) => (

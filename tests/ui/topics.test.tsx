@@ -10,7 +10,7 @@ import { noun, word } from '../fixtures';
 const items = [
   noun('w-thalassa', 'θάλασσα', 'море', 'η'),
   noun('w-spiti', 'σπίτι', 'дом', 'το'),
-  word('w-se', 'σε', 'в', { tags: ['предлоги'] }),
+  word('w-se', 'σε', 'в', { tags: ['предлоги'], example: { el: 'Μένω σε ένα μικρό σπίτι.', ru: 'Я живу в маленьком доме.' } }),
   word('w-apo', 'από', 'из', { tags: ['предлоги'] }),
   word('w-me', 'με', 'с', { tags: ['предлоги'] }),
 ];
@@ -76,4 +76,14 @@ test('after an answer, the word can be marked from the feedback panel', async ()
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
   await user.click(await screen.findByRole('button', { name: 'Подтянуть' }));
   await waitFor(async () => expect((await getEvents('semyon')).map((e) => e.result)).toEqual(['wrong', 'focus']));
+});
+
+test('tapping a word in the list shows its usage example', async () => {
+  const user = userEvent.setup();
+  render(<App content={content} api={null} />);
+  await user.click(await screen.findByRole('button', { name: /Предлоги/ }));
+  expect(screen.queryByText('Μένω σε ένα μικρό σπίτι.')).not.toBeInTheDocument();
+  await user.click(await screen.findByRole('button', { name: /σε/ }));
+  expect(screen.getByText('Μένω σε ένα μικρό σπίτι.')).toBeInTheDocument();
+  expect(screen.getByText('Я живу в маленьком доме.')).toBeInTheDocument();
 });

@@ -176,8 +176,13 @@ h2.greek { font-size: 2.2rem; line-height: 1.15; font-weight: 600; }
 .session .card { padding-top: 12px; }
 .label { color: var(--muted); margin: 0; font-size: 1rem; font-weight: 600; }
 .translation { font-size: 1.15rem; margin: 0; }
-.example { color: var(--muted); margin: 0; }
-.example .greek { color: var(--ink); }
+.example { color: var(--muted); margin: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 2px; }
+.example .greek { color: var(--ink); font-size: 1.1rem; font-style: italic; }
+.example-ru { flex-basis: 100%; font-size: 0.95rem; }
+.example .speak { width: 32px; height: 32px; font-size: 0.9rem; }
+.feedback .example { padding: 10px 12px; background: rgb(255 255 255 / 0.55); border-radius: 12px; }
+@media (prefers-color-scheme: dark) { .feedback .example { background: rgb(0 0 0 / 0.2); } }
+.words .example { padding: 0 6px 10px; }
 .emoji { font-size: 4rem; line-height: 1; text-align: center; padding: 6px 0; }
 .speak { font-size: 1.1rem; width: 40px; height: 40px; border-radius: 50%; background: var(--sea-soft);
   vertical-align: middle; display: inline-grid; place-items: center; }

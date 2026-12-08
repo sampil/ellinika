@@ -8,6 +8,7 @@ import { buildSession } from '../session/session';
 import { topicProgress } from '../session/topics';
 import { normalize, stripTonos } from '../text/greek';
 import { elWithArticle, ruOf } from './display';
+import { Example } from './Feedback';
 import { useProgress } from './useProgress';
 
 interface Props {
@@ -89,6 +90,7 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
                   {[1, 2, 3, 4].map((n) => <i key={n} className={n <= level ? 'dot on' : 'dot'} />)}
                 </span>
               </button>
+              {open === i.id && i.type === 'word' && i.example && <Example example={i.example} hasVoice={hasVoice} />}
               {open === i.id && (
                 <div className="mark-row">
                   <button className="chip good" onClick={() => mark(i.id, 'know')}>Знаю</button>
