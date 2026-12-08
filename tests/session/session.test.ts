@@ -7,25 +7,45 @@ const many = (n: number): Item[] =>
   Array.from({ length: n }, (_, i) => word(`w-x${i}`, `λέξη${'α'.repeat(i + 1)}`, `слово${i}`));
 const now = new Date('2026-12-08T12:00:00');
 
-test('new items: 8 intros, each followed later by a second exercise', () => {
-  const items = many(20);
+const lessonItems = (lessons: string[], per: number): Item[] =>
+  lessons.flatMap((l, li) => Array.from({ length: per }, (_, i) =>
+    word(`w-${l}-${i}`, `λέξη${'α'.repeat(li * per + i + 1)}`, `слово ${l} ${i}`, { lesson: l })));
+
+test('new items start with a knowledge check instead of a card, once each', () => {
+  const items = many(30);
   const s = buildSession({ items, states: new Map(), events: [], now, hasVoice: true, rng: seeded(2) });
-  const intros = s.filter((e) => e.kind === 'intro');
-  expect(intros).toHaveLength(8);
-  for (const intro of intros) {
-    if (intro.kind !== 'intro') continue;
-    const first = s.indexOf(intro);
-    const later = s.findIndex((e, i) => i > first && e.kind !== 'intro' && 'item' in e && e.item.id === intro.item.id);
-    expect(later).toBeGreaterThan(first);
+  expect(s).toHaveLength(12);
+  expect(s.every((e) => e.kind !== 'intro' && 'check' in e && e.check)).toBe(true);
+  const ids = s.map((e) => ('item' in e ? e.item.id : ''));
+  expect(new Set(ids).size).toBe(12);
+  expect([...ids].sort()).toEqual(items.slice(0, 12).map((i) => i.id).sort());
+});
+
+test('a failed check brings the card and a later exercise for the same item', () => {
+  const s = buildSession({ items: many(3), states: new Map(), events: [], now, hasVoice: true, rng: seeded(2) });
+  for (const e of s) {
+    if (!('check' in e) || !e.check) throw new Error('no check');
+    const [card, follow] = e.check.onFail;
+    expect(card.kind).toBe('intro');
+    expect(follow.kind).not.toBe('intro');
+    expect('item' in card && card.item.id).toBe('item' in e && e.item.id);
+    expect('item' in follow && follow.item.id).toBe('item' in e && e.item.id);
   }
 });
 
-test('no new items once 8 were introduced today', () => {
+test('the first half of the notebook counts as known when answered right', () => {
+  const items = lessonItems(['L01', 'L02', 'L03', 'L04'], 2);
+  const s = buildSession({ items, states: new Map(), events: [], now, hasVoice: true, rng: seeded(5) });
+  const easy = new Map(s.map((e) => ['item' in e ? e.item.lesson : '', 'check' in e && e.check?.easy]));
+  expect(Object.fromEntries(easy)).toEqual({ L01: true, L02: true, L03: false, L04: false });
+});
+
+test('no new items once the daily budget was used', () => {
   const items = many(20);
-  const events = items.slice(0, 8).map((it, i) => event(it.id, 'intro', `2026-12-08T09:0${i}:00`));
+  const events = items.slice(0, 8).map((it, i) => event(it.id, i % 2 ? 'intro' : 'known', `2026-12-08T09:0${i}:00`));
   const states = computeStates(events);
-  const s = buildSession({ items, states, events, now, hasVoice: true, rng: seeded(2) });
-  expect(s.filter((e) => e.kind === 'intro')).toHaveLength(0);
+  const s = buildSession({ items, states, events, now, hasVoice: true, rng: seeded(2), newPerDay: 8 });
+  expect(s.filter((e) => 'check' in e && e.check)).toHaveLength(0);
 });
 
 test('retired items never appear', () => {

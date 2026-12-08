@@ -33,4 +33,11 @@ test('rating mapping', () => {
   expect(ratingFor('correct')).toBe(Rating.Good);
   expect(ratingFor('almost')).toBe(Rating.Hard);
   expect(ratingFor('wrong')).toBe(Rating.Again);
+  expect(ratingFor('known')).toBe(Rating.Easy);
+});
+
+test('an item known from class skips learning and comes back in about two weeks', () => {
+  const s = computeStates([event('w-a', 'known', '2026-12-08T10:00:00Z')]).get('w-a')!;
+  expect(s.level).toBe(3);
+  expect(s.card.due.getTime() - Date.parse('2026-12-08T10:00:00Z')).toBeGreaterThan(7 * 864e5);
 });

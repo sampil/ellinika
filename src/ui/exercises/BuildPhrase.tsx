@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { tilesOf } from '../../session/exercises';
 import { checkTyped } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
@@ -8,7 +9,7 @@ export function BuildPhrase({ exercise, onDone }: ExerciseProps<'build-phrase'>)
   const [picked, setPicked] = useState<number[]>([]);
   const answer = picked.map((i) => tiles[i]).join(' ');
   const check = () => {
-    const r = checkTyped(answer, item.el);
+    const r = checkTyped(answer, tilesOf(item).join(' '));
     onDone([{ itemId: item.id, result: r === 'correct' ? 'correct' : 'wrong' }]);
   };
   return (

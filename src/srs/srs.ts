@@ -16,6 +16,8 @@ export function ratingFor(r: Result): Grade {
     case 'intro':
     case 'correct':
       return Rating.Good;
+    case 'known':
+      return Rating.Easy;
     case 'almost':
       return Rating.Hard;
     case 'wrong':

@@ -4,7 +4,8 @@ import type { ProfileId } from '../profiles/profiles';
 export type ExerciseKind =
   | 'intro' | 'choose-ru' | 'choose-el' | 'listen-choose' | 'pairs'
   | 'article' | 'build-phrase' | 'type-el';
-export type Result = 'intro' | 'correct' | 'almost' | 'wrong';
+/** known — answered a first-time check right on early material: already learned in class. */
+export type Result = 'intro' | 'known' | 'correct' | 'almost' | 'wrong';
 
 export interface ReviewEvent {
   id: string;

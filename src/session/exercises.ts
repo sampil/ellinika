@@ -1,13 +1,23 @@
 import type { Item, Phrase, Word } from '../content/types';
 import { normalize } from '../text/greek';
 
+/**
+ * First meeting with an item in the app: a quick test instead of a card, because most of the
+ * notebook was already studied in class. easy — counts as known (Easy) when answered right;
+ * onFail — the card and a later exercise, shown when the answer is wrong.
+ */
+export interface Check {
+  easy: boolean;
+  onFail: [Exercise, Exercise];
+}
+
 export type Exercise =
   | { kind: 'intro'; item: Item }
-  | { kind: 'choose-ru' | 'choose-el' | 'listen-choose'; item: Item; options: Item[] }
+  | { kind: 'choose-ru' | 'choose-el' | 'listen-choose'; item: Item; options: Item[]; check?: Check }
   | { kind: 'pairs'; items: Word[] }
-  | { kind: 'article'; item: Word }
-  | { kind: 'build-phrase'; item: Phrase; tiles: string[] }
-  | { kind: 'type-el'; item: Word };
+  | { kind: 'article'; item: Word; check?: Check }
+  | { kind: 'build-phrase'; item: Phrase; tiles: string[]; check?: Check }
+  | { kind: 'type-el'; item: Word; check?: Check };
 
 export interface ExerciseOpts {
   hasVoice: boolean;
@@ -25,8 +35,29 @@ export function shuffle<T>(xs: T[], rng: () => number): T[] {
 
 const pick = <T,>(xs: T[], rng: () => number): T => xs[Math.floor(rng() * xs.length)];
 
+const EDGE_PUNCT = /^[.,!;;?…«»"“”:·-]+|[.,!;;?…«»"“”:·-]+$/g;
+
+/** Answer tiles: words of the phrase without edge punctuation (ό,τι and απ' stay intact). */
 export function tilesOf(p: Phrase): string[] {
-  return p.tiles ?? p.el.split(/\s+/).filter(Boolean);
+  return (p.tiles ?? p.el.split(/\s+/)).map((t) => t.replace(EDGE_PUNCT, '')).filter(Boolean);
+}
+
+/** Answer tiles plus wrong ones: 3 extra for short phrases (≤3 tiles), 2 for longer. */
+function buildTiles(p: Phrase, pool: Item[], rng: () => number): string[] {
+  const answer = tilesOf(p);
+  const taken = new Set(answer.map(normalize));
+  const fromPhrases = pool.filter((i): i is Phrase => i.type === 'phrase' && i.id !== p.id && !i.retired).flatMap(tilesOf);
+  const fromWords = pool.filter((i) => i.type === 'word' && !i.retired && !/\s/.test(i.el)).map((i) => i.el);
+  const want = answer.length <= 3 ? 3 : 2;
+  const extra: string[] = [];
+  for (const t of [...shuffle(fromPhrases, rng), ...shuffle(fromWords, rng)]) {
+    const n = normalize(t);
+    if (taken.has(n)) continue;
+    taken.add(n);
+    extra.push(t);
+    if (extra.length === want) break;
+  }
+  return shuffle([...answer, ...extra], rng);
 }
 
 function distractors(item: Item, pool: Item[], rng: () => number): Item[] {
@@ -71,7 +102,7 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
     case 'type-el':
       return { kind, item: item as Word };
     case 'build-phrase':
-      return { kind, item: item as Phrase, tiles: shuffle(tilesOf(item as Phrase), opts.rng) };
+      return { kind, item: item as Phrase, tiles: buildTiles(item as Phrase, pool, opts.rng) };
     case 'choose-ru':
     case 'choose-el':
     case 'listen-choose': {
@@ -79,7 +110,7 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
       if (d.length < 3) {
         return item.type === 'word'
           ? { kind: 'type-el', item }
-          : { kind: 'build-phrase', item, tiles: shuffle(tilesOf(item), opts.rng) };
+          : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) };
       }
       return { kind, item, options: shuffle([item, ...d], opts.rng) };
     }

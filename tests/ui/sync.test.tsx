@@ -61,7 +61,8 @@ test('picking a profile syncs: progress from another device shows up, local prog
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
   expect(await screen.findByLabelText('Новых сегодня: 2')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Начать' }));
-  await user.click(await screen.findByRole('button', { name: 'Понятно!' }));
+  await user.type(await screen.findByRole('textbox'), 'λάθος');
+  await user.click(screen.getByRole('button', { name: 'Проверить' }));
   await user.click(screen.getByRole('button', { name: 'Закончить' }));
   await waitFor(() => expect(s.pushed).toHaveLength(1));
   expect(await getPending('katherine')).toEqual([]);

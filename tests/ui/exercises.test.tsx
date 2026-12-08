@@ -45,11 +45,20 @@ test('TypeGreek: article plus word is accepted', async () => {
 test('BuildPhrase: tiles in the right order report correct', async () => {
   const onDone = vi.fn();
   const p = phrase('p-ti-kaneis', 'Τι κάνεις;', 'Как дела?');
-  render(<BuildPhrase exercise={{ kind: 'build-phrase', item: p, tiles: ['κάνεις;', 'Τι'] }} onDone={onDone} />);
+  render(<BuildPhrase exercise={{ kind: 'build-phrase', item: p, tiles: ['κάνεις', 'σπίτι', 'Τι'] }} onDone={onDone} />);
   await userEvent.click(screen.getByRole('button', { name: 'Τι' }));
-  await userEvent.click(screen.getByRole('button', { name: 'κάνεις;' }));
+  await userEvent.click(screen.getByRole('button', { name: 'κάνεις' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
   expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-ti-kaneis', result: 'correct' }]);
+});
+
+test('BuildPhrase: an extra wrong tile makes the answer wrong', async () => {
+  const onDone = vi.fn();
+  const p = phrase('p-ti-kaneis', 'Τι κάνεις;', 'Как дела?');
+  render(<BuildPhrase exercise={{ kind: 'build-phrase', item: p, tiles: ['κάνεις', 'σπίτι', 'Τι'] }} onDone={onDone} />);
+  for (const t of ['Τι', 'κάνεις', 'σπίτι']) await userEvent.click(screen.getByRole('button', { name: t }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-ti-kaneis', result: 'wrong' }]);
 });
 
 test('Article: wrong article reports wrong', async () => {
@@ -68,4 +77,14 @@ test('Pairs: matching all on first try reports correct for each', async () => {
     await userEvent.click(screen.getByRole('button', { name: w.ru[0] }));
   }
   expect(onDone).toHaveBeenCalledWith(items.map((w) => ({ itemId: w.id, result: 'correct' })));
+});
+
+test('BuildPhrase: a phrase with a comma is built from punctuation-free tiles', async () => {
+  const onDone = vi.fn();
+  const p = phrase('p-kala', 'Καλά, ευχαριστώ!', 'Хорошо, спасибо!');
+  render(<BuildPhrase exercise={{ kind: 'build-phrase', item: p, tiles: ['ευχαριστώ', 'Καλά'] }} onDone={onDone} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Καλά' }));
+  await userEvent.click(screen.getByRole('button', { name: 'ευχαριστώ' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-kala', result: 'correct' }]);
 });

@@ -34,10 +34,12 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit }: Props)
   async function handleDone(results: ItemResult[]) {
     const deviceId = getDeviceId();
     const at = new Date().toISOString();
+    const check = 'check' in current.ex ? current.ex.check : undefined;
     for (const r of results) {
+      const result: Result = check?.easy && r.result === 'correct' ? 'known' : r.result;
       await appendEvent({
         id: crypto.randomUUID(), profileId, itemId: r.itemId, exercise: current.ex.kind,
-        result: r.result, at, deviceId,
+        result, at, deviceId,
       });
     }
     if (current.ex.kind === 'intro') {
@@ -46,7 +48,13 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit }: Props)
     }
     const res = worst(results);
     setScore((s) => ({ right: s.right + (res === 'wrong' ? 0 : 1), total: s.total + 1 }));
-    if (res === 'wrong' && !current.retry) setQueue((q) => [...q, { ex: current.ex, retry: true }]);
+    if (res === 'wrong' && check) {
+      // Не знал: сразу карточка, а закрепляющее задание — в конце занятия.
+      const [card, follow] = check.onFail;
+      setQueue((q) => [...q.slice(0, pos + 1), { ex: card, retry: true }, ...q.slice(pos + 1), { ex: follow, retry: true }]);
+    } else if (res === 'wrong' && !current.retry) {
+      setQueue((q) => [...q, { ex: current.ex, retry: true }]);
+    }
     setFeedback(res);
   }
 

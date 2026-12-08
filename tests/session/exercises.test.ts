@@ -1,5 +1,5 @@
-import { makeExercise } from '../../src/session/exercises';
-import { POOL, seeded, word } from '../fixtures';
+import { makeExercise, tilesOf } from '../../src/session/exercises';
+import { phrase, POOL, seeded, word } from '../fixtures';
 import type { Word } from '../../src/content/types';
 
 const thalassa = POOL[0] as Word;
@@ -42,5 +42,33 @@ test('level 0 is an intro; phrases at level 2 are tile building', () => {
   expect(makeExercise(thalassa, 0, POOL, { hasVoice: true, rng: seeded(1) }).kind).toBe('intro');
   const ex = makeExercise(POOL[10], 2, POOL, { hasVoice: true, rng: seeded(1) });
   expect(ex.kind).toBe('build-phrase');
-  if (ex.kind === 'build-phrase') expect([...ex.tiles].sort()).toEqual(['Τι', 'κάνεις;'].sort());
+  if (ex.kind === 'build-phrase') expect(ex.tiles).toEqual(expect.arrayContaining(['Τι', 'κάνεις']));
+});
+
+describe('build-phrase tiles', () => {
+  it('tiles drop edge punctuation but keep ό,τι and απ\'', () => {
+    expect(tilesOf(phrase('p-x', 'Καλά, ευχαριστώ!', 'x'))).toEqual(['Καλά', 'ευχαριστώ']);
+    expect(tilesOf(phrase('p-y', 'Κάνω ό,τι θέλω.', 'x'))).toEqual(['Κάνω', 'ό,τι', 'θέλω']);
+    expect(tilesOf(phrase('p-z', 'Μαθαίνεις απ\' έξω;', 'x'))).toEqual(['Μαθαίνεις', 'απ\'', 'έξω']);
+  });
+
+  it('a short phrase gets 3 extra wrong tiles that are not part of the answer', () => {
+    const p = POOL.find((i) => i.id === 'p-ti-kaneis')!;
+    for (let s = 1; s < 20; s++) {
+      const ex = makeExercise(p, 2, POOL, { hasVoice: true, rng: seeded(s) });
+      if (ex.kind !== 'build-phrase') throw new Error(ex.kind);
+      expect(ex.tiles).toHaveLength(5);
+      expect(ex.tiles).toEqual(expect.arrayContaining(['Τι', 'κάνεις']));
+      const extra = ex.tiles.filter((t) => t !== 'Τι' && t !== 'κάνεις');
+      expect(extra).toHaveLength(3);
+      expect(new Set(extra.map((t) => t.toLowerCase())).size).toBe(3);
+    }
+  });
+
+  it('a long phrase gets 2 extra tiles', () => {
+    const long = phrase('p-long', 'Το σπίτι είναι κοντά στο πάρκο.', 'x');
+    const ex = makeExercise(long, 2, [...POOL, long], { hasVoice: true, rng: seeded(4) });
+    if (ex.kind !== 'build-phrase') throw new Error(ex.kind);
+    expect(ex.tiles).toHaveLength(8);
+  });
 });

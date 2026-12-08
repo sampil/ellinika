@@ -1,7 +1,7 @@
 import type { Item, Word } from '../content/types';
 import type { ReviewEvent } from '../progress/store';
 import type { ItemState } from '../srs/srs';
-import { makeExercise, shuffle, type Exercise } from './exercises';
+import { makeExercise, shuffle, type Check, type Exercise } from './exercises';
 
 export interface SessionInput {
   items: Item[];
@@ -14,10 +14,22 @@ export interface SessionInput {
   newPerDay?: number;
 }
 
+/** Items met for the first time today (whatever the first exercise was). */
 export function introducedToday(events: ReviewEvent[], now: Date): number {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
-  return events.filter((e) => e.result === 'intro' && new Date(e.at) >= start).length;
+  const first = new Map<string, string>();
+  for (const e of events) {
+    const f = first.get(e.itemId);
+    if (!f || e.at < f) first.set(e.itemId, e.at);
+  }
+  return [...first.values()].filter((at) => new Date(at) >= start).length;
+}
+
+/** Lessons in notebook order (as items are sorted); the first half counts as well known. */
+function easyLessons(items: Item[]): Set<string> {
+  const order = [...new Set(items.map((i) => i.lesson))];
+  return new Set(order.slice(0, Math.ceil(order.length / 2)));
 }
 
 /** Replace 5 single exercises on level≥2 words with one matching-pairs exercise. */
@@ -40,7 +52,7 @@ function insertAt<T>(xs: T[], i: number, x: T): void {
 function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
   const { items, states, events, now } = input;
   const size = input.size ?? 12;
-  const newPerDay = input.newPerDay ?? 8;
+  const newPerDay = input.newPerDay ?? 20;
   const live = items.filter((i) => !i.retired);
   const due = live
     .filter((i) => {
@@ -72,11 +84,14 @@ export function buildSession(input: SessionInput): Exercise[] {
   );
   const seq = shuffle(reviews, rng);
 
+  const easy = easyLessons(input.items);
   for (const item of fresh) {
-    const introPos = Math.floor(rng() * (seq.length + 1));
-    insertAt(seq, introPos, makeExercise(item, 0, live, opts));
-    const followPos = introPos + 1 + Math.floor(rng() * (seq.length - introPos));
-    insertAt(seq, followPos, makeExercise(item, 1, live, opts));
+    const test = makeExercise(item, 1, live, opts) as Exercise & { check?: Check };
+    test.check = {
+      easy: easy.has(item.lesson),
+      onFail: [makeExercise(item, 0, live, opts), makeExercise(item, 1, live, opts)],
+    };
+    insertAt(seq, Math.floor(rng() * (seq.length + 1)), test);
   }
   return seq;
 }
