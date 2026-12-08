@@ -9,9 +9,9 @@ export function TypeGreek({ exercise, onDone }: ExerciseProps<'type-el'>) {
   const { item } = exercise;
   const [value, setValue] = useState('');
   const check = () => {
-    const a = checkTyped(value, item.el);
-    const b = checkTyped(value, elWithArticle(item));
-    onDone([{ itemId: item.id, result: RANK[a] >= RANK[b] ? a : b }]);
+    // a synonym fits the Russian prompt as well (καμιά φορά / μερικές φορές — «иногда»)
+    const results = [item.el, elWithArticle(item), ...(exercise.accept ?? [])].map((t) => checkTyped(value, t));
+    onDone([{ itemId: item.id, result: results.reduce((x, y) => (RANK[y] > RANK[x] ? y : x)) }]);
   };
   return (
     <form

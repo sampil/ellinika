@@ -1,6 +1,7 @@
 import type { Item, Word } from '../content/types';
 import type { ReviewEvent } from '../progress/store';
 import { focusSet } from '../progress/marks';
+import { closeMeaning } from './meaning';
 import { retrievability, type ItemState } from '../srs/srs';
 import { makeExercise, shuffle, type Check, type Exercise } from './exercises';
 
@@ -52,8 +53,15 @@ function withPairs(exs: Exercise[], states: Map<string, ItemState>): Exercise[] 
     (e) => PAIRABLE.has(e.kind) && 'item' in e && e.item.type === 'word' &&
       (states.get(e.item.id)?.level ?? 0) >= 2,
   );
-  if (eligible.length < 5) return exs;
-  const used = eligible.slice(0, 5);
+  // two words with the same meaning in one board could be matched either way
+  const used: Exercise[] = [];
+  for (const e of eligible) {
+    const it = (e as { item: Word }).item;
+    if (used.some((u) => closeMeaning((u as { item: Word }).item, it))) continue;
+    used.push(e);
+    if (used.length === 5) break;
+  }
+  if (used.length < 5) return exs;
   const pairs: Exercise = { kind: 'pairs', items: used.map((e) => ('item' in e ? e.item : null) as Word) };
   const rest = exs.filter((e) => !used.includes(e));
   return [pairs, ...rest];

@@ -45,6 +45,15 @@ test('TypeGreek: article plus word is accepted', async () => {
   expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
 });
 
+test('TypeGreek: a synonym that fits the prompt is right too', async () => {
+  const onDone = vi.fn();
+  const kamia = { ...thalassa, id: 'w-kamia', el: 'καμιά φορά', ru: ['иногда'], article: undefined, pos: 'adv' as const };
+  render(<TypeGreek exercise={{ kind: 'type-el', item: kamia, accept: ['μερικές φορές'] }} onDone={onDone} />);
+  await userEvent.type(screen.getByRole('textbox'), 'μερικές φορές');
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-kamia', result: 'correct' }]);
+});
+
 test('BuildPhrase: tiles in the right order report correct', async () => {
   const onDone = vi.fn();
   const p = phrase('p-ti-kaneis', 'Τι κάνεις;', 'Как дела?');

@@ -1,5 +1,6 @@
 import type { Item, Phrase, Word } from '../content/types';
 import { normalize, stripTonos } from '../text/greek';
+import { acceptedAnswers, closeMeaning, soundsAlike } from './meaning';
 
 /**
  * First meeting with an item in the app: a quick test instead of a card, because most of the
@@ -17,7 +18,8 @@ export type Exercise =
   | { kind: 'pairs'; items: Word[] }
   | { kind: 'article'; item: Word; check?: Check }
   | { kind: 'build-phrase'; item: Phrase; tiles: string[]; check?: Check }
-  | { kind: 'type-el'; item: Word; check?: Check }
+  /** accept — Greek of synonyms: the Russian prompt fits them too, so typing one is right. */
+  | { kind: 'type-el'; item: Word; check?: Check; accept?: string[] }
   /** Word with some letters hidden; bank = hidden letters + lookalikes. gaps index lettersOf(el). */
   | { kind: 'fill-letters'; item: Word; gaps: number[]; bank: string[] }
   /** Assemble the word from its shuffled letters plus 2 lookalikes. */
@@ -86,12 +88,14 @@ function distractors(item: Item, pool: Item[], rng: () => number, kind: Exercise
   const ok = pool.filter(
     (p) =>
       p.id !== item.id && p.type === item.type && !p.retired &&
-      normalize(p.el) !== el && !p.ru.some((r) => ru.has(r.toLowerCase())),
+      normalize(p.el) !== el && !p.ru.some((r) => ru.has(r.toLowerCase())) && !closeMeaning(p, item) &&
+      // by ear αυτή and αυτοί are the same word
+      !(kind === 'listen-choose' && soundsAlike(p.el, item.el)),
   );
   const ranked = ok.map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).map((x) => x.p);
   const chosen: Item[] = [];
   for (const p of ranked) {
-    if (chosen.some((c) => c.ru.some((r) => p.ru.includes(r)))) continue;
+    if (chosen.some((c) => closeMeaning(c, p) || (kind === 'listen-choose' && soundsAlike(c.el, p.el)))) continue;
     chosen.push(p);
     if (chosen.length === 3) break;
   }
@@ -217,6 +221,11 @@ function kindsFor(item: Item, level: number, hasVoice: boolean): Exercise['kind'
   }
 }
 
+function typeEl(item: Word, pool: Item[]): Exercise {
+  const accept = acceptedAnswers(item, pool);
+  return accept.length ? { kind: 'type-el', item, accept } : { kind: 'type-el', item };
+}
+
 export function makeExercise(item: Item, level: number, pool: Item[], opts: ExerciseOpts): Exercise {
   const kind = pick(kindsFor(item, level, opts.hasVoice), opts.rng);
   switch (kind) {
@@ -225,7 +234,7 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
     case 'article':
       return { kind, item: item as Word };
     case 'type-el':
-      return { kind, item: item as Word };
+      return typeEl(item as Word, pool);
     case 'fill-letters':
       return fillLetters(item as Word, opts.rng);
     case 'build-word':
@@ -241,7 +250,7 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
       const d = distractors(item, pool, opts.rng, kind);
       if (d.length < 3) {
         return item.type === 'word'
-          ? { kind: 'type-el', item }
+          ? typeEl(item, pool)
           : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) };
       }
       return { kind, item, options: shuffle([item, ...d], opts.rng) };
