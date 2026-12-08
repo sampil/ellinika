@@ -20,9 +20,9 @@ test('pick a profile, start, answer an intro: event goes only to that profile', 
   const user = userEvent.setup();
   render(<App content={content} />);
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
-  expect(await screen.findByText('Новых сегодня: 3')).toBeInTheDocument();
+  expect(await screen.findByLabelText('Новых сегодня: 3')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Начать' }));
-  await user.click(await screen.findByRole('button', { name: 'Запомнил!' }));
+  await user.click(await screen.findByRole('button', { name: 'Понятно!' }));
   await waitFor(async () => expect(await getEvents('katherine')).toHaveLength(1));
   expect(await getEvents('semyon')).toHaveLength(0);
 });

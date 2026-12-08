@@ -23,7 +23,7 @@ export function Intro({ exercise, onDone, hasVoice }: ExerciseProps<'intro'> & {
         </p>
       )}
       <button className="primary" onClick={() => onDone([{ itemId: item.id, result: 'intro' }])}>
-        Запомнил!
+        Понятно!
       </button>
     </div>
   );

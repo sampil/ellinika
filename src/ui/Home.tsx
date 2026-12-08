@@ -39,9 +39,9 @@ export function Home({ profileId, items, hasVoice, onStart }: Props) {
   return (
     <div className="screen">
       <div className="stats">
-        <div className="stat"><b>{counts.due}</b><span>Повторить: {counts.due}</span></div>
-        <div className="stat"><b>{counts.fresh}</b><span>Новых сегодня: {counts.fresh}</span></div>
-        <div className="stat"><b>{counts.learned}</b><span>Выучено: {counts.learned}</span></div>
+        <div className="stat" aria-label={`Повторить: ${counts.due}`}><b aria-hidden="true">{counts.due}</b><span aria-hidden="true">Повторить</span></div>
+        <div className="stat" aria-label={`Новых сегодня: ${counts.fresh}`}><b aria-hidden="true">{counts.fresh}</b><span aria-hidden="true">Новых сегодня</span></div>
+        <div className="stat" aria-label={`Выучено: ${counts.learned}`}><b aria-hidden="true">{counts.learned}</b><span aria-hidden="true">Выучено</span></div>
       </div>
       {nothing ? (
         <div className="done-today">
