@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+notebook/
+.DS_Store
+.superpowers/
+coverage/
