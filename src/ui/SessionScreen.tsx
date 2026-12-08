@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getDeviceId, type ProfileId } from '../profiles/profiles';
 import { appendEvent, type Result } from '../progress/store';
+import { markItem } from '../progress/marks';
 import type { Exercise } from '../session/exercises';
 import { Feedback } from './Feedback';
 import { Article } from './exercises/Article';
@@ -94,7 +95,10 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
         {ex.kind === 'build-phrase' && <BuildPhrase key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
         {ex.kind === 'type-el' && <TypeGreek key={key} exercise={ex} onDone={handleDone} />}
       </div>
-      {feedback && <Feedback exercise={ex} result={feedback} hasVoice={hasVoice} onNext={next} />}
+      {feedback && <Feedback
+          exercise={ex} result={feedback} hasVoice={hasVoice} onNext={next}
+          onMark={'item' in ex ? (m) => { void markItem(profileId, ex.item.id, m); } : undefined}
+        />}
     </div>
   );
 }

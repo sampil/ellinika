@@ -9,7 +9,7 @@ import { noun } from '../fixtures';
 
 const content = {
   items: [noun('w-thalassa', 'θάλασσα', 'море', 'η'), noun('w-spiti', 'σπίτι', 'дом', 'το'), noun('w-kipos', 'κήπος', 'сад', 'ο')],
-  lessons: [{ id: 'L01', title: 'Тест', pages: [] }],
+  lessons: [{ id: 'L01', title: 'Тест', added: '2026-12-08', pages: [] }],
 };
 
 function server(remote: ReviewEvent[] = []) {

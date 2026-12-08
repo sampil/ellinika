@@ -1,5 +1,6 @@
 import type { Item, Word } from '../content/types';
 import type { ReviewEvent } from '../progress/store';
+import { focusSet } from '../progress/marks';
 import { retrievability, type ItemState } from '../srs/srs';
 import { makeExercise, shuffle, type Check, type Exercise } from './exercises';
 
@@ -11,6 +12,8 @@ export interface SessionInput {
   hasVoice: boolean;
   rng: () => number;
   size?: number;
+  /** The whole notebook, for answer options and notebook order (when items is a topic). */
+  pool?: Item[];
 }
 
 /** Items answered this recently are not pulled in again as "weak" ones. */
@@ -58,12 +61,17 @@ function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
   const dueIds = new Set(due.map((i) => i.id));
 
   const lastSeen = new Map<string, number>();
-  for (const e of events) lastSeen.set(e.itemId, Math.max(lastSeen.get(e.itemId) ?? 0, Date.parse(e.at)));
+  for (const e of events) {
+    if (e.exercise === 'manual') continue; // own marks are not practice
+    lastSeen.set(e.itemId, Math.max(lastSeen.get(e.itemId) ?? 0, Date.parse(e.at)));
+  }
+  const focus = focusSet(events);
+  const focusFirst = (a: Item, b: Item) => Number(focus.has(b.id)) - Number(focus.has(a.id));
 
-  const freshAll = live.filter((i) => !states.has(i.id));
+  const freshAll = live.filter((i) => !states.has(i.id)).sort(focusFirst);
   const weakAll = live
     .filter((i) => states.has(i.id) && !dueIds.has(i.id) && now.getTime() - (lastSeen.get(i.id) ?? 0) > RECENT_MS)
-    .map((i) => ({ i, r: retrievability(states.get(i.id)!.card, now) }))
+    .map((i) => ({ i, r: retrievability(states.get(i.id)!.card, now) - (focus.has(i.id) ? 1 : 0) }))
     .sort((a, b) => a.r - b.r)
     .map((x) => x.i);
 
@@ -91,7 +99,8 @@ export function todayCounts(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
 
 export function buildSession(input: SessionInput): Exercise[] {
   const { states, hasVoice, rng } = input;
-  const { live, due, weak, fresh } = plan(input);
+  const { due, weak, fresh } = plan(input);
+  const live = (input.pool ?? input.items).filter((i) => !i.retired);
   const opts = { hasVoice, rng };
 
   const reviews = withPairs(
@@ -100,7 +109,7 @@ export function buildSession(input: SessionInput): Exercise[] {
   );
   const seq = shuffle(reviews, rng);
 
-  const easy = easyLessons(input.items);
+  const easy = easyLessons(input.pool ?? input.items);
   for (const item of fresh) {
     const test = makeExercise(item, 1, live, opts) as Exercise & { check?: Check };
     test.check = {

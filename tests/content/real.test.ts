@@ -3,10 +3,18 @@ import words from '../../content/items/words.json';
 import phrases from '../../content/items/phrases.json';
 import lessons from '../../content/lessons.json';
 import lock from '../../content/ids.lock.json';
+import topics from '../../content/topics.json';
 
 describe('real content', () => {
+  it('every topic has at least 3 items to practise', () => {
+    for (const t of topics as { id: string; tags?: string[]; pos?: string[] }[]) {
+      const n = [...words, ...phrases].filter((i) =>
+        i.tags.some((g) => t.tags?.includes(g)) || ('pos' in i && t.pos?.includes(i.pos as string))).length;
+      expect(n, t.id).toBeGreaterThanOrEqual(3);
+    }
+  });
   it('passes validation against the id lock', () => {
-    expect(validate({ words, phrases, lessons, lock } as never)).toEqual([]);
+    expect(validate({ words, phrases, lessons, lock, topics } as never)).toEqual([]);
   });
   it('has at least 100 words', () => {
     expect(words.length).toBeGreaterThanOrEqual(100);

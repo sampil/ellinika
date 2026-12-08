@@ -1,6 +1,6 @@
 import { validate } from '../../scripts/validate';
 
-const lessons = [{ id: 'L01', title: 'Приветствия', pages: ['IMG_4218'] }];
+const lessons = [{ id: 'L01', title: 'Приветствия', added: '2026-12-08', pages: ['IMG_4218'] }];
 const word = (over: Record<string, unknown> = {}) => ({
   id: 'w-thalassa', type: 'word', el: 'θάλασσα', article: 'η', pos: 'noun',
   ru: ['море'], tags: [], lesson: 'L01', ...over,
@@ -48,4 +48,24 @@ test('article on a non-noun is reported', () => {
 test('id not matching the pattern is reported', () => {
   expect(run([word({ id: 'Thalassa' })]).join('\n')).toContain('Thalassa');
   expect(run([], [phrase({ id: 'w-ti-kaneis' })]).join('\n')).toContain('w-ti-kaneis');
+});
+
+test('a lesson needs the date it was added (YYYY-MM-DD)', () => {
+  const bad = [{ id: 'L01', title: 'x', pages: [] }, { id: 'L02', title: 'y', added: '8.12.2026', pages: [] }];
+  const errs = validate({ words: [], phrases: [], lessons: bad, lock: [] }).join('\n');
+  expect(errs).toContain('L01: added must be YYYY-MM-DD');
+  expect(errs).toContain('L02: added must be YYYY-MM-DD');
+});
+
+test('topics: unique ids, need a title and match at least one item', () => {
+  const topics = [
+    { id: 'sea', title: 'Море', emoji: '🌊', tags: ['море'] },
+    { id: 'sea', title: 'Дубль', emoji: '🌊', pos: ['noun'] },
+    { id: 'empty', title: 'Пусто', emoji: '∅', tags: ['нет-такого'] },
+    { id: 'notitle', emoji: '?', pos: ['noun'] },
+  ];
+  const errs = validate({ words: [word({ tags: ['море'] })], phrases: [], lessons, lock: [], topics }).join('\n');
+  expect(errs).toContain('duplicate topic sea');
+  expect(errs).toContain('topic empty matches no items');
+  expect(errs).toContain('invalid topic "notitle"');
 });

@@ -60,18 +60,31 @@ function buildTiles(p: Phrase, pool: Item[], rng: () => number): string[] {
   return shuffle([...answer, ...extra], rng);
 }
 
-function distractors(item: Item, pool: Item[], rng: () => number): Item[] {
+/**
+ * Wrong options that look like real alternatives: same topic (tag), same part of speech,
+ * same lesson and similar length of the text shown on the button. A little randomness keeps
+ * options from repeating, but never lets a clearly different one win over similar ones.
+ */
+function distractors(item: Item, pool: Item[], rng: () => number, kind: Exercise['kind']): Item[] {
   const ru = new Set(item.ru.map((r) => r.toLowerCase()));
   const el = normalize(item.el);
+  const shown = (i: Item) => (kind === 'choose-ru' ? i.ru[0] : i.el).length;
+  const len = shown(item);
+  const tags = new Set(item.tags);
+  const score = (p: Item) =>
+    (p.tags.some((t) => tags.has(t)) ? 3 : 0) +
+    (item.type === 'word' && p.type === 'word' && p.pos === item.pos ? 2 : 0) +
+    (p.lesson === item.lesson ? 1 : 0) +
+    3 * (1 - Math.min(1, Math.abs(shown(p) - len) / Math.max(shown(p), len))) +
+    rng() * 0.75;
   const ok = pool.filter(
     (p) =>
       p.id !== item.id && p.type === item.type && !p.retired &&
       normalize(p.el) !== el && !p.ru.some((r) => ru.has(r.toLowerCase())),
   );
-  const samePos = item.type === 'word' ? ok.filter((p) => (p as Word).pos === item.pos) : [];
-  const rest = ok.filter((p) => !samePos.includes(p));
+  const ranked = ok.map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).map((x) => x.p);
   const chosen: Item[] = [];
-  for (const p of [...shuffle(samePos, rng), ...shuffle(rest, rng)]) {
+  for (const p of ranked) {
     if (chosen.some((c) => c.ru.some((r) => p.ru.includes(r)))) continue;
     chosen.push(p);
     if (chosen.length === 3) break;
@@ -106,7 +119,7 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
     case 'choose-ru':
     case 'choose-el':
     case 'listen-choose': {
-      const d = distractors(item, pool, opts.rng);
+      const d = distractors(item, pool, opts.rng, kind);
       if (d.length < 3) {
         return item.type === 'word'
           ? { kind: 'type-el', item }

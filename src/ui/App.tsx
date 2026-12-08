@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { hasGreekVoice } from '../audio/speak';
 import { loadContent } from '../content/load';
-import type { Item, Lesson } from '../content/types';
+import type { Item, Lesson, Topic } from '../content/types';
 import { getCurrentProfile, PROFILES, setCurrentProfile, type ProfileId } from '../profiles/profiles';
 import type { Exercise } from '../session/exercises';
-import { Home } from './Home';
+import { Home, type View } from './Home';
+import { WordsScreen } from './WordsScreen';
+import { itemsOfTopic, RECENT_TOPIC, recentItems } from '../session/topics';
 import { ProfilePicker } from './ProfilePicker';
 import { SessionScreen } from './SessionScreen';
 import { FamilyCode } from './FamilyCode';
@@ -14,13 +16,14 @@ import { defaultApi } from '../sync/config';
 import { syncProfile } from '../sync/sync';
 
 interface AppProps {
-  content?: { items: Item[]; lessons: Lesson[] };
+  content?: { items: Item[]; lessons: Lesson[]; topics?: Topic[] };
   /** null — синхронизация выключена. */
   api?: SyncApi | null;
 }
 
 export function App({ content, api = defaultApi }: AppProps) {
-  const { items } = useMemo(() => content ?? loadContent(), [content]);
+  const { items, lessons, topics = [] } = useMemo(() => content ?? loadContent(), [content]);
+  const [view, setView] = useState<View>({ kind: 'home' });
   const [profile, setProfile] = useState<ProfileId | null>(getCurrentProfile);
   const [session, setSession] = useState<Exercise[] | null>(null);
   const [hasVoice, setHasVoice] = useState(false);
@@ -59,6 +62,7 @@ export function App({ content, api = defaultApi }: AppProps) {
     setCurrentProfile(id);
     setProfile(id);
     setSession(null);
+    setView({ kind: 'home' });
   };
 
   if (api && !code) return <FamilyCode api={api} onDone={() => setCode(getFamilyCode())} />;
@@ -75,14 +79,36 @@ export function App({ content, api = defaultApi }: AppProps) {
     );
   }
 
+  const onStart = (ex: Exercise[]) => { setAutoStart(false); setSession(ex); };
+  const home = () => { setAutoStart(false); setView({ kind: 'home' }); };
+
+  if (view.kind !== 'home') {
+    const topicItems =
+      view.kind === 'words' ? items.filter((i) => !i.retired)
+      : view.topic.id === RECENT_TOPIC.id ? recentItems(items, lessons)
+      : itemsOfTopic(view.topic, items);
+    return (
+      <WordsScreen
+        key={`${profile}:${homeVersion}:${view.kind === 'topic' ? view.topic.id : 'words'}`}
+        profileId={profile} items={topicItems} pool={items} hasVoice={hasVoice}
+        title={view.kind === 'words' ? 'Все слова' : view.topic.title}
+        emoji={view.kind === 'words' ? '📖' : view.topic.emoji}
+        search={view.kind === 'words'} autoStart={autoStart}
+        onBack={home} onStart={onStart}
+      />
+    );
+  }
+
   return (
     <>
       <header className="header">
         <span className="who">{PROFILES.find((p) => p.id === profile)?.name}</span>
         <button className="ghost" onClick={() => pick(null)}>Сменить</button>
       </header>
-      <Home key={`${profile}:${homeVersion}`} profileId={profile} items={items} hasVoice={hasVoice} autoStart={autoStart}
-        onStart={(ex) => { setAutoStart(false); setSession(ex); }} />
+      <Home
+        key={`${profile}:${homeVersion}`} profileId={profile} items={items} lessons={lessons} topics={topics}
+        hasVoice={hasVoice} autoStart={autoStart} onStart={onStart} onOpen={setView}
+      />
     </>
   );
 }

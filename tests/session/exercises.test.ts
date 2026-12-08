@@ -72,3 +72,30 @@ describe('build-phrase tiles', () => {
     expect(ex.tiles).toHaveLength(8);
   });
 });
+
+describe('similar options', () => {
+  const short = [phrase('p-s1', 'Γεια σου!', 'Привет!'), phrase('p-s2', 'Ευχαριστώ!', 'Спасибо!'), phrase('p-s3', 'Καληνύχτα!', 'Доброй ночи!')];
+  const long = [1, 2, 3, 4, 5].map((n) => phrase(`p-l${n}`, `Μια πολύ μεγάλη πρόταση ${n}`, `Очень длинное предложение про что-то совсем другое номер ${n}`));
+  const target = phrase('p-t', 'Τι κάνεις;', 'Как дела?');
+
+  it('translation options have a similar length', () => {
+    for (let s = 1; s < 30; s++) {
+      const ex = makeExercise(target, 1, [target, ...long, ...short], { hasVoice: true, rng: seeded(s) });
+      if (ex.kind !== 'choose-ru') throw new Error(ex.kind);
+      expect(ex.options.map((o) => o.id).sort()).toEqual(['p-s1', 'p-s2', 'p-s3', 'p-t']);
+    }
+  });
+
+  it('a number gets numbers as options, not random words', () => {
+    const num = (id: string, el: string, ru: string) => word(id, el, ru, { tags: ['числа'] });
+    const pool = [
+      num('w-dyo', 'δύο', 'два'), num('w-tria', 'τρία', 'три'), num('w-pente', 'πέντε', 'пять'), num('w-exi', 'έξι', 'шесть'),
+      ...POOL.filter((i) => i.type === 'word'),
+    ];
+    for (let s = 1; s < 30; s++) {
+      const ex = makeExercise(pool[0], 1, pool, { hasVoice: true, rng: seeded(s) });
+      if (ex.kind !== 'choose-ru' && ex.kind !== 'choose-el') throw new Error(ex.kind);
+      expect(ex.options.every((o) => o.tags.includes('числа'))).toBe(true);
+    }
+  });
+});

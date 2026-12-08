@@ -13,9 +13,10 @@ export interface ValidateInput {
   phrases: unknown;
   lessons: unknown;
   lock: string[];
+  topics?: unknown;
 }
 
-export function validate({ words, phrases, lessons, lock }: ValidateInput): string[] {
+export function validate({ words, phrases, lessons, lock, topics = [] }: ValidateInput): string[] {
   const errors: string[] = [];
   if (!Array.isArray(words)) return ['words.json must be an array'];
   if (!Array.isArray(phrases)) return ['phrases.json must be an array'];
@@ -28,6 +29,7 @@ export function validate({ words, phrases, lessons, lock }: ValidateInput): stri
       continue;
     }
     if (lessonIds.has(l.id)) errors.push(`duplicate lesson ${l.id}`);
+    if (typeof l.added !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(l.added)) errors.push(`${l.id}: added must be YYYY-MM-DD`);
     lessonIds.add(l.id);
   }
 
@@ -65,6 +67,24 @@ export function validate({ words, phrases, lessons, lock }: ValidateInput): stri
   for (const w of words as Rec[]) check(w, 'word');
   for (const p of phrases as Rec[]) check(p, 'phrase');
 
+  if (!Array.isArray(topics)) errors.push('topics.json must be an array');
+  else {
+    const topicIds = new Set<string>();
+    const all = [...(words as Rec[]), ...(phrases as Rec[])];
+    for (const t of topics as Rec[]) {
+      const tags = (t.tags ?? []) as unknown[];
+      const pos = (t.pos ?? []) as unknown[];
+      if (typeof t.id !== 'string' || typeof t.title !== 'string' || !Array.isArray(tags) || !Array.isArray(pos)) {
+        errors.push(`invalid topic ${JSON.stringify(t.id)}`);
+        continue;
+      }
+      if (topicIds.has(t.id)) errors.push(`duplicate topic ${t.id}`);
+      topicIds.add(t.id);
+      const hits = all.filter((i) => (i.tags as string[]).some((g) => tags.includes(g)) || pos.includes(i.pos));
+      if (!hits.length) errors.push(`topic ${t.id} matches no items`);
+    }
+  }
+
   for (const id of lock) {
     if (!seen.has(id)) errors.push(`missing locked id ${id} (use retired: true)`);
   }
@@ -77,8 +97,9 @@ function main() {
   const words = read('content/items/words.json');
   const phrases = read('content/items/phrases.json');
   const lessons = read('content/lessons.json');
+  const topics = read('content/topics.json');
   const lock: string[] = read('content/ids.lock.json');
-  const errors = validate({ words, phrases, lessons, lock });
+  const errors = validate({ words, phrases, lessons, lock, topics });
   if (errors.length) {
     for (const e of errors) console.error('✗', e);
     console.error(`${errors.length} error(s)`);

@@ -15,7 +15,7 @@ create table public.review_log (
   profile_id text not null references public.profiles (id),
   item_id text not null,
   exercise_type text not null,
-  result text not null check (result in ('intro', 'known', 'correct', 'almost', 'wrong')),
+  result text not null check (result in ('intro', 'known', 'correct', 'almost', 'wrong', 'focus', 'unfocus')),
   reviewed_at timestamptz not null,
   device_id text not null,
   received_at timestamptz not null default now()
