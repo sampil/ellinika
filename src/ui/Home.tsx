@@ -64,11 +64,6 @@ export function Home({ profileId, items, lessons, topics, hasVoice, onStart, onO
         <div className="stat" aria-label={`Новых: ${counts.fresh}`}><b aria-hidden="true">{counts.fresh}</b><span aria-hidden="true">Новых</span></div>
         <div className="stat" aria-label={`Выучено: ${counts.learned}`}><b aria-hidden="true">{counts.learned}</b><span aria-hidden="true">Выучено</span></div>
       </div>
-      <p className="hint-line">
-        {counts.due > 0
-          ? 'Сначала повторим то, что пора, потом новое и слабые места.'
-          : 'Повторять пока нечего — занимаемся новым и слабыми местами, сколько хочется.'}
-      </p>
       <button className="primary big" onClick={start}>Начать</button>
 
       <h2 className="section">Темы</h2>
