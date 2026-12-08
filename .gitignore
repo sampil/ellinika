@@ -5,3 +5,4 @@ notebook/
 .DS_Store
 .superpowers/
 coverage/
+*.tsbuildinfo
