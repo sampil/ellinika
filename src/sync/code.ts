@@ -1,6 +1,6 @@
 const CODE_KEY = 'ellinika:family-code';
 
-export const normalizeCode = (s: string) => s.trim().toUpperCase().replace(/\s+/g, '');
+export const normalizeCode = (s: string) => s.trim().toUpperCase().replace(/[\s\-‐-—]+/g, '');
 
 export function getFamilyCode(): string | null {
   return localStorage.getItem(CODE_KEY);
