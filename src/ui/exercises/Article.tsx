@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { speak } from '../../audio/speak';
 import type { Article as Art } from '../../content/types';
 import { ruOf } from '../display';
@@ -7,6 +7,10 @@ import type { ExerciseProps } from '../types';
 export function Article({ exercise, onDone, hasVoice = false }: ExerciseProps<'article'>) {
   const { item } = exercise;
   const [picked, setPicked] = useState<Art | null>(null);
+  // the word alone gives no hint about its article
+  useEffect(() => {
+    if (hasVoice) speak(item.el);
+  }, [item.el, hasVoice]);
   const choose = (a: Art) => {
     if (picked) return;
     setPicked(a);

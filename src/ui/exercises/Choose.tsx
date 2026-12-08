@@ -18,9 +18,10 @@ export function Choose({ exercise, onDone, hasVoice = false }: Props) {
   };
   const stateOf = (o: typeof item) =>
     !picked ? '' : `${o.id === picked ? 'picked' : ''} ${o.id === item.id ? 'right' : o.id === picked ? 'wrong' : ''}`;
+  // the Greek prompt is said aloud when shown; «Выбери по-гречески» stays silent: that would be the answer
   useEffect(() => {
-    if (kind === 'listen-choose') speak(item.el);
-  }, [kind, item.el]);
+    if (kind === 'listen-choose' || (kind === 'choose-ru' && hasVoice)) speak(item.el);
+  }, [kind, item.el, hasVoice]);
 
   const label = (o: typeof item) => (kind === 'choose-ru' ? o.ru[0] : elWithArticle(o));
   return (

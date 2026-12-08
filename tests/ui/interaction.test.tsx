@@ -23,7 +23,7 @@ test('choosing a Greek option says it aloud', async () => {
 test('choosing a translation says the Greek word aloud', async () => {
   render(<Choose exercise={{ kind: 'choose-ru', item: thalassa, options }} onDone={() => {}} hasVoice />);
   await userEvent.click(screen.getByRole('button', { name: 'дом' }));
-  expect(spoken()).toEqual(['θάλασσα']);
+  expect(spoken().at(-1)).toBe('θάλασσα');
 });
 
 test('no Greek voice: nothing is said', async () => {
@@ -58,7 +58,7 @@ test('tapping a tile says it aloud', async () => {
 test('picking an article says article and word', async () => {
   render(<Article exercise={{ kind: 'article', item: thalassa }} onDone={() => {}} hasVoice />);
   await userEvent.click(screen.getByRole('button', { name: 'το' }));
-  expect(spoken()).toEqual(['το θάλασσα']);
+  expect(spoken().at(-1)).toBe('το θάλασσα');
   expect(screen.getByRole('button', { name: 'το' })).toHaveClass('picked', 'wrong');
   expect(screen.getByRole('button', { name: 'η' })).toHaveClass('right');
 });
@@ -66,4 +66,24 @@ test('picking an article says article and word', async () => {
 test('feedback says the right Greek aloud, after what was already said', () => {
   render(<Feedback exercise={{ kind: 'type-el', item: thalassa }} result="wrong" hasVoice onNext={() => {}} />);
   expect(vi.mocked(speak)).toHaveBeenCalledWith('θάλασσα', { queue: true });
+});
+
+test('«Как переводится?» says the Greek word as soon as it is shown', () => {
+  render(<Choose exercise={{ kind: 'choose-ru', item: thalassa, options }} onDone={() => {}} hasVoice />);
+  expect(spoken()).toEqual(['θάλασσα']);
+});
+
+test('without a Greek voice nothing is said', () => {
+  render(<Choose exercise={{ kind: 'choose-ru', item: thalassa, options }} onDone={() => {}} hasVoice={false} />);
+  expect(spoken()).toEqual([]);
+});
+
+test('«Выбери по-гречески» does not say the answer before the choice', () => {
+  render(<Choose exercise={{ kind: 'choose-el', item: thalassa, options }} onDone={() => {}} hasVoice />);
+  expect(spoken()).toEqual([]);
+});
+
+test('the article exercise says the word (without the article) when shown', () => {
+  render(<Article exercise={{ kind: 'article', item: thalassa }} onDone={() => {}} hasVoice />);
+  expect(spoken()).toEqual(['θάλασσα']);
 });
