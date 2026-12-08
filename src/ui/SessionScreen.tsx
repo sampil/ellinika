@@ -10,6 +10,9 @@ import { Choose } from './exercises/Choose';
 import { Intro } from './exercises/Intro';
 import { Pairs } from './exercises/Pairs';
 import { TypeGreek } from './exercises/TypeGreek';
+import { FillLetters } from './exercises/FillLetters';
+import { BuildWord } from './exercises/BuildWord';
+import { FillGap } from './exercises/FillGap';
 import type { ItemResult } from './types';
 
 interface Props {
@@ -94,6 +97,9 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
         {ex.kind === 'article' && <Article key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
         {ex.kind === 'build-phrase' && <BuildPhrase key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
         {ex.kind === 'type-el' && <TypeGreek key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'fill-letters' && <FillLetters key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'build-word' && <BuildWord key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'fill-gap' && <FillGap key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
       </div>
       {feedback && <Feedback
           exercise={ex} result={feedback} hasVoice={hasVoice} onNext={next}

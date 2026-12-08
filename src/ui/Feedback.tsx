@@ -24,19 +24,21 @@ const MARKS: { mark: Mark; label: string }[] = [
 export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) {
   const [marked, setMarked] = useState<Mark | null>(null);
   const item = 'item' in exercise ? exercise.item : null;
+  // in a sentence exercise the answer is the whole phrase
+  const shown = exercise.kind === 'fill-gap' ? exercise.phrase : item;
   useEffect(() => {
-    if (hasVoice && item) speak(item.el, { queue: true });
-  }, [hasVoice, item]);
+    if (hasVoice && shown) speak(shown.el, { queue: true });
+  }, [hasVoice, shown]);
   const title = result === 'correct' || result === 'known' ? 'Верно!' : result === 'almost' ? 'Почти!' : 'Не совсем';
   return (
     <div className={`feedback ${result}`} role="status">
       <h3>{title}</h3>
-      {item && (
+      {shown && (
         <p>
           {result === 'almost' && 'Ударение: '}
           {result === 'wrong' && 'Правильно: '}
-          <span className="greek">{elWithArticle(item)}</span> — {ruOf(item)}{' '}
-          {hasVoice && <SpeakButton text={item.el} />}
+          <span className="greek">{elWithArticle(shown)}</span> — {ruOf(shown)}{' '}
+          {hasVoice && <SpeakButton text={shown.el} />}
         </p>
       )}
       {item && onMark && (

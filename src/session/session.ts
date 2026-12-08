@@ -19,16 +19,37 @@ export interface SessionInput {
 /** Items answered this recently are not pulled in again as "weak" ones. */
 const RECENT_MS = 20 * 60 * 1000;
 
+const CHECK_WINDOW = 20;
+
+/**
+ * Share of new material in a session, from the recent knowledge checks (the first answer to an
+ * item that did not start with a card): ≥80% right → 3/4, under 50% → 1/4, otherwise half.
+ */
+export function newShare(events: ReviewEvent[], _now: Date): number {
+  const first = new Map<string, ReviewEvent>();
+  for (const e of [...events].sort((a, b) => a.at.localeCompare(b.at))) {
+    if (!first.has(e.itemId)) first.set(e.itemId, e);
+  }
+  const checks = [...first.values()]
+    .filter((e) => e.exercise !== 'manual' && e.exercise !== 'intro' && e.result !== 'intro')
+    .slice(-CHECK_WINDOW);
+  if (checks.length < 5) return 0.5;
+  const right = checks.filter((e) => e.result === 'known' || e.result === 'correct').length / checks.length;
+  return right >= 0.8 ? 0.75 : right < 0.5 ? 0.25 : 0.5;
+}
+
 /** Lessons in notebook order (as items are sorted); the first half counts as well known. */
 function easyLessons(items: Item[]): Set<string> {
   const order = [...new Set(items.map((i) => i.lesson))];
   return new Set(order.slice(0, Math.ceil(order.length / 2)));
 }
 
-/** Replace 5 single exercises on level≥2 words with one matching-pairs exercise. */
+const PAIRABLE = new Set<Exercise['kind']>(['choose-ru', 'choose-el', 'listen-choose', 'article']);
+
+/** Replace 5 single exercises (never writing ones) on level≥2 words with one matching-pairs exercise. */
 function withPairs(exs: Exercise[], states: Map<string, ItemState>): Exercise[] {
   const eligible = exs.filter(
-    (e) => e.kind !== 'intro' && e.kind !== 'pairs' && 'item' in e && e.item.type === 'word' &&
+    (e) => PAIRABLE.has(e.kind) && 'item' in e && e.item.type === 'word' &&
       (states.get(e.item.id)?.level ?? 0) >= 2,
   );
   if (eligible.length < 5) return exs;
@@ -76,7 +97,7 @@ function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
     .map((x) => x.i);
 
   const room = size - due.length;
-  let nNew = Math.min(freshAll.length, Math.ceil(room / 2));
+  let nNew = Math.min(freshAll.length, Math.ceil(room * newShare(events, now)));
   const nWeak = Math.min(weakAll.length, room - nNew);
   nNew = Math.min(freshAll.length, room - nWeak);
   let weak = weakAll.slice(0, nWeak);

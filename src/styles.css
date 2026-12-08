@@ -189,3 +189,13 @@ h2 { font-size: 1.5rem; margin: 0.4em 0; }
 .chip.on { background: currentColor; }
 .chip.on { color: var(--card); background: var(--blue); border-color: var(--blue); }
 .search { font-family: inherit; font-size: 1.05rem; }
+
+/* letters: fill the gaps / build the word */
+.letters-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; font-size: 1.8rem; min-height: 56px; align-items: center; }
+.letter { min-width: 0.7em; text-align: center; }
+.letter.gap { min-width: 1.1em; border-bottom: 3px solid var(--blue); color: var(--muted); }
+.letter.gap.filled { color: inherit; background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; padding: 0; animation: tile-in 0.16s ease-out; }
+.letter-tile { min-width: 46px; padding: 10px 0; font-size: 1.35rem; }
+.sentence { line-height: 1.5; }
+.gap-word { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--blue); }
+.gap-word.filled { color: var(--good); animation: pop 0.2s ease-out; }

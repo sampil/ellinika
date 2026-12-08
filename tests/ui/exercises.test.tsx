@@ -5,6 +5,9 @@ import { TypeGreek } from '../../src/ui/exercises/TypeGreek';
 import { BuildPhrase } from '../../src/ui/exercises/BuildPhrase';
 import { Article } from '../../src/ui/exercises/Article';
 import { Pairs } from '../../src/ui/exercises/Pairs';
+import { FillLetters } from '../../src/ui/exercises/FillLetters';
+import { BuildWord } from '../../src/ui/exercises/BuildWord';
+import { FillGap } from '../../src/ui/exercises/FillGap';
 import { noun, phrase, POOL } from '../fixtures';
 import type { Word } from '../../src/content/types';
 
@@ -87,4 +90,60 @@ test('BuildPhrase: a phrase with a comma is built from punctuation-free tiles', 
   await userEvent.click(screen.getByRole('button', { name: 'ευχαριστώ' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
   expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-kala', result: 'correct' }]);
+});
+
+// θάλασσα: θ ά λ α σ σ α — gaps at 1 (ά) and 3 (α)
+test('FillLetters: the right letters in the gaps report correct', async () => {
+  const onDone = vi.fn();
+  render(<FillLetters exercise={{ kind: 'fill-letters', item: thalassa, gaps: [1, 3], bank: ['ο', 'ά', 'α', 'ε'] }} onDone={onDone} />);
+  expect(screen.getByLabelText('Слово с пропусками').textContent).toBe('θ__λ__σσα'.replace(/__/g, '_'));
+  await userEvent.click(screen.getByRole('button', { name: 'ά' }));
+  await userEvent.click(screen.getByRole('button', { name: 'α' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+});
+
+test('FillLetters: a letter without tonos is almost, a wrong letter is wrong', async () => {
+  const onDone = vi.fn();
+  const { unmount } = render(<FillLetters exercise={{ kind: 'fill-letters', item: thalassa, gaps: [1, 3], bank: ['α', 'α', 'ε'] }} onDone={onDone} />);
+  await userEvent.click(screen.getAllByRole('button', { name: 'α' })[0]);
+  await userEvent.click(screen.getAllByRole('button', { name: 'α' })[0]);
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'w-thalassa', result: 'almost' }]);
+  unmount();
+  render(<FillLetters exercise={{ kind: 'fill-letters', item: thalassa, gaps: [1, 3], bank: ['ά', 'α', 'ε'] }} onDone={onDone} />);
+  await userEvent.click(screen.getByRole('button', { name: 'ά' }));
+  await userEvent.click(screen.getByRole('button', { name: 'ε' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'w-thalassa', result: 'wrong' }]);
+});
+
+test('FillLetters: tapping a filled gap takes the letter back', async () => {
+  const onDone = vi.fn();
+  render(<FillLetters exercise={{ kind: 'fill-letters', item: thalassa, gaps: [1, 3], bank: ['ε', 'ά', 'α'] }} onDone={onDone} />);
+  await userEvent.click(screen.getByRole('button', { name: 'ε' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Убрать ε' }));
+  await userEvent.click(screen.getByRole('button', { name: 'ά' }));
+  await userEvent.click(screen.getByRole('button', { name: 'α' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+});
+
+test('BuildWord: letters in the right order report correct', async () => {
+  const onDone = vi.fn();
+  const spiti = noun('w-spiti', 'σπίτι', 'дом', 'το');
+  render(<BuildWord exercise={{ kind: 'build-word', item: spiti, letters: ['ι', 'τ', 'π', 'ί', 'σ', 'ο', 'η'] }} onDone={onDone} />);
+  for (const l of ['σ', 'π', 'ί', 'τ', 'ι']) await userEvent.click(screen.getByRole('button', { name: l }));
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-spiti', result: 'correct' }]);
+});
+
+test('FillGap: shows the phrase with a gap and reports the picked form', async () => {
+  const onDone = vi.fn();
+  const p = phrase('p-eimai', 'Είμαι από τη Ρωσία.', 'Я из России.');
+  render(<FillGap exercise={{ kind: 'fill-gap', item: p, phrase: p, gap: 0, options: ['Είσαι', 'Είμαι', 'Είναι', 'Είμαστε'] }} onDone={onDone} />);
+  expect(screen.getByLabelText('Фраза с пропуском').textContent).toContain('_____ από τη Ρωσία.');
+  await userEvent.click(screen.getByRole('button', { name: 'Είσαι' }));
+  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-eimai', result: 'wrong' }]);
+  expect(screen.getByLabelText('Фраза с пропуском').textContent).toContain('Είμαι από τη Ρωσία.');
 });
