@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
+import { speak } from '../../audio/speak';
 import { shuffle } from '../../session/exercises';
 import type { ExerciseProps } from '../types';
 
-export function Pairs({ exercise, onDone }: ExerciseProps<'pairs'>) {
+export function Pairs({ exercise, onDone, hasVoice = false }: ExerciseProps<'pairs'>) {
   const { items } = exercise;
   const right = useMemo(() => shuffle(items, Math.random), [items]);
   const [selected, setSelected] = useState<string | null>(null);
@@ -37,7 +38,7 @@ export function Pairs({ exercise, onDone }: ExerciseProps<'pairs'>) {
               key={w.id}
               className={`option greek ${selected === w.id ? 'selected' : ''} ${matched.includes(w.id) ? 'done' : ''}`}
               disabled={matched.includes(w.id)}
-              onClick={() => setSelected(w.id)}
+              onClick={() => { setSelected(w.id); if (hasVoice) speak(w.el); }}
             >
               {w.el}
             </button>

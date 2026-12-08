@@ -1,4 +1,4 @@
-import { buildSession, buildExtraSession } from '../../src/session/session';
+import { buildSession, todayCounts } from '../../src/session/session';
 import { computeStates } from '../../src/srs/srs';
 import { event, seeded, word } from '../fixtures';
 import type { Item } from '../../src/content/types';
@@ -40,12 +40,47 @@ test('the first half of the notebook counts as known when answered right', () =>
   expect(Object.fromEntries(easy)).toEqual({ L01: true, L02: true, L03: false, L04: false });
 });
 
-test('no new items once the daily budget was used', () => {
-  const items = many(20);
-  const events = items.slice(0, 8).map((it, i) => event(it.id, i % 2 ? 'intro' : 'known', `2026-12-08T09:0${i}:00`));
+test('no daily cap: new checks keep coming after many items met today', () => {
+  const items = many(80);
+  const events = items.slice(0, 50).map((it, i) => event(it.id, 'known', new Date(Date.parse('2026-12-08T08:00:00') + i * 6e4).toISOString()));
+  const s = buildSession({ items, states: computeStates(events), events, now, hasVoice: true, rng: seeded(2) });
+  expect(s.filter((e) => 'check' in e && e.check).length).toBeGreaterThan(0);
+});
+
+const daysAgo = (d: number) => new Date(now.getTime() - d * 864e5).toISOString();
+
+test('with nothing due, half the session is new material and half the weakest known items', () => {
+  const items = many(40);
+  // 20 items known earlier: older answers are weaker now; none of them is due yet
+  const events = items.slice(0, 20).map((it, i) => event(it.id, 'known', daysAgo(i < 10 ? 5 : 1)));
   const states = computeStates(events);
-  const s = buildSession({ items, states, events, now, hasVoice: true, rng: seeded(2), newPerDay: 8 });
-  expect(s.filter((e) => 'check' in e && e.check)).toHaveLength(0);
+  const s = buildSession({ items, states, events, now, hasVoice: true, rng: seeded(3) });
+  const checks = s.filter((e) => 'check' in e && e.check);
+  const reviews = s.filter((e) => !('check' in e && e.check));
+  expect(checks).toHaveLength(6);
+  const reviewIds = reviews.flatMap((e) => ('item' in e ? [e.item.id] : e.kind === 'pairs' ? e.items.map((w) => w.id) : []));
+  expect(reviewIds).toHaveLength(6);
+  const weak = new Set(items.slice(0, 10).map((i) => i.id));
+  expect(reviewIds.every((id) => weak.has(id))).toBe(true);
+});
+
+test('items answered in the last 20 minutes are not repeated as weak items', () => {
+  const items = many(4);
+  const events = [
+    ...items.slice(0, 2).map((it) => event(it.id, 'known', daysAgo(5))),
+    ...items.slice(2).map((it) => event(it.id, 'known', new Date(now.getTime() - 5 * 6e4).toISOString())),
+  ];
+  const s = buildSession({ items, states: computeStates(events), events, now, hasVoice: true, rng: seeded(3) });
+  const ids = s.map((e) => ('item' in e ? e.item.id : ''));
+  expect(ids.sort()).toEqual(['w-x0', 'w-x1']);
+});
+
+test('when the notebook is all met, the session is made of the weakest items', () => {
+  const items = many(15);
+  const events = items.map((it, i) => event(it.id, 'known', daysAgo(1 + (i % 5))));
+  const s = buildSession({ items, states: computeStates(events), events, now, hasVoice: true, rng: seeded(3) });
+  expect(s.length).toBeGreaterThanOrEqual(8);
+  expect(s.some((e) => 'check' in e && e.check)).toBe(false);
 });
 
 test('retired items never appear', () => {
@@ -54,20 +89,15 @@ test('retired items never appear', () => {
   expect(s.some((e) => 'item' in e && e.item.id === 'w-r')).toBe(false);
 });
 
-test('nothing due and nothing new gives an empty session', () => {
-  const items = many(2);
-  const events = items.map((it) => event(it.id, 'intro', '2026-12-08T11:00:00'));
-  const later = items.map((it) => event(it.id, 'correct', '2026-12-08T11:30:00'));
-  const states = computeStates([...events, ...later]);
-  const s = buildSession({ items, states, events: [...events, ...later], now: new Date('2026-12-08T11:31:00'), hasVoice: true, rng: seeded(2), newPerDay: 2 });
-  expect(s).toEqual([]);
+test('home counts: due, new left in the notebook, learned', () => {
+  const items = many(10);
+  const events = items.slice(0, 3).map((it) => event(it.id, 'known', daysAgo(1)));
+  expect(todayCounts({ items, states: computeStates(events), events, now })).toEqual({ due: 0, fresh: 7, learned: 3 });
 });
 
-test('extra session uses only seen items and never intros', () => {
-  const items = many(20);
-  const events = items.slice(0, 5).map((it) => event(it.id, 'intro', '2026-12-08T09:00:00'));
-  const s = buildExtraSession({ items, states: computeStates(events), hasVoice: true, rng: seeded(4) });
-  expect(s.length).toBeGreaterThan(0);
-  expect(s.length).toBeLessThanOrEqual(12);
-  expect(s.every((e) => e.kind !== 'intro')).toBe(true);
+test('a session is never empty while something was met, even if all was just answered', () => {
+  const items = many(3);
+  const events = items.map((it) => event(it.id, 'known', new Date(now.getTime() - 6e4).toISOString()));
+  const s = buildSession({ items, states: computeStates(events), events, now, hasVoice: true, rng: seeded(3) });
+  expect(s.length).toBe(3);
 });

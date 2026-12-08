@@ -1,6 +1,6 @@
 import type { Item, Word } from '../content/types';
 import type { ReviewEvent } from '../progress/store';
-import type { ItemState } from '../srs/srs';
+import { retrievability, type ItemState } from '../srs/srs';
 import { makeExercise, shuffle, type Check, type Exercise } from './exercises';
 
 export interface SessionInput {
@@ -11,20 +11,10 @@ export interface SessionInput {
   hasVoice: boolean;
   rng: () => number;
   size?: number;
-  newPerDay?: number;
 }
 
-/** Items met for the first time today (whatever the first exercise was). */
-export function introducedToday(events: ReviewEvent[], now: Date): number {
-  const start = new Date(now);
-  start.setHours(0, 0, 0, 0);
-  const first = new Map<string, string>();
-  for (const e of events) {
-    const f = first.get(e.itemId);
-    if (!f || e.at < f) first.set(e.itemId, e.at);
-  }
-  return [...first.values()].filter((at) => new Date(at) >= start).length;
-}
+/** Items answered this recently are not pulled in again as "weak" ones. */
+const RECENT_MS = 20 * 60 * 1000;
 
 /** Lessons in notebook order (as items are sorted); the first half counts as well known. */
 function easyLessons(items: Item[]): Set<string> {
@@ -49,10 +39,14 @@ function insertAt<T>(xs: T[], i: number, x: T): void {
   xs.splice(i, 0, x);
 }
 
+/**
+ * A session is always available and sits at the edge of what is known:
+ * due reviews first, then the rest is split between new material (in notebook order)
+ * and the weakest already-met items (lowest recall probability), skipping ones just answered.
+ */
 function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
   const { items, states, events, now } = input;
   const size = input.size ?? 12;
-  const newPerDay = input.newPerDay ?? 20;
   const live = items.filter((i) => !i.retired);
   const due = live
     .filter((i) => {
@@ -61,25 +55,47 @@ function plan(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
     })
     .sort((a, b) => states.get(a.id)!.card.due.getTime() - states.get(b.id)!.card.due.getTime())
     .slice(0, size);
-  const newBudget = Math.max(0, Math.min(newPerDay - introducedToday(events, now), size - due.length));
-  const fresh = live.filter((i) => !states.has(i.id)).slice(0, newBudget);
-  return { live, due, fresh };
+  const dueIds = new Set(due.map((i) => i.id));
+
+  const lastSeen = new Map<string, number>();
+  for (const e of events) lastSeen.set(e.itemId, Math.max(lastSeen.get(e.itemId) ?? 0, Date.parse(e.at)));
+
+  const freshAll = live.filter((i) => !states.has(i.id));
+  const weakAll = live
+    .filter((i) => states.has(i.id) && !dueIds.has(i.id) && now.getTime() - (lastSeen.get(i.id) ?? 0) > RECENT_MS)
+    .map((i) => ({ i, r: retrievability(states.get(i.id)!.card, now) }))
+    .sort((a, b) => a.r - b.r)
+    .map((x) => x.i);
+
+  const room = size - due.length;
+  let nNew = Math.min(freshAll.length, Math.ceil(room / 2));
+  const nWeak = Math.min(weakAll.length, room - nNew);
+  nNew = Math.min(freshAll.length, room - nWeak);
+  let weak = weakAll.slice(0, nWeak);
+  if (!due.length && !nNew && !weak.length) {
+    // Всё только что повторено — всё равно дать позаниматься: самые слабые, даже недавние.
+    weak = live
+      .filter((i) => states.has(i.id))
+      .sort((a, b) => retrievability(states.get(a.id)!.card, now) - retrievability(states.get(b.id)!.card, now))
+      .slice(0, size);
+  }
+  return { live, due, weak, fresh: freshAll.slice(0, nNew), freshLeft: freshAll.length };
 }
 
-/** Numbers for the home screen: due reviews, new items today, learned (level ≥ 2). */
+/** Numbers for the home screen: due reviews, new items left in the notebook, learned (level ≥ 2). */
 export function todayCounts(input: Omit<SessionInput, 'hasVoice' | 'rng'>) {
-  const { due, fresh } = plan(input);
+  const { due, freshLeft } = plan(input);
   const learned = input.items.filter((i) => !i.retired && (input.states.get(i.id)?.level ?? 0) >= 2).length;
-  return { due: due.length, fresh: fresh.length, learned };
+  return { due: due.length, fresh: freshLeft, learned };
 }
 
 export function buildSession(input: SessionInput): Exercise[] {
   const { states, hasVoice, rng } = input;
-  const { live, due, fresh } = plan(input);
+  const { live, due, weak, fresh } = plan(input);
   const opts = { hasVoice, rng };
 
   const reviews = withPairs(
-    due.map((i) => makeExercise(i, states.get(i.id)!.level, live, opts)),
+    [...due, ...weak].map((i) => makeExercise(i, states.get(i.id)!.level, live, opts)),
     states,
   );
   const seq = shuffle(reviews, rng);
@@ -94,18 +110,4 @@ export function buildSession(input: SessionInput): Exercise[] {
     insertAt(seq, Math.floor(rng() * (seq.length + 1)), test);
   }
   return seq;
-}
-
-/** "Ещё повторить": up to `size` random already-seen items, regardless of due date. */
-export function buildExtraSession(input: {
-  items: Item[];
-  states: Map<string, ItemState>;
-  hasVoice: boolean;
-  rng: () => number;
-  size?: number;
-}): Exercise[] {
-  const { items, states, hasVoice, rng } = input;
-  const live = items.filter((i) => !i.retired);
-  const seen = shuffle(live.filter((i) => (states.get(i.id)?.level ?? 0) >= 1), rng).slice(0, input.size ?? 12);
-  return seen.map((i) => makeExercise(i, states.get(i.id)!.level, live, { hasVoice, rng }));
 }

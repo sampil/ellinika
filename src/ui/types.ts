@@ -9,4 +9,6 @@ export interface ItemResult {
 export interface ExerciseProps<K extends Exercise['kind']> {
   exercise: Extract<Exercise, { kind: K }>;
   onDone: (results: ItemResult[]) => void;
+  /** A Greek voice is available: say Greek aloud on taps. */
+  hasVoice?: boolean;
 }

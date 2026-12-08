@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { speak } from '../audio/speak';
 import type { Exercise } from '../session/exercises';
 import type { Result } from '../progress/store';
 import { elWithArticle, ruOf } from './display';
@@ -12,7 +14,10 @@ interface Props {
 
 export function Feedback({ exercise, result, hasVoice, onNext }: Props) {
   const item = 'item' in exercise ? exercise.item : null;
-  const title = result === 'correct' ? 'Верно!' : result === 'almost' ? 'Почти!' : 'Не совсем';
+  useEffect(() => {
+    if (hasVoice && item) speak(item.el, { queue: true });
+  }, [hasVoice, item]);
+  const title = result === 'correct' || result === 'known' ? 'Верно!' : result === 'almost' ? 'Почти!' : 'Не совсем';
   return (
     <div className={`feedback ${result}`} role="status">
       <h3>{title}</h3>

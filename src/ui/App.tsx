@@ -26,6 +26,7 @@ export function App({ content, api = defaultApi }: AppProps) {
   const [hasVoice, setHasVoice] = useState(false);
   const [code, setCode] = useState<string | null>(getFamilyCode);
   const [homeVersion, setHomeVersion] = useState(0);
+  const [autoStart, setAutoStart] = useState(false);
 
   const sync = useCallback(async () => {
     if (!api || !code || !profile) return;
@@ -66,7 +67,11 @@ export function App({ content, api = defaultApi }: AppProps) {
 
   if (session) {
     return (
-      <SessionScreen profileId={profile} exercises={session} hasVoice={hasVoice} onExit={() => setSession(null)} />
+      <SessionScreen
+        profileId={profile} exercises={session} hasVoice={hasVoice}
+        onExit={() => setSession(null)}
+        onMore={() => { setAutoStart(true); setSession(null); }}
+      />
     );
   }
 
@@ -76,7 +81,8 @@ export function App({ content, api = defaultApi }: AppProps) {
         <span className="who">{PROFILES.find((p) => p.id === profile)?.name}</span>
         <button className="ghost" onClick={() => pick(null)}>Сменить</button>
       </header>
-      <Home key={`${profile}:${homeVersion}`} profileId={profile} items={items} hasVoice={hasVoice} onStart={setSession} />
+      <Home key={`${profile}:${homeVersion}`} profileId={profile} items={items} hasVoice={hasVoice} autoStart={autoStart}
+        onStart={(ex) => { setAutoStart(false); setSession(ex); }} />
     </>
   );
 }

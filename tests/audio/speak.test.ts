@@ -42,3 +42,14 @@ test('greek voice is found and used', async () => {
   expect(spoken[0].lang).toBe('el-GR');
   expect(spoken[0].rate).toBe(0.9);
 });
+
+test('the same text twice in a row is spoken once; queue does not cut the previous one', async () => {
+  const { spoken, synth } = installSynth([{ lang: 'el-GR', name: 'Melina' }]);
+  speak('θάλασσα');
+  speak('θάλασσα', { queue: true });
+  expect(spoken).toHaveLength(1);
+  synth.cancel.mockClear();
+  speak('σπίτι', { queue: true });
+  expect(synth.cancel).not.toHaveBeenCalled();
+  expect(spoken.map((u) => u.text)).toEqual(['θάλασσα', 'σπίτι']);
+});

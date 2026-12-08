@@ -33,6 +33,11 @@ export function levelOf(card: Card): Level {
   return 4;
 }
 
+/** Probability (0–1) of recalling the item right now. */
+export function retrievability(card: Card, now: Date): number {
+  return scheduler.get_retrievability(card, now, false);
+}
+
 /** Replays the review log (sorted by time) into per-item FSRS state. */
 export function computeStates(events: ReviewEvent[]): Map<string, ItemState> {
   const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at));

@@ -1,13 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { speak } from '../../audio/speak';
 import { elWithArticle, ruOf } from '../display';
 import { SpeakButton } from '../SpeakButton';
 import type { ExerciseProps } from '../types';
 
-type Props = ExerciseProps<'choose-ru' | 'choose-el' | 'listen-choose'> & { hasVoice: boolean };
+type Props = ExerciseProps<'choose-ru' | 'choose-el' | 'listen-choose'>;
 
-export function Choose({ exercise, onDone, hasVoice }: Props) {
+export function Choose({ exercise, onDone, hasVoice = false }: Props) {
   const { kind, item, options } = exercise;
+  const [picked, setPicked] = useState<string | null>(null);
+
+  const choose = (o: typeof item) => {
+    if (picked) return;
+    setPicked(o.id);
+    if (hasVoice) speak(kind === 'choose-ru' ? item.el : o.el);
+    onDone([{ itemId: item.id, result: o.id === item.id ? 'correct' : 'wrong' }]);
+  };
+  const stateOf = (o: typeof item) =>
+    !picked ? '' : `${o.id === picked ? 'picked' : ''} ${o.id === item.id ? 'right' : o.id === picked ? 'wrong' : ''}`;
   useEffect(() => {
     if (kind === 'listen-choose') speak(item.el);
   }, [kind, item.el]);
@@ -40,8 +50,9 @@ export function Choose({ exercise, onDone, hasVoice }: Props) {
         {options.map((o) => (
           <button
             key={o.id}
-            className={kind === 'choose-ru' ? 'option' : 'option greek'}
-            onClick={() => onDone([{ itemId: item.id, result: o.id === item.id ? 'correct' : 'wrong' }])}
+            className={`${kind === 'choose-ru' ? 'option' : 'option greek'} ${stateOf(o)}`}
+            aria-disabled={!!picked}
+            onClick={() => choose(o)}
           >
             {label(o)}
           </button>

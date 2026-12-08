@@ -1,9 +1,20 @@
+import { useState } from 'react';
+import { speak } from '../../audio/speak';
 import type { Article as Art } from '../../content/types';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
 
-export function Article({ exercise, onDone }: ExerciseProps<'article'>) {
+export function Article({ exercise, onDone, hasVoice = false }: ExerciseProps<'article'>) {
   const { item } = exercise;
+  const [picked, setPicked] = useState<Art | null>(null);
+  const choose = (a: Art) => {
+    if (picked) return;
+    setPicked(a);
+    if (hasVoice) speak(`${a} ${item.el}`);
+    onDone([{ itemId: item.id, result: a === item.article ? 'correct' : 'wrong' }]);
+  };
+  const stateOf = (a: Art) =>
+    !picked ? '' : `${a === picked ? 'picked' : ''} ${a === item.article ? 'right' : a === picked ? 'wrong' : ''}`;
   const plural = item.article === 'οι' || item.article === 'τα';
   const choices: Art[] = plural ? ['οι', 'τα'] : ['ο', 'η', 'το'];
   return (
@@ -15,8 +26,9 @@ export function Article({ exercise, onDone }: ExerciseProps<'article'>) {
         {choices.map((a) => (
           <button
             key={a}
-            className="option greek"
-            onClick={() => onDone([{ itemId: item.id, result: a === item.article ? 'correct' : 'wrong' }])}
+            className={`option greek ${stateOf(a)}`}
+            aria-disabled={!!picked}
+            onClick={() => choose(a)}
           >
             {a}
           </button>

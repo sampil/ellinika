@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { speak } from '../../audio/speak';
 import { tilesOf } from '../../session/exercises';
 import { checkTyped } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
 
-export function BuildPhrase({ exercise, onDone }: ExerciseProps<'build-phrase'>) {
+export function BuildPhrase({ exercise, onDone, hasVoice = false }: ExerciseProps<'build-phrase'>) {
   const { item, tiles } = exercise;
   const [picked, setPicked] = useState<number[]>([]);
   const answer = picked.map((i) => tiles[i]).join(' ');
@@ -28,7 +29,7 @@ export function BuildPhrase({ exercise, onDone }: ExerciseProps<'build-phrase'>)
           picked.includes(i) ? (
             <span key={i} className="tile ghost">{t}</span>
           ) : (
-            <button key={i} className="tile" onClick={() => setPicked([...picked, i])}>
+            <button key={i} className="tile" onClick={() => { setPicked([...picked, i]); if (hasVoice) speak(t); }}>
               {t}
             </button>
           ),

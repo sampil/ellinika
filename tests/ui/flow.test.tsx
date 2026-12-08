@@ -23,7 +23,7 @@ test('pick a profile, start, fail the first check: the card follows, events go o
   const user = userEvent.setup();
   render(<App content={content} />);
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
-  expect(await screen.findByLabelText('Новых сегодня: 3')).toBeInTheDocument();
+  expect(await screen.findByLabelText('Новых: 3')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Начать' }));
   await user.type(await screen.findByRole('textbox'), 'λάθος');
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
@@ -61,4 +61,17 @@ test('switching profile returns to the picker', async () => {
   await user.click(screen.getByRole('button', { name: 'Семён' }));
   await user.click(await screen.findByRole('button', { name: 'Сменить' }));
   expect(screen.getByText('Кто занимается?')).toBeInTheDocument();
+});
+
+test('after a session, «Ещё занятие» starts the next one right away', async () => {
+  const user = userEvent.setup();
+  render(<App content={{ items: [content.items[0]], lessons: content.lessons }} />);
+  await user.click(screen.getByRole('button', { name: 'Семён' }));
+  await user.click(await screen.findByRole('button', { name: 'Начать' }));
+  await user.type(await screen.findByRole('textbox'), 'θάλασσα');
+  await user.click(screen.getByRole('button', { name: 'Проверить' }));
+  await user.click(await screen.findByRole('button', { name: 'Дальше' }));
+  await user.click(await screen.findByRole('button', { name: 'Ещё занятие' }));
+  expect(await screen.findByRole('button', { name: 'Закончить' })).toBeInTheDocument();
+  expect(screen.queryByText('Готово!')).toBeNull();
 });

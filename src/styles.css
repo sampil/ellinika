@@ -127,3 +127,35 @@ h2 { font-size: 1.5rem; margin: 0.4em 0; }
 }
 .code-screen .primary { width: 100%; max-width: 18rem; }
 .error { color: #e5484d; margin: 0; }
+.hint-line { color: var(--muted); text-align: center; margin: 8px 0 0; }
+
+/* Выбранный ответ остаётся подсвеченным */
+.option.picked { transform: none; }
+.option.right { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.option.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.option.picked.right { animation: pop 0.3s ease-out; }
+.option.picked.wrong { animation: shake 0.35s ease-in-out; }
+
+/* Лёгкая анимация */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes tile-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes cheer { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+
+.card { animation: rise 0.28s ease-out; }
+.feedback { animation: slide-up 0.22s ease-out; }
+.feedback.correct h3 { animation: pop 0.35s ease-out; }
+.answer-line .tile { animation: tile-in 0.16s ease-out; }
+.option, .tile, .profile, .primary { transition: transform 0.1s, background-color 0.15s, border-color 0.15s; }
+.option:active, .tile:active, .profile:active { transform: scale(0.97); }
+.stats .stat { animation: rise 0.3s ease-out backwards; }
+.stats .stat:nth-child(2) { animation-delay: 0.05s; }
+.stats .stat:nth-child(3) { animation-delay: 0.1s; }
+.screen.center > h1 { animation: cheer 0.45s ease-out; }
+.progress div { transition: width 0.4s cubic-bezier(.2, .9, .3, 1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

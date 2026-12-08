@@ -16,12 +16,14 @@ interface Props {
   exercises: Exercise[];
   hasVoice: boolean;
   onExit: () => void;
+  /** Start the next session right away. */
+  onMore?: () => void;
 }
 
 const worst = (rs: ItemResult[]): Result =>
   rs.some((r) => r.result === 'wrong') ? 'wrong' : rs.some((r) => r.result === 'almost') ? 'almost' : 'correct';
 
-export function SessionScreen({ profileId, exercises, hasVoice, onExit }: Props) {
+export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }: Props) {
   const [queue, setQueue] = useState<{ ex: Exercise; retry: boolean }[]>(() =>
     exercises.map((ex) => ({ ex, retry: false })),
   );
@@ -68,7 +70,8 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit }: Props)
       <div className="screen center">
         <h1>Готово!</h1>
         <p className="big-number">{score.right} из {score.total} верно</p>
-        <button className="primary" onClick={onExit}>На главную</button>
+        {onMore && <button className="primary" onClick={onMore}>Ещё занятие</button>}
+        <button className="ghost" onClick={onExit}>На главную</button>
       </div>
     );
   }
@@ -86,9 +89,9 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit }: Props)
         {(ex.kind === 'choose-ru' || ex.kind === 'choose-el' || ex.kind === 'listen-choose') && (
           <Choose key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />
         )}
-        {ex.kind === 'pairs' && <Pairs key={key} exercise={ex} onDone={handleDone} />}
-        {ex.kind === 'article' && <Article key={key} exercise={ex} onDone={handleDone} />}
-        {ex.kind === 'build-phrase' && <BuildPhrase key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'pairs' && <Pairs key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
+        {ex.kind === 'article' && <Article key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
+        {ex.kind === 'build-phrase' && <BuildPhrase key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
         {ex.kind === 'type-el' && <TypeGreek key={key} exercise={ex} onDone={handleDone} />}
       </div>
       {feedback && <Feedback exercise={ex} result={feedback} hasVoice={hasVoice} onNext={next} />}

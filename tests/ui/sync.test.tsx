@@ -59,7 +59,7 @@ test('picking a profile syncs: progress from another device shows up, local prog
   const user = userEvent.setup();
   render(<App content={content} api={s.api} />);
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
-  expect(await screen.findByLabelText('Новых сегодня: 2')).toBeInTheDocument();
+  expect(await screen.findByLabelText('Новых: 2')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Начать' }));
   await user.type(await screen.findByRole('textbox'), 'λάθος');
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
