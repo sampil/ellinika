@@ -15,6 +15,7 @@ PWA-тренажёр «как Duolingo» только на материале п
 
 - Код и контент — публичный репозиторий GitHub (аккаунт `sampil`), GitHub Pages, автодеплой при
   push в `main`. Фото тетради в репозиторий не попадают никогда (`notebook/` в `.gitignore`).
+  Репозиторий: https://github.com/sampil/ellinika · сайт: https://sampil.github.io/ellinika/
 - Два ученика: Семён и Кэтрин (жена). Общий контент, раздельный прогресс; профиль выбирается
   при входе, без паролей; от посторонних — семейный код, вводится раз на устройстве.
 - Прогресс — Supabase, проект `ywdmxmfpfmynfuymqmfz`, offline-first (локально → синхронизация).
@@ -82,3 +83,5 @@ PWA-тренажёр «как Duolingo» только на материале п
 - `npm test` — тесты (Vitest)
 - `npm run validate` — проверка контента (`-- --update-lock` — зафиксировать новые id)
 - `npm run build` — сборка (tsc + vite)
+- Деплой: `git push` в `main` → GitHub Actions (`deploy.yml`: validate → test → build → Pages).
+  Статус: `gh run list -R sampil/ellinika -L 1`. Push по HTTPS через `gh` (SSH-ключа нет).
