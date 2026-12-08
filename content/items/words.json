@@ -1,1 +1,4800 @@
-[]
+[
+ {
+  "id": "w-efcharisto",
+  "type": "word",
+  "el": "ευχαριστώ",
+  "pos": "adv",
+  "ru": [
+   "спасибо"
+  ],
+  "emoji": "🙏",
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "w-tsai",
+  "type": "word",
+  "el": "τσάι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "чай"
+  ],
+  "emoji": "🍵",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-tzatziki",
+  "type": "word",
+  "el": "τζατζίκι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "дзадзики"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-kentro",
+  "type": "word",
+  "el": "κέντρο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "центр"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-bar",
+  "type": "word",
+  "el": "μπαρ",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "бар"
+  ],
+  "emoji": "🍸",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-byra",
+  "type": "word",
+  "el": "μπύρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "пиво"
+  ],
+  "emoji": "🍺",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-teleia",
+  "type": "word",
+  "el": "τέλεια",
+  "pos": "adv",
+  "ru": [
+   "отлично!",
+   "супер!"
+  ],
+  "emoji": "🤩",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-arista",
+  "type": "word",
+  "el": "άριστα",
+  "pos": "adv",
+  "ru": [
+   "превосходно"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-arketa-kala",
+  "type": "word",
+  "el": "αρκετά καλά",
+  "pos": "adv",
+  "ru": [
+   "довольно хорошо"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-poly-kala",
+  "type": "word",
+  "el": "πολύ καλά",
+  "pos": "adv",
+  "ru": [
+   "очень хорошо"
+  ],
+  "emoji": "👍",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-etsi-ki-etsi",
+  "type": "word",
+  "el": "έτσι κι έτσι",
+  "pos": "adv",
+  "ru": [
+   "так себе"
+  ],
+  "emoji": "🤷",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-ligo",
+  "type": "word",
+  "el": "λίγο",
+  "pos": "adv",
+  "ru": [
+   "немного",
+   "мало"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-katholou",
+  "type": "word",
+  "el": "καθόλου",
+  "pos": "adv",
+  "ru": [
+   "совсем нет",
+   "нисколько"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-kyrios",
+  "type": "word",
+  "el": "κύριος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "господин"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-den",
+  "type": "word",
+  "el": "δεν",
+  "pos": "other",
+  "ru": [
+   "не (перед глаголом)"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-ochi",
+  "type": "word",
+  "el": "όχι",
+  "pos": "other",
+  "ru": [
+   "нет"
+  ],
+  "emoji": "🙅",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-nai",
+  "type": "word",
+  "el": "ναι",
+  "pos": "other",
+  "ru": [
+   "да"
+  ],
+  "emoji": "🙆",
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-ego",
+  "type": "word",
+  "el": "εγώ",
+  "pos": "pron",
+  "ru": [
+   "я"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-esy",
+  "type": "word",
+  "el": "εσύ",
+  "pos": "pron",
+  "ru": [
+   "ты"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-emeis",
+  "type": "word",
+  "el": "εμείς",
+  "pos": "pron",
+  "ru": [
+   "мы"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-eseis",
+  "type": "word",
+  "el": "εσείς",
+  "pos": "pron",
+  "ru": [
+   "вы"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-aftos",
+  "type": "word",
+  "el": "αυτός",
+  "pos": "pron",
+  "ru": [
+   "он"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-afti",
+  "type": "word",
+  "el": "αυτή",
+  "pos": "pron",
+  "ru": [
+   "она"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-afto",
+  "type": "word",
+  "el": "αυτό",
+  "pos": "pron",
+  "ru": [
+   "оно",
+   "это"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-aftoi",
+  "type": "word",
+  "el": "αυτοί",
+  "pos": "pron",
+  "ru": [
+   "они (м. р.)"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-aftes",
+  "type": "word",
+  "el": "αυτές",
+  "pos": "pron",
+  "ru": [
+   "они (ж. р.)"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-afta",
+  "type": "word",
+  "el": "αυτά",
+  "pos": "pron",
+  "ru": [
+   "они (ср. р.)",
+   "это (мн.)"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-eimai",
+  "type": "word",
+  "el": "είμαι",
+  "pos": "verb",
+  "ru": [
+   "я есть",
+   "быть"
+  ],
+  "tags": [],
+  "lesson": "L02"
+ },
+ {
+  "id": "w-kai",
+  "type": "word",
+  "el": "και",
+  "pos": "other",
+  "ru": [
+   "и"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-alla",
+  "type": "word",
+  "el": "αλλά",
+  "pos": "other",
+  "ru": [
+   "но"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-omos",
+  "type": "word",
+  "el": "όμως",
+  "pos": "other",
+  "ru": [
+   "однако",
+   "но"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-i",
+  "type": "word",
+  "el": "ή",
+  "pos": "other",
+  "ru": [
+   "или"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-foititis",
+  "type": "word",
+  "el": "φοιτητής",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "студент"
+  ],
+  "emoji": "🧑‍🎓",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-daskalos",
+  "type": "word",
+  "el": "δάσκαλος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "учитель"
+  ],
+  "emoji": "👨‍🏫",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-daskala",
+  "type": "word",
+  "el": "δασκάλα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "учительница"
+  ],
+  "emoji": "👩‍🏫",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-tragoudistria",
+  "type": "word",
+  "el": "τραγουδίστρια",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "певица"
+  ],
+  "emoji": "🎤",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-astynomikos",
+  "type": "word",
+  "el": "αστυνομικός",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "полицейский"
+  ],
+  "emoji": "👮",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-kyria",
+  "type": "word",
+  "el": "κυρία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "госпожа"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-paidia",
+  "type": "word",
+  "el": "παιδιά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "дети",
+   "ребята"
+  ],
+  "emoji": "🧒",
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "w-athina",
+  "type": "word",
+  "el": "Αθήνα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Афины"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-thessaloniki",
+  "type": "word",
+  "el": "Θεσσαλονίκη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Салоники"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-patra",
+  "type": "word",
+  "el": "Πάτρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Патры"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-rodos",
+  "type": "word",
+  "el": "Ρόδος",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Родос"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-irakleio",
+  "type": "word",
+  "el": "Ηράκλειο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "Ираклион"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-chania",
+  "type": "word",
+  "el": "Χανιά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "Ханья"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-sparti",
+  "type": "word",
+  "el": "Σπάρτη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Спарта"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-olympia",
+  "type": "word",
+  "el": "Ολυμπία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Олимпия"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-naxos",
+  "type": "word",
+  "el": "Νάξος",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Наксос"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-ydra",
+  "type": "word",
+  "el": "Ύδρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Гидра"
+  ],
+  "tags": [
+   "города"
+  ],
+  "lesson": "L04"
+ },
+ {
+  "id": "w-mathaino",
+  "type": "word",
+  "el": "μαθαίνω",
+  "pos": "verb",
+  "ru": [
+   "учить",
+   "изучать"
+  ],
+  "emoji": "📚",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-mathima",
+  "type": "word",
+  "el": "μάθημα",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "урок"
+  ],
+  "emoji": "📝",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-kathe",
+  "type": "word",
+  "el": "κάθε",
+  "pos": "other",
+  "ru": [
+   "каждый"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-mera",
+  "type": "word",
+  "el": "μέρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "день"
+  ],
+  "emoji": "☀️",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-sychna",
+  "type": "word",
+  "el": "συχνά",
+  "pos": "adv",
+  "ru": [
+   "часто"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-proi",
+  "type": "word",
+  "el": "πρωί",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "утро",
+   "утром"
+  ],
+  "emoji": "🌅",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-vradi",
+  "type": "word",
+  "el": "βράδυ",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "вечер",
+   "вечером"
+  ],
+  "emoji": "🌆",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-kathigitis",
+  "type": "word",
+  "el": "καθηγητής",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "преподаватель"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-aithousa",
+  "type": "word",
+  "el": "αίθουσα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "зал",
+   "аудитория"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-oloi",
+  "type": "word",
+  "el": "όλοι",
+  "pos": "pron",
+  "ru": [
+   "все"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-katalavaino",
+  "type": "word",
+  "el": "καταλαβαίνω",
+  "pos": "verb",
+  "ru": [
+   "понимать"
+  ],
+  "emoji": "💡",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-keimeno",
+  "type": "word",
+  "el": "κείμενο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "текст"
+  ],
+  "emoji": "📄",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-archi",
+  "type": "word",
+  "el": "αρχή",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "начало"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-epistrefo",
+  "type": "word",
+  "el": "επιστρέφω",
+  "pos": "verb",
+  "ru": [
+   "возвращаться"
+  ],
+  "emoji": "↩️",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-parakato",
+  "type": "word",
+  "el": "παρακάτω",
+  "pos": "adv",
+  "ru": [
+   "ниже",
+   "далее"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-profora",
+  "type": "word",
+  "el": "προφορά",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "произношение"
+  ],
+  "emoji": "🗣️",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-synechizo",
+  "type": "word",
+  "el": "συνεχίζω",
+  "pos": "verb",
+  "ru": [
+   "продолжать"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-grafo",
+  "type": "word",
+  "el": "γράφω",
+  "pos": "verb",
+  "ru": [
+   "писать"
+  ],
+  "emoji": "✍️",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-pinakas",
+  "type": "word",
+  "el": "πίνακας",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "доска"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-metafrazo",
+  "type": "word",
+  "el": "μεταφράζω",
+  "pos": "verb",
+  "ru": [
+   "переводить"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-meta",
+  "type": "word",
+  "el": "μετά",
+  "pos": "adv",
+  "ru": [
+   "после",
+   "потом"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-pigaino",
+  "type": "word",
+  "el": "πηγαίνω",
+  "pos": "verb",
+  "ru": [
+   "идти",
+   "ходить"
+  ],
+  "emoji": "🚶",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-exo",
+  "type": "word",
+  "el": "έξω",
+  "pos": "adv",
+  "ru": [
+   "снаружи",
+   "на улице"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-epanalamvano",
+  "type": "word",
+  "el": "επαναλαμβάνω",
+  "pos": "verb",
+  "ru": [
+   "повторять"
+  ],
+  "emoji": "🔁",
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "w-idiotikos",
+  "type": "word",
+  "el": "ιδιωτικός",
+  "pos": "adj",
+  "ru": [
+   "частный"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-giatros",
+  "type": "word",
+  "el": "γιατρός",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "врач"
+  ],
+  "emoji": "🩺",
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-dimosios",
+  "type": "word",
+  "el": "δημόσιος",
+  "pos": "adj",
+  "ru": [
+   "государственный"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-syntaxiouchos",
+  "type": "word",
+  "el": "συνταξιούχος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "пенсионер"
+  ],
+  "emoji": "👴",
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-anergos",
+  "type": "word",
+  "el": "άνεργος",
+  "pos": "adj",
+  "ru": [
+   "безработный"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-servitoros",
+  "type": "word",
+  "el": "σερβιτόρος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "официант"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-kyprios",
+  "type": "word",
+  "el": "Κύπριος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "киприот"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-kypria",
+  "type": "word",
+  "el": "Κύπρια",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "киприотка"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-israilinos",
+  "type": "word",
+  "el": "Ισραηλινός",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "израильтянин"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-israilini",
+  "type": "word",
+  "el": "Ισραηλινή",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "израильтянка"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-rosos",
+  "type": "word",
+  "el": "Ρώσος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "русский (мужчина)"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-rosida",
+  "type": "word",
+  "el": "Ρωσίδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "русская (женщина)"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-ellinas",
+  "type": "word",
+  "el": "Έλληνας",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "грек"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-ellinida",
+  "type": "word",
+  "el": "Ελληνίδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "гречанка"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-anglos",
+  "type": "word",
+  "el": "Άγγλος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "англичанин"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-anglida",
+  "type": "word",
+  "el": "Αγγλίδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "англичанка"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-tourkos",
+  "type": "word",
+  "el": "Τούρκος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "турок"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-tourkala",
+  "type": "word",
+  "el": "Τουρκάλα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "турчанка"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-rosia",
+  "type": "word",
+  "el": "Ρωσία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Россия"
+  ],
+  "emoji": "🇷🇺",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-anglia",
+  "type": "word",
+  "el": "Αγγλία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Англия"
+  ],
+  "emoji": "🇬🇧",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-israil",
+  "type": "word",
+  "el": "Ισραήλ",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "Израиль"
+  ],
+  "emoji": "🇮🇱",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-ameriki",
+  "type": "word",
+  "el": "Αμερική",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Америка"
+  ],
+  "emoji": "🇺🇸",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-tourkia",
+  "type": "word",
+  "el": "Τουρκία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Турция"
+  ],
+  "emoji": "🇹🇷",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-kina",
+  "type": "word",
+  "el": "Κίνα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Китай"
+  ],
+  "emoji": "🇨🇳",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-ellada",
+  "type": "word",
+  "el": "Ελλάδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Греция"
+  ],
+  "emoji": "🇬🇷",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-kypros",
+  "type": "word",
+  "el": "Κύπρος",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Кипр"
+  ],
+  "emoji": "🇨🇾",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-oukrania",
+  "type": "word",
+  "el": "Ουκρανία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Украина"
+  ],
+  "emoji": "🇺🇦",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-polonia",
+  "type": "word",
+  "el": "Πολωνία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Польша"
+  ],
+  "emoji": "🇵🇱",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-elvetia",
+  "type": "word",
+  "el": "Ελβετία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "Швейцария"
+  ],
+  "emoji": "🇨🇭",
+  "tags": [
+   "страны"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-ellinika",
+  "type": "word",
+  "el": "ελληνικά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "греческий язык"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-rosika",
+  "type": "word",
+  "el": "ρωσικά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "русский язык"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-anglika",
+  "type": "word",
+  "el": "αγγλικά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "английский язык"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-tourkika",
+  "type": "word",
+  "el": "τουρκικά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "турецкий язык"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-kinezika",
+  "type": "word",
+  "el": "κινέζικα",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "китайский язык"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-evraika",
+  "type": "word",
+  "el": "εβραϊκά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "иврит"
+  ],
+  "tags": [
+   "языки"
+  ],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-vazo",
+  "type": "word",
+  "el": "βάζω",
+  "pos": "verb",
+  "ru": [
+   "класть",
+   "ставить"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-meno",
+  "type": "word",
+  "el": "μένω",
+  "pos": "verb",
+  "ru": [
+   "жить (где-то)"
+  ],
+  "emoji": "🏠",
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "w-poios",
+  "type": "word",
+  "el": "ποιος",
+  "pos": "other",
+  "ru": [
+   "кто? какой? (м. р.)"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-poia",
+  "type": "word",
+  "el": "ποια",
+  "pos": "other",
+  "ru": [
+   "кто? какая? (ж. р.)"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-poio",
+  "type": "word",
+  "el": "ποιο",
+  "pos": "other",
+  "ru": [
+   "что? какое? (ср. р.)"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ti",
+  "type": "word",
+  "el": "τι",
+  "pos": "other",
+  "ru": [
+   "что?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-pou",
+  "type": "word",
+  "el": "πού",
+  "pos": "other",
+  "ru": [
+   "где?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-apo-pou",
+  "type": "word",
+  "el": "από πού",
+  "pos": "other",
+  "ru": [
+   "откуда?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-pos",
+  "type": "word",
+  "el": "πώς",
+  "pos": "other",
+  "ru": [
+   "как?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-poso",
+  "type": "word",
+  "el": "πόσο",
+  "pos": "other",
+  "ru": [
+   "сколько?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-pote-q",
+  "type": "word",
+  "el": "πότε",
+  "pos": "other",
+  "ru": [
+   "когда?"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-giati",
+  "type": "word",
+  "el": "γιατί",
+  "pos": "other",
+  "ru": [
+   "почему?",
+   "потому что"
+  ],
+  "tags": [
+   "вопросы"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-miden",
+  "type": "word",
+  "el": "μηδέν",
+  "pos": "other",
+  "ru": [
+   "ноль (0)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ena",
+  "type": "word",
+  "el": "ένα",
+  "pos": "other",
+  "ru": [
+   "один (1)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dyo",
+  "type": "word",
+  "el": "δύο",
+  "pos": "other",
+  "ru": [
+   "два (2)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-tria",
+  "type": "word",
+  "el": "τρία",
+  "pos": "other",
+  "ru": [
+   "три (3)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-tessera",
+  "type": "word",
+  "el": "τέσσερα",
+  "pos": "other",
+  "ru": [
+   "четыре (4)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-pente",
+  "type": "word",
+  "el": "πέντε",
+  "pos": "other",
+  "ru": [
+   "пять (5)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-exi",
+  "type": "word",
+  "el": "έξι",
+  "pos": "other",
+  "ru": [
+   "шесть (6)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-efta",
+  "type": "word",
+  "el": "εφτά",
+  "pos": "other",
+  "ru": [
+   "семь (7)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ochto",
+  "type": "word",
+  "el": "οχτώ",
+  "pos": "other",
+  "ru": [
+   "восемь (8)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ennia",
+  "type": "word",
+  "el": "εννιά",
+  "pos": "other",
+  "ru": [
+   "девять (9)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-deka",
+  "type": "word",
+  "el": "δέκα",
+  "pos": "other",
+  "ru": [
+   "десять (10)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-enteka",
+  "type": "word",
+  "el": "έντεκα",
+  "pos": "other",
+  "ru": [
+   "одиннадцать (11)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dodeka",
+  "type": "word",
+  "el": "δώδεκα",
+  "pos": "other",
+  "ru": [
+   "двенадцать (12)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekatria",
+  "type": "word",
+  "el": "δεκατρία",
+  "pos": "other",
+  "ru": [
+   "тринадцать (13)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekatessera",
+  "type": "word",
+  "el": "δεκατέσσερα",
+  "pos": "other",
+  "ru": [
+   "четырнадцать (14)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekapente",
+  "type": "word",
+  "el": "δεκαπέντε",
+  "pos": "other",
+  "ru": [
+   "пятнадцать (15)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekaexi",
+  "type": "word",
+  "el": "δεκαέξι",
+  "pos": "other",
+  "ru": [
+   "шестнадцать (16)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekaefta",
+  "type": "word",
+  "el": "δεκαεφτά",
+  "pos": "other",
+  "ru": [
+   "семнадцать (17)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekaochto",
+  "type": "word",
+  "el": "δεκαοχτώ",
+  "pos": "other",
+  "ru": [
+   "восемнадцать (18)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-dekaennia",
+  "type": "word",
+  "el": "δεκαεννιά",
+  "pos": "other",
+  "ru": [
+   "девятнадцать (19)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-eikosi",
+  "type": "word",
+  "el": "είκοσι",
+  "pos": "other",
+  "ru": [
+   "двадцать (20)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-trianta",
+  "type": "word",
+  "el": "τριάντα",
+  "pos": "other",
+  "ru": [
+   "тридцать (30)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-saranta",
+  "type": "word",
+  "el": "σαράντα",
+  "pos": "other",
+  "ru": [
+   "сорок (40)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-peninta",
+  "type": "word",
+  "el": "πενήντα",
+  "pos": "other",
+  "ru": [
+   "пятьдесят (50)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-exinta",
+  "type": "word",
+  "el": "εξήντα",
+  "pos": "other",
+  "ru": [
+   "шестьдесят (60)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-evdominta",
+  "type": "word",
+  "el": "εβδομήντα",
+  "pos": "other",
+  "ru": [
+   "семьдесят (70)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ogdonta",
+  "type": "word",
+  "el": "ογδόντα",
+  "pos": "other",
+  "ru": [
+   "восемьдесят (80)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-eneninta",
+  "type": "word",
+  "el": "ενενήντα",
+  "pos": "other",
+  "ru": [
+   "девяносто (90)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-ekato",
+  "type": "word",
+  "el": "εκατό",
+  "pos": "other",
+  "ru": [
+   "сто (100)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "w-louloudia",
+  "type": "word",
+  "el": "λουλούδια",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "цветы"
+  ],
+  "emoji": "💐",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-vouna",
+  "type": "word",
+  "el": "βουνά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "горы"
+  ],
+  "emoji": "⛰️",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-skafos",
+  "type": "word",
+  "el": "σκάφος",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "судно",
+   "яхта"
+  ],
+  "emoji": "⛵",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-thalassa",
+  "type": "word",
+  "el": "θάλασσα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "море"
+  ],
+  "emoji": "🌊",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-skala",
+  "type": "word",
+  "el": "σκάλα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "лестница"
+  ],
+  "emoji": "🪜",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-pisina",
+  "type": "word",
+  "el": "πισίνα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "бассейн"
+  ],
+  "emoji": "🏊",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-mou",
+  "type": "word",
+  "el": "μου",
+  "pos": "pron",
+  "ru": [
+   "мой (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-sou",
+  "type": "word",
+  "el": "σου",
+  "pos": "pron",
+  "ru": [
+   "твой (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-tou",
+  "type": "word",
+  "el": "του",
+  "pos": "pron",
+  "ru": [
+   "его (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-tis",
+  "type": "word",
+  "el": "της",
+  "pos": "pron",
+  "ru": [
+   "её (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-mas",
+  "type": "word",
+  "el": "μας",
+  "pos": "pron",
+  "ru": [
+   "наш (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-sas",
+  "type": "word",
+  "el": "σας",
+  "pos": "pron",
+  "ru": [
+   "ваш (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-tous",
+  "type": "word",
+  "el": "τους",
+  "pos": "pron",
+  "ru": [
+   "их (после сущ.)"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-ergatis",
+  "type": "word",
+  "el": "εργάτης",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "рабочий"
+  ],
+  "emoji": "👷",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-fabrika",
+  "type": "word",
+  "el": "φάμπρικα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "фабрика"
+  ],
+  "emoji": "🏭",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-didasko",
+  "type": "word",
+  "el": "διδάσκω",
+  "pos": "verb",
+  "ru": [
+   "преподавать"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-kathe-evdomada",
+  "type": "word",
+  "el": "κάθε εβδομάδα",
+  "pos": "adv",
+  "ru": [
+   "каждую неделю"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-paralia",
+  "type": "word",
+  "el": "παραλία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "пляж"
+  ],
+  "emoji": "🏖️",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-edo",
+  "type": "word",
+  "el": "εδώ",
+  "pos": "adv",
+  "ru": [
+   "здесь",
+   "тут"
+  ],
+  "emoji": "📍",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-ekei",
+  "type": "word",
+  "el": "εκεί",
+  "pos": "adv",
+  "ru": [
+   "там"
+  ],
+  "emoji": "👉",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-kinito",
+  "type": "word",
+  "el": "κινητό",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "мобильный телефон"
+  ],
+  "emoji": "📱",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-tilefono",
+  "type": "word",
+  "el": "τηλέφωνο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "телефон"
+  ],
+  "emoji": "☎️",
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "w-chimeia",
+  "type": "word",
+  "el": "χημεία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "химия"
+  ],
+  "emoji": "🧪",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-viologia",
+  "type": "word",
+  "el": "βιολογία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "биология"
+  ],
+  "emoji": "🧬",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-ap-exo",
+  "type": "word",
+  "el": "απ' έξω",
+  "pos": "adv",
+  "ru": [
+   "наизусть"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-monachogios",
+  "type": "word",
+  "el": "μοναχογιός",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "единственный сын"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-monachokori",
+  "type": "word",
+  "el": "μοναχοκόρη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "единственная дочь"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-goneis",
+  "type": "word",
+  "el": "γονείς",
+  "article": "οι",
+  "pos": "noun",
+  "ru": [
+   "родители"
+  ],
+  "emoji": "👪",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-pantremenos",
+  "type": "word",
+  "el": "παντρεμένος",
+  "pos": "adj",
+  "ru": [
+   "женатый",
+   "замужем"
+  ],
+  "emoji": "💍",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-agamos",
+  "type": "word",
+  "el": "άγαμος",
+  "pos": "adj",
+  "ru": [
+   "холостой",
+   "не в браке"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-diazygio",
+  "type": "word",
+  "el": "διαζύγιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "развод"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-kosmos",
+  "type": "word",
+  "el": "κόσμος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "люди",
+   "народ",
+   "мир"
+  ],
+  "emoji": "🌍",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-fagito",
+  "type": "word",
+  "el": "φαγητό",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "еда"
+  ],
+  "emoji": "🍲",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-oikogeneia",
+  "type": "word",
+  "el": "οικογένεια",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "семья"
+  ],
+  "emoji": "👨‍👩‍👧",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-gynaika",
+  "type": "word",
+  "el": "γυναίκα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "женщина",
+   "жена"
+  ],
+  "emoji": "👩",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-zo",
+  "type": "word",
+  "el": "ζω",
+  "pos": "verb",
+  "ru": [
+   "жить"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-vlepo",
+  "type": "word",
+  "el": "βλέπω",
+  "pos": "verb",
+  "ru": [
+   "видеть",
+   "смотреть"
+  ],
+  "emoji": "👀",
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "w-rotao",
+  "type": "word",
+  "el": "ρωτάω",
+  "pos": "verb",
+  "ru": [
+   "спрашивать"
+  ],
+  "emoji": "❓",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-apantao",
+  "type": "word",
+  "el": "απαντάω",
+  "pos": "verb",
+  "ru": [
+   "отвечать"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-apantisi",
+  "type": "word",
+  "el": "απάντηση",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "ответ"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-panta",
+  "type": "word",
+  "el": "πάντα",
+  "pos": "adv",
+  "ru": [
+   "всегда"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-synithos",
+  "type": "word",
+  "el": "συνήθως",
+  "pos": "adv",
+  "ru": [
+   "обычно"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-spania",
+  "type": "word",
+  "el": "σπάνια",
+  "pos": "adv",
+  "ru": [
+   "редко"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-kamia-fora",
+  "type": "word",
+  "el": "καμιά φορά",
+  "pos": "adv",
+  "ru": [
+   "иногда"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-pote",
+  "type": "word",
+  "el": "ποτέ",
+  "pos": "adv",
+  "ru": [
+   "никогда"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-ypologistis",
+  "type": "word",
+  "el": "υπολογιστής",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "компьютер"
+  ],
+  "emoji": "💻",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-paizo",
+  "type": "word",
+  "el": "παίζω",
+  "pos": "verb",
+  "ru": [
+   "играть"
+  ],
+  "emoji": "🎮",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-basket",
+  "type": "word",
+  "el": "μπάσκετ",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "баскетбол"
+  ],
+  "emoji": "🏀",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-mageirevo",
+  "type": "word",
+  "el": "μαγειρεύω",
+  "pos": "verb",
+  "ru": [
+   "готовить (еду)"
+  ],
+  "emoji": "🍳",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-kano",
+  "type": "word",
+  "el": "κάνω",
+  "pos": "verb",
+  "ru": [
+   "делать"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-soupa",
+  "type": "word",
+  "el": "σούπα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "суп"
+  ],
+  "emoji": "🍜",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-krasi",
+  "type": "word",
+  "el": "κρασί",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "вино"
+  ],
+  "emoji": "🍷",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-pino",
+  "type": "word",
+  "el": "πίνω",
+  "pos": "verb",
+  "ru": [
+   "пить"
+  ],
+  "emoji": "🥤",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-koimamai",
+  "type": "word",
+  "el": "κοιμάμαι",
+  "pos": "verb",
+  "ru": [
+   "спать"
+  ],
+  "emoji": "😴",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-evdomada",
+  "type": "word",
+  "el": "εβδομάδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "неделя"
+  ],
+  "emoji": "📅",
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "w-xero",
+  "type": "word",
+  "el": "ξέρω",
+  "pos": "verb",
+  "ru": [
+   "знать"
+  ],
+  "emoji": "🧠",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-doulevo",
+  "type": "word",
+  "el": "δουλεύω",
+  "pos": "verb",
+  "ru": [
+   "работать"
+  ],
+  "emoji": "💼",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-diavazo",
+  "type": "word",
+  "el": "διαβάζω",
+  "pos": "verb",
+  "ru": [
+   "читать",
+   "учить (уроки)"
+  ],
+  "emoji": "📖",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-arga",
+  "type": "word",
+  "el": "αργά",
+  "pos": "adv",
+  "ru": [
+   "поздно",
+   "медленно"
+  ],
+  "emoji": "🐢",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-tora",
+  "type": "word",
+  "el": "τώρα",
+  "pos": "adv",
+  "ru": [
+   "сейчас"
+  ],
+  "emoji": "⏱️",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-spiti",
+  "type": "word",
+  "el": "σπίτι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "дом"
+  ],
+  "emoji": "🏠",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-vivliothiki",
+  "type": "word",
+  "el": "βιβλιοθήκη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "библиотека"
+  ],
+  "emoji": "📚",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-panepistimio",
+  "type": "word",
+  "el": "πανεπιστήμιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "университет"
+  ],
+  "emoji": "🎓",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-mesimeri",
+  "type": "word",
+  "el": "μεσημέρι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "полдень",
+   "днём"
+  ],
+  "emoji": "🕛",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-parko",
+  "type": "word",
+  "el": "πάρκο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "парк"
+  ],
+  "emoji": "🌳",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-dialogos",
+  "type": "word",
+  "el": "διάλογος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "диалог"
+  ],
+  "emoji": "💬",
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "w-alitheia",
+  "type": "word",
+  "el": "αλήθεια",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "правда"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-proino",
+  "type": "word",
+  "el": "πρωινό",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "завтрак"
+  ],
+  "emoji": "🍳",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-voutyro",
+  "type": "word",
+  "el": "βούτυρο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "сливочное масло"
+  ],
+  "emoji": "🧈",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-loipon",
+  "type": "word",
+  "el": "λοιπόν",
+  "pos": "other",
+  "ru": [
+   "итак",
+   "ну"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-krouasan",
+  "type": "word",
+  "el": "κρουασάν",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "круассан"
+  ],
+  "emoji": "🥐",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-zachari",
+  "type": "word",
+  "el": "ζάχαρη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "сахар"
+  ],
+  "emoji": "🍬",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-tyri",
+  "type": "word",
+  "el": "τυρί",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "сыр"
+  ],
+  "emoji": "🧀",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-trapezi",
+  "type": "word",
+  "el": "τραπέζι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "стол"
+  ],
+  "emoji": "🪑",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-katalogos",
+  "type": "word",
+  "el": "κατάλογος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "меню"
+  ],
+  "emoji": "📋",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-kafes",
+  "type": "word",
+  "el": "καφές",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "кофе"
+  ],
+  "emoji": "☕",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-plirono",
+  "type": "word",
+  "el": "πληρώνω",
+  "pos": "verb",
+  "ru": [
+   "платить"
+  ],
+  "emoji": "💳",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-metrita",
+  "type": "word",
+  "el": "μετρητά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "наличные"
+  ],
+  "emoji": "💶",
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "w-archizo",
+  "type": "word",
+  "el": "αρχίζω",
+  "pos": "verb",
+  "ru": [
+   "начинать"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-mpaino",
+  "type": "word",
+  "el": "μπαίνω",
+  "pos": "verb",
+  "ru": [
+   "входить"
+  ],
+  "emoji": "🚪",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-pao",
+  "type": "word",
+  "el": "πάω",
+  "pos": "verb",
+  "ru": [
+   "идти"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-spoudazo",
+  "type": "word",
+  "el": "σπουδάζω",
+  "pos": "verb",
+  "ru": [
+   "учиться (в вузе)"
+  ],
+  "emoji": "🎓",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-se",
+  "type": "word",
+  "el": "σε",
+  "pos": "other",
+  "ru": [
+   "в",
+   "на"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-apo",
+  "type": "word",
+  "el": "από",
+  "pos": "other",
+  "ru": [
+   "из",
+   "от"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-me",
+  "type": "word",
+  "el": "με",
+  "pos": "other",
+  "ru": [
+   "с"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-gia",
+  "type": "word",
+  "el": "για",
+  "pos": "other",
+  "ru": [
+   "о",
+   "для",
+   "за"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-mechri",
+  "type": "word",
+  "el": "μέχρι",
+  "pos": "other",
+  "ru": [
+   "до"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-pros",
+  "type": "word",
+  "el": "προς",
+  "pos": "other",
+  "ru": [
+   "к",
+   "по направлению к"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-anti",
+  "type": "word",
+  "el": "αντί",
+  "pos": "other",
+  "ru": [
+   "вместо"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-kata",
+  "type": "word",
+  "el": "κατά",
+  "pos": "other",
+  "ru": [
+   "против",
+   "около"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-choris",
+  "type": "word",
+  "el": "χωρίς",
+  "pos": "other",
+  "ru": [
+   "без"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-pano-se",
+  "type": "word",
+  "el": "πάνω σε",
+  "pos": "other",
+  "ru": [
+   "на (сверху)"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-pano-apo",
+  "type": "word",
+  "el": "πάνω από",
+  "pos": "other",
+  "ru": [
+   "над"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-kato-apo",
+  "type": "word",
+  "el": "κάτω από",
+  "pos": "other",
+  "ru": [
+   "под"
+  ],
+  "tags": [
+   "предлоги"
+  ],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-lathos",
+  "type": "word",
+  "el": "λάθος",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "ошибка"
+  ],
+  "emoji": "❌",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-nychta",
+  "type": "word",
+  "el": "νύχτα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "ночь"
+  ],
+  "emoji": "🌙",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-deipno",
+  "type": "word",
+  "el": "δείπνο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "ужин"
+  ],
+  "emoji": "🍽️",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-melos",
+  "type": "word",
+  "el": "μέλος",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "член (семьи)"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-noikokyra",
+  "type": "word",
+  "el": "νοικοκυρά",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "домохозяйка"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-magazi",
+  "type": "word",
+  "el": "μαγαζί",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "магазин"
+  ],
+  "emoji": "🏪",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-trapeza",
+  "type": "word",
+  "el": "τράπεζα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "банк"
+  ],
+  "emoji": "🏦",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-kipos",
+  "type": "word",
+  "el": "κήπος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "сад"
+  ],
+  "emoji": "🌷",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-chamogelao",
+  "type": "word",
+  "el": "χαμογελάω",
+  "pos": "verb",
+  "ru": [
+   "улыбаться"
+  ],
+  "emoji": "😊",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-kratao",
+  "type": "word",
+  "el": "κρατάω",
+  "pos": "verb",
+  "ru": [
+   "держать"
+  ],
+  "emoji": "✊",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-pairno",
+  "type": "word",
+  "el": "παίρνω",
+  "pos": "verb",
+  "ru": [
+   "брать"
+  ],
+  "emoji": "🤲",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-dino",
+  "type": "word",
+  "el": "δίνω",
+  "pos": "verb",
+  "ru": [
+   "давать"
+  ],
+  "emoji": "🎁",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-mazi",
+  "type": "word",
+  "el": "μαζί",
+  "pos": "adv",
+  "ru": [
+   "вместе"
+  ],
+  "emoji": "🤝",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-voithao",
+  "type": "word",
+  "el": "βοηθάω",
+  "pos": "verb",
+  "ru": [
+   "помогать"
+  ],
+  "emoji": "🆘",
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "w-charoumenos",
+  "type": "word",
+  "el": "χαρούμενος",
+  "pos": "adj",
+  "ru": [
+   "радостный",
+   "весёлый"
+  ],
+  "emoji": "😄",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-otan",
+  "type": "word",
+  "el": "όταν",
+  "pos": "other",
+  "ru": [
+   "когда (в придаточном)"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-parea",
+  "type": "word",
+  "el": "παρέα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "компания (друзей)"
+  ],
+  "emoji": "👯",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-fengari",
+  "type": "word",
+  "el": "φεγγάρι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "луна"
+  ],
+  "emoji": "🌕",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-chronos",
+  "type": "word",
+  "el": "χρόνος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "время",
+   "год"
+  ],
+  "emoji": "⏳",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-kairos",
+  "type": "word",
+  "el": "καιρός",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "погода"
+  ],
+  "emoji": "🌤️",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-nisi",
+  "type": "word",
+  "el": "νησί",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "остров"
+  ],
+  "emoji": "🏝️",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-iliotherapeia",
+  "type": "word",
+  "el": "ηλιοθεραπεία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "загар",
+   "загорание"
+  ],
+  "emoji": "😎",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-tavernaki",
+  "type": "word",
+  "el": "ταβερνάκι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "таверночка"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-chtapodi",
+  "type": "word",
+  "el": "χταπόδι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "осьминог"
+  ],
+  "emoji": "🐙",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-varka",
+  "type": "word",
+  "el": "βάρκα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "лодка"
+  ],
+  "emoji": "🚣",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-kapou-kapou",
+  "type": "word",
+  "el": "κάπου κάπου",
+  "pos": "adv",
+  "ru": [
+   "иногда",
+   "время от времени"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-tragoudi",
+  "type": "word",
+  "el": "τραγούδι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "песня"
+  ],
+  "emoji": "🎵",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-ekei-konta",
+  "type": "word",
+  "el": "εκεί κοντά",
+  "pos": "adv",
+  "ru": [
+   "неподалёку"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-milo",
+  "type": "word",
+  "el": "μήλο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "яблоко"
+  ],
+  "emoji": "🍎",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-kokkinos",
+  "type": "word",
+  "el": "κόκκινος",
+  "pos": "adj",
+  "ru": [
+   "красный"
+  ],
+  "emoji": "🔴",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-aftokinito",
+  "type": "word",
+  "el": "αυτοκίνητο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "машина",
+   "автомобиль"
+  ],
+  "emoji": "🚗",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-milao",
+  "type": "word",
+  "el": "μιλάω",
+  "pos": "verb",
+  "ru": [
+   "говорить (с кем-то)"
+  ],
+  "emoji": "🗣️",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-kostizei",
+  "type": "word",
+  "el": "κοστίζει",
+  "pos": "verb",
+  "ru": [
+   "стоит (о цене)"
+  ],
+  "emoji": "💰",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-atomo",
+  "type": "word",
+  "el": "άτομο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "человек",
+   "персона"
+  ],
+  "emoji": "🧍",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-konta",
+  "type": "word",
+  "el": "κοντά",
+  "pos": "adv",
+  "ru": [
+   "рядом",
+   "близко"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-ammos",
+  "type": "word",
+  "el": "άμμος",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "песок"
+  ],
+  "emoji": "🏜️",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-petra",
+  "type": "word",
+  "el": "πέτρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "камень"
+  ],
+  "emoji": "🪨",
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "w-leo",
+  "type": "word",
+  "el": "λέω",
+  "pos": "verb",
+  "ru": [
+   "говорить",
+   "сказать"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-troo",
+  "type": "word",
+  "el": "τρώω",
+  "pos": "verb",
+  "ru": [
+   "есть (кушать)"
+  ],
+  "emoji": "🍽️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-akouo",
+  "type": "word",
+  "el": "ακούω",
+  "pos": "verb",
+  "ru": [
+   "слышать",
+   "слушать"
+  ],
+  "emoji": "👂",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kati",
+  "type": "word",
+  "el": "κάτι",
+  "pos": "pron",
+  "ru": [
+   "что-то"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kapoios",
+  "type": "word",
+  "el": "κάποιος",
+  "pos": "pron",
+  "ru": [
+   "кто-то"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kapou",
+  "type": "word",
+  "el": "κάπου",
+  "pos": "adv",
+  "ru": [
+   "где-то"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kapote",
+  "type": "word",
+  "el": "κάποτε",
+  "pos": "adv",
+  "ru": [
+   "когда-то",
+   "когда-нибудь"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kapos",
+  "type": "word",
+  "el": "κάπως",
+  "pos": "adv",
+  "ru": [
+   "как-то"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-aeras",
+  "type": "word",
+  "el": "αέρας",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "ветер",
+   "воздух"
+  ],
+  "emoji": "💨",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-synnefa",
+  "type": "word",
+  "el": "σύννεφα",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "облака"
+  ],
+  "emoji": "☁️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-liakada",
+  "type": "word",
+  "el": "λιακάδα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "солнечная погода"
+  ],
+  "emoji": "☀️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-chioni",
+  "type": "word",
+  "el": "χιόνι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "снег"
+  ],
+  "emoji": "❄️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kryo",
+  "type": "word",
+  "el": "κρύο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "холод"
+  ],
+  "emoji": "🥶",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-zesti",
+  "type": "word",
+  "el": "ζέστη",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "жара"
+  ],
+  "emoji": "🥵",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-aisiodoxia",
+  "type": "word",
+  "el": "αισιοδοξία",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "оптимизм"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-mousiki",
+  "type": "word",
+  "el": "μουσική",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "музыка"
+  ],
+  "emoji": "🎶",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-taverna",
+  "type": "word",
+  "el": "ταβέρνα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "таверна"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-kreas",
+  "type": "word",
+  "el": "κρέας",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "мясо"
+  ],
+  "emoji": "🥩",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-sosta",
+  "type": "word",
+  "el": "σωστά",
+  "pos": "adv",
+  "ru": [
+   "правильно"
+  ],
+  "emoji": "✅",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-frouta",
+  "type": "word",
+  "el": "φρούτα",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "фрукты"
+  ],
+  "emoji": "🍉",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-lachanika",
+  "type": "word",
+  "el": "λαχανικά",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "овощи"
+  ],
+  "emoji": "🥦",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-angouri",
+  "type": "word",
+  "el": "αγγούρι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "огурец"
+  ],
+  "emoji": "🥒",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-patata",
+  "type": "word",
+  "el": "πατάτα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "картофель"
+  ],
+  "emoji": "🥔",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-rodakino",
+  "type": "word",
+  "el": "ροδάκινο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "персик"
+  ],
+  "emoji": "🍑",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-poulao",
+  "type": "word",
+  "el": "πουλάω",
+  "pos": "verb",
+  "ru": [
+   "продавать"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-agorazo",
+  "type": "word",
+  "el": "αγοράζω",
+  "pos": "verb",
+  "ru": [
+   "покупать"
+  ],
+  "emoji": "🛒",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-forao",
+  "type": "word",
+  "el": "φοράω",
+  "pos": "verb",
+  "ru": [
+   "носить (одежду)"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-fousta",
+  "type": "word",
+  "el": "φούστα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "юбка"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-agoria",
+  "type": "word",
+  "el": "αγόρια",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "мальчики"
+  ],
+  "emoji": "👦",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-mpala",
+  "type": "word",
+  "el": "μπάλα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "мяч"
+  ],
+  "emoji": "⚽",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-portokali",
+  "type": "word",
+  "el": "πορτοκαλί",
+  "pos": "adj",
+  "ru": [
+   "оранжевый"
+  ],
+  "emoji": "🟠",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-ble",
+  "type": "word",
+  "el": "μπλε",
+  "pos": "adj",
+  "ru": [
+   "синий"
+  ],
+  "emoji": "🔵",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-aspros",
+  "type": "word",
+  "el": "άσπρος",
+  "pos": "adj",
+  "ru": [
+   "белый"
+  ],
+  "emoji": "⚪",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-roucha",
+  "type": "word",
+  "el": "ρούχα",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "одежда"
+  ],
+  "emoji": "👕",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-aristera",
+  "type": "word",
+  "el": "αριστερά",
+  "pos": "adv",
+  "ru": [
+   "слева",
+   "налево"
+  ],
+  "emoji": "⬅️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-dexia",
+  "type": "word",
+  "el": "δεξιά",
+  "pos": "adv",
+  "ru": [
+   "справа",
+   "направо"
+  ],
+  "emoji": "➡️",
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "w-nosokomeio",
+  "type": "word",
+  "el": "νοσοκομείο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "больница"
+  ],
+  "emoji": "🏥",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-domatio",
+  "type": "word",
+  "el": "δωμάτιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "комната"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-parathyro",
+  "type": "word",
+  "el": "παράθυρο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "окно"
+  ],
+  "emoji": "🪟",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-porta",
+  "type": "word",
+  "el": "πόρτα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "дверь"
+  ],
+  "emoji": "🚪",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-diamerisma",
+  "type": "word",
+  "el": "διαμέρισμα",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "квартира"
+  ],
+  "emoji": "🏢",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-kouzina",
+  "type": "word",
+  "el": "κουζίνα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "кухня",
+   "плита"
+  ],
+  "emoji": "🍳",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-saloni",
+  "type": "word",
+  "el": "σαλόνι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "гостиная"
+  ],
+  "emoji": "🛋️",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-krevatokamara",
+  "type": "word",
+  "el": "κρεβατοκάμαρα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "спальня"
+  ],
+  "emoji": "🛏️",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-ypnodomatio",
+  "type": "word",
+  "el": "υπνοδωμάτιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "спальня (комната)"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-paidiko-domatio",
+  "type": "word",
+  "el": "παιδικό δωμάτιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "детская комната"
+  ],
+  "emoji": "🧸",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-toualeta",
+  "type": "word",
+  "el": "τουαλέτα",
+  "article": "η",
+  "pos": "noun",
+  "ru": [
+   "туалет"
+  ],
+  "emoji": "🚽",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-mpanio",
+  "type": "word",
+  "el": "μπάνιο",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "ванная"
+  ],
+  "emoji": "🛁",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-orofos",
+  "type": "word",
+  "el": "όροφος",
+  "article": "ο",
+  "pos": "noun",
+  "ru": [
+   "этаж"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-yparchei",
+  "type": "word",
+  "el": "υπάρχει",
+  "pos": "verb",
+  "ru": [
+   "есть",
+   "имеется"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-protos",
+  "type": "word",
+  "el": "πρώτος",
+  "pos": "adj",
+  "ru": [
+   "первый"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-defteros",
+  "type": "word",
+  "el": "δεύτερος",
+  "pos": "adj",
+  "ru": [
+   "второй"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-tritos",
+  "type": "word",
+  "el": "τρίτος",
+  "pos": "adj",
+  "ru": [
+   "третий"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-tetartos",
+  "type": "word",
+  "el": "τέταρτος",
+  "pos": "adj",
+  "ru": [
+   "четвёртый"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-pemptos",
+  "type": "word",
+  "el": "πέμπτος",
+  "pos": "adj",
+  "ru": [
+   "пятый"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-mpalkoni",
+  "type": "word",
+  "el": "μπαλκόνι",
+  "article": "το",
+  "pos": "noun",
+  "ru": [
+   "балкон"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-opou",
+  "type": "word",
+  "el": "όπου",
+  "pos": "other",
+  "ru": [
+   "где (там, где)",
+   "куда угодно"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-oti",
+  "type": "word",
+  "el": "ό,τι",
+  "pos": "other",
+  "ru": [
+   "что (всё, что)"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-opote",
+  "type": "word",
+  "el": "όποτε",
+  "pos": "other",
+  "ru": [
+   "когда (всякий раз, когда)"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-opoios",
+  "type": "word",
+  "el": "όποιος",
+  "pos": "pron",
+  "ru": [
+   "кто (тот, кто)"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-megalos",
+  "type": "word",
+  "el": "μεγάλος",
+  "pos": "adj",
+  "ru": [
+   "большой"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-mikros",
+  "type": "word",
+  "el": "μικρός",
+  "pos": "adj",
+  "ru": [
+   "маленький"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-omorfos",
+  "type": "word",
+  "el": "όμορφος",
+  "pos": "adj",
+  "ru": [
+   "красивый"
+  ],
+  "emoji": "✨",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-thelo",
+  "type": "word",
+  "el": "θέλω",
+  "pos": "verb",
+  "ru": [
+   "хотеть"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-christougenna",
+  "type": "word",
+  "el": "Χριστούγεννα",
+  "article": "τα",
+  "pos": "noun",
+  "ru": [
+   "Рождество"
+  ],
+  "emoji": "🎄",
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-stolizo",
+  "type": "word",
+  "el": "στολίζω",
+  "pos": "verb",
+  "ru": [
+   "украшать"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "w-mesa",
+  "type": "word",
+  "el": "μέσα",
+  "pos": "adv",
+  "ru": [
+   "внутри"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-pano",
+  "type": "word",
+  "el": "πάνω",
+  "pos": "adv",
+  "ru": [
+   "наверху"
+  ],
+  "emoji": "⬆️",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-kato",
+  "type": "word",
+  "el": "κάτω",
+  "pos": "adv",
+  "ru": [
+   "внизу"
+  ],
+  "emoji": "⬇️",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-mprosta",
+  "type": "word",
+  "el": "μπροστά",
+  "pos": "adv",
+  "ru": [
+   "спереди"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-piso",
+  "type": "word",
+  "el": "πίσω",
+  "pos": "adv",
+  "ru": [
+   "сзади"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-dipla",
+  "type": "word",
+  "el": "δίπλα",
+  "pos": "adv",
+  "ru": [
+   "рядом (вплотную)"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-makria",
+  "type": "word",
+  "el": "μακριά",
+  "pos": "adv",
+  "ru": [
+   "далеко"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-eftheia",
+  "type": "word",
+  "el": "ευθεία",
+  "pos": "adv",
+  "ru": [
+   "прямо"
+  ],
+  "emoji": "⬆️",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-pantou",
+  "type": "word",
+  "el": "παντού",
+  "pos": "adv",
+  "ru": [
+   "везде"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-pouthena",
+  "type": "word",
+  "el": "πουθενά",
+  "pos": "adv",
+  "ru": [
+   "нигде"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-simera",
+  "type": "word",
+  "el": "σήμερα",
+  "pos": "adv",
+  "ru": [
+   "сегодня"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-avrio",
+  "type": "word",
+  "el": "αύριο",
+  "pos": "adv",
+  "ru": [
+   "завтра"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-chthes",
+  "type": "word",
+  "el": "χθες",
+  "pos": "adv",
+  "ru": [
+   "вчера"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-prin",
+  "type": "word",
+  "el": "πριν",
+  "pos": "adv",
+  "ru": [
+   "раньше",
+   "до"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-idi",
+  "type": "word",
+  "el": "ήδη",
+  "pos": "adv",
+  "ru": [
+   "уже"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-akoma",
+  "type": "word",
+  "el": "ακόμα",
+  "pos": "adv",
+  "ru": [
+   "ещё"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-noris",
+  "type": "word",
+  "el": "νωρίς",
+  "pos": "adv",
+  "ru": [
+   "рано"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-amesos",
+  "type": "word",
+  "el": "αμέσως",
+  "pos": "adv",
+  "ru": [
+   "сразу"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-syntoma",
+  "type": "word",
+  "el": "σύντομα",
+  "pos": "adv",
+  "ru": [
+   "скоро"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-tote",
+  "type": "word",
+  "el": "τότε",
+  "pos": "adv",
+  "ru": [
+   "тогда"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-pali",
+  "type": "word",
+  "el": "πάλι",
+  "pos": "adv",
+  "ru": [
+   "снова"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-merikes-fores",
+  "type": "word",
+  "el": "μερικές φορές",
+  "pos": "adv",
+  "ru": [
+   "иногда"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-kala",
+  "type": "word",
+  "el": "καλά",
+  "pos": "adv",
+  "ru": [
+   "хорошо"
+  ],
+  "emoji": "👍",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-aschima",
+  "type": "word",
+  "el": "άσχημα",
+  "pos": "adv",
+  "ru": [
+   "плохо"
+  ],
+  "emoji": "👎",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-grigora",
+  "type": "word",
+  "el": "γρήγορα",
+  "pos": "adv",
+  "ru": [
+   "быстро"
+  ],
+  "emoji": "🐇",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-siga",
+  "type": "word",
+  "el": "σιγά",
+  "pos": "adv",
+  "ru": [
+   "медленно",
+   "тихо"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-etsi",
+  "type": "word",
+  "el": "έτσι",
+  "pos": "adv",
+  "ru": [
+   "так"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-mono",
+  "type": "word",
+  "el": "μόνο",
+  "pos": "adv",
+  "ru": [
+   "только"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-akrivos",
+  "type": "word",
+  "el": "ακριβώς",
+  "pos": "adv",
+  "ru": [
+   "точно",
+   "ровно"
+  ],
+  "emoji": "🎯",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-poly",
+  "type": "word",
+  "el": "πολύ",
+  "pos": "adv",
+  "ru": [
+   "очень",
+   "много"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-arketa",
+  "type": "word",
+  "el": "αρκετά",
+  "pos": "adv",
+  "ru": [
+   "достаточно"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-toso",
+  "type": "word",
+  "el": "τόσο",
+  "pos": "adv",
+  "ru": [
+   "так",
+   "настолько"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-perissotero",
+  "type": "word",
+  "el": "περισσότερο",
+  "pos": "adv",
+  "ru": [
+   "больше"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-ligotero",
+  "type": "word",
+  "el": "λιγότερο",
+  "pos": "adv",
+  "ru": [
+   "меньше"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-schedon",
+  "type": "word",
+  "el": "σχεδόν",
+  "pos": "adv",
+  "ru": [
+   "почти"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-isos",
+  "type": "word",
+  "el": "ίσως",
+  "pos": "adv",
+  "ru": [
+   "может быть"
+  ],
+  "emoji": "🤔",
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-vevaia",
+  "type": "word",
+  "el": "βέβαια",
+  "pos": "adv",
+  "ru": [
+   "конечно"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-sigoura",
+  "type": "word",
+  "el": "σίγουρα",
+  "pos": "adv",
+  "ru": [
+   "наверняка",
+   "точно"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-episis",
+  "type": "word",
+  "el": "επίσης",
+  "pos": "adv",
+  "ru": [
+   "тоже",
+   "также"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ },
+ {
+  "id": "w-oute",
+  "type": "word",
+  "el": "ούτε",
+  "pos": "adv",
+  "ru": [
+   "тоже не",
+   "ни"
+  ],
+  "tags": [],
+  "lesson": "L17"
+ }
+]

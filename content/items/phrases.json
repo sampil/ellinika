@@ -1,1 +1,1779 @@
-[]
+[
+ {
+  "id": "p-kalimera",
+  "type": "phrase",
+  "el": "Καλημέρα!",
+  "ru": [
+   "Доброе утро!",
+   "Добрый день!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-kalispera",
+  "type": "phrase",
+  "el": "Καλησπέρα!",
+  "ru": [
+   "Добрый вечер!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-kalinychta",
+  "type": "phrase",
+  "el": "Καληνύχτα!",
+  "ru": [
+   "Спокойной ночи!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-geia-sas",
+  "type": "phrase",
+  "el": "Γεια σας!",
+  "ru": [
+   "Здравствуйте! (Вы)",
+   "До свидания! (Вы)"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-geia-sou",
+  "type": "phrase",
+  "el": "Γεια σου!",
+  "ru": [
+   "Привет! (ты)",
+   "Пока! (ты)"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-ti-kaneis",
+  "type": "phrase",
+  "el": "Τι κάνεις;",
+  "ru": [
+   "Как дела? (ты)"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-ti-kanete",
+  "type": "phrase",
+  "el": "Τι κάνετε;",
+  "ru": [
+   "Как дела? (Вы)"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-kala-efcharisto",
+  "type": "phrase",
+  "el": "Καλά, ευχαριστώ!",
+  "ru": [
+   "Хорошо, спасибо!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-esy",
+  "type": "phrase",
+  "el": "Εσύ;",
+  "ru": [
+   "А ты?"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-chairo-poly",
+  "type": "phrase",
+  "el": "Χαίρω πολύ!",
+  "ru": [
+   "Очень приятно!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-pos-se-lene",
+  "type": "phrase",
+  "el": "Πώς σε λένε;",
+  "ru": [
+   "Как тебя зовут?"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-me-lene",
+  "type": "phrase",
+  "el": "Με λένε Σεμιόν.",
+  "ru": [
+   "Меня зовут Семён."
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-apo-pou-eisai",
+  "type": "phrase",
+  "el": "Από πού είσαι;",
+  "ru": [
+   "Откуда ты?"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-eimai-apo-ti-rosia",
+  "type": "phrase",
+  "el": "Είμαι από τη Ρωσία.",
+  "ru": [
+   "Я из России."
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-episis",
+  "type": "phrase",
+  "el": "Επίσης!",
+  "ru": [
+   "Взаимно!",
+   "Тоже!"
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-den-eimai-apo-tin-kypro",
+  "type": "phrase",
+  "el": "Δεν είμαι από την Κύπρο.",
+  "ru": [
+   "Я не с Кипра."
+  ],
+  "tags": [],
+  "lesson": "L01"
+ },
+ {
+  "id": "p-ego-eimai",
+  "type": "phrase",
+  "el": "εγώ είμαι",
+  "ru": [
+   "я есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-esy-eisai",
+  "type": "phrase",
+  "el": "εσύ είσαι",
+  "ru": [
+   "ты есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-aftos-einai",
+  "type": "phrase",
+  "el": "αυτός είναι",
+  "ru": [
+   "он есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-emeis-eimaste",
+  "type": "phrase",
+  "el": "εμείς είμαστε",
+  "ru": [
+   "мы есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-eseis-eiste",
+  "type": "phrase",
+  "el": "εσείς είστε",
+  "ru": [
+   "вы есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-aftoi-einai",
+  "type": "phrase",
+  "el": "αυτοί είναι",
+  "ru": [
+   "они есть"
+  ],
+  "tags": [
+   "είμαι"
+  ],
+  "lesson": "L02"
+ },
+ {
+  "id": "p-gia-des",
+  "type": "phrase",
+  "el": "Για δες!",
+  "ru": [
+   "Ну-ка, посмотри!"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-apo-pou-eiste",
+  "type": "phrase",
+  "el": "Από πού είστε εσείς;",
+  "ru": [
+   "Откуда вы?"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-emeis-apo-tin-kina",
+  "type": "phrase",
+  "el": "Εμείς είμαστε από την Κίνα.",
+  "ru": [
+   "Мы из Китая."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-geia-sas-paidia",
+  "type": "phrase",
+  "el": "Γεια σας, παιδιά.",
+  "ru": [
+   "Привет, ребята."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-geia-sas-kyrie",
+  "type": "phrase",
+  "el": "Γεια σας, κύριε Ιωάννου.",
+  "ru": [
+   "Здравствуйте, господин Иоанну."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-aftos-einai-foititis",
+  "type": "phrase",
+  "el": "Αυτός είναι φοιτητής.",
+  "ru": [
+   "Он студент."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-emeis-eimaste-edo",
+  "type": "phrase",
+  "el": "Εμείς είμαστε εδώ.",
+  "ru": [
+   "Мы здесь."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-aftoi-einai-ekei",
+  "type": "phrase",
+  "el": "Αυτοί είναι εκεί.",
+  "ru": [
+   "Они там."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-esy-eisai-giatros",
+  "type": "phrase",
+  "el": "Εσύ είσαι γιατρός;",
+  "ru": [
+   "Ты врач?"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-den-einai-edo",
+  "type": "phrase",
+  "el": "Ο Γιάννης και η Ελένη δεν είναι εδώ.",
+  "ru": [
+   "Яннис и Элени не здесь."
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-emeis-eimaste-kala",
+  "type": "phrase",
+  "el": "Εμείς είμαστε καλά!",
+  "ru": [
+   "У нас всё хорошо!"
+  ],
+  "tags": [],
+  "lesson": "L03"
+ },
+ {
+  "id": "p-meno-stin",
+  "type": "phrase",
+  "el": "Μένω στην Αθήνα.",
+  "ru": [
+   "Я живу в Афинах."
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "p-eimai-foititis",
+  "type": "phrase",
+  "el": "Είμαι φοιτητής.",
+  "ru": [
+   "Я студент."
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "p-kano-volta",
+  "type": "phrase",
+  "el": "κάνω βόλτα",
+  "ru": [
+   "гулять",
+   "я гуляю"
+  ],
+  "tags": [],
+  "lesson": "L05"
+ },
+ {
+  "id": "p-perimene",
+  "type": "phrase",
+  "el": "Περίμενε!",
+  "ru": [
+   "Подожди!"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-martin-menei",
+  "type": "phrase",
+  "el": "Ο Μάρτιν μένει στο Ψυχικό.",
+  "ru": [
+   "Мартин живёт в Психико."
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-eimai-apo-ti-chalkida",
+  "type": "phrase",
+  "el": "Είμαι από τη Χαλκίδα, αλλά μένω στην Αθήνα.",
+  "ru": [
+   "Я из Халкиды, но живу в Афинах."
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-pou-menete-paidia",
+  "type": "phrase",
+  "el": "Πού μένετε, παιδιά;",
+  "ru": [
+   "Где вы живёте, ребята?"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-esy-pou-meneis",
+  "type": "phrase",
+  "el": "Εσύ πού μένεις;",
+  "ru": [
+   "А ты где живёшь?"
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-menoume-sto-peristeri",
+  "type": "phrase",
+  "el": "Η Ειρήνη κι εγώ μένουμε στο Περιστέρι.",
+  "ru": [
+   "Мы с Ирини живём в Перистери."
+  ],
+  "tags": [],
+  "lesson": "L06"
+ },
+ {
+  "id": "p-kala-eisai",
+  "type": "phrase",
+  "el": "Τι κάνεις, Βαγγέλη; Καλά είσαι;",
+  "ru": [
+   "Как дела, Вангелис? Всё хорошо?"
+  ],
+  "tags": [],
+  "lesson": "L07"
+ },
+ {
+  "id": "p-eikosi-ena",
+  "type": "phrase",
+  "el": "είκοσι ένα",
+  "ru": [
+   "двадцать один (21)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "p-ekaton-ena",
+  "type": "phrase",
+  "el": "εκατόν ένα",
+  "ru": [
+   "сто один (101)"
+  ],
+  "tags": [
+   "числа"
+  ],
+  "lesson": "L07"
+ },
+ {
+  "id": "p-to-spiti-mou",
+  "type": "phrase",
+  "el": "το σπίτι μου",
+  "ru": [
+   "мой дом"
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-o-filos-sou",
+  "type": "phrase",
+  "el": "ο φίλος σου",
+  "ru": [
+   "твой друг"
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-ti-einai-aftos",
+  "type": "phrase",
+  "el": "Τι είναι αυτός;",
+  "ru": [
+   "Кто он по профессии?"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-kano-mpanio",
+  "type": "phrase",
+  "el": "κάνω μπάνιο",
+  "ru": [
+   "купаться",
+   "я купаюсь"
+  ],
+  "tags": [],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-to-tilefono-mou",
+  "type": "phrase",
+  "el": "Το τηλέφωνό μου είναι…",
+  "ru": [
+   "Мой телефон…"
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-o-antras-tis",
+  "type": "phrase",
+  "el": "Ο άντρας της είναι από την Πολωνία.",
+  "ru": [
+   "Её муж из Польши."
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-to-paidi-mas",
+  "type": "phrase",
+  "el": "Το παιδί μας μένει στην Ελβετία.",
+  "ru": [
+   "Наш ребёнок живёт в Швейцарии."
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-o-giatros-tous",
+  "type": "phrase",
+  "el": "Ο γιατρός τους μένει στο Κολωνάκι.",
+  "ru": [
+   "Их врач живёт в Колонаки."
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-i-douleia-tou",
+  "type": "phrase",
+  "el": "Η δουλειά του είναι στον Πειραιά.",
+  "ru": [
+   "Его работа в Пирее."
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-pou-menei-i-kathigitria",
+  "type": "phrase",
+  "el": "Πού μένει η καθηγήτριά σου;",
+  "ru": [
+   "Где живёт твоя преподавательница?"
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-pou-einai-to-kinito",
+  "type": "phrase",
+  "el": "Πού είναι το κινητό σας;",
+  "ru": [
+   "Где ваш мобильный?"
+  ],
+  "tags": [
+   "притяжательные"
+  ],
+  "lesson": "L08"
+ },
+ {
+  "id": "p-rotame-kai-apantame",
+  "type": "phrase",
+  "el": "Ρωτάμε και απαντάμε.",
+  "ru": [
+   "Спрашиваем и отвечаем."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-malista",
+  "type": "phrase",
+  "el": "Μάλιστα!",
+  "ru": [
+   "Да, конечно!",
+   "Именно так!"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-den-xero-akoma",
+  "type": "phrase",
+  "el": "Δεν ξέρω ακόμα.",
+  "ru": [
+   "Я пока не знаю."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-oraia",
+  "type": "phrase",
+  "el": "Ωραία!",
+  "ru": [
+   "Отлично!",
+   "Прекрасно!"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-pes-mou",
+  "type": "phrase",
+  "el": "Πες μου!",
+  "ru": [
+   "Скажи мне!"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-se-parakalo",
+  "type": "phrase",
+  "el": "Σε παρακαλώ.",
+  "ru": [
+   "Пожалуйста (тебя прошу)."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-poios-einai-ekei",
+  "type": "phrase",
+  "el": "Ποιος είναι εκεί;",
+  "ru": [
+   "Кто там?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-zo-stin-kypro",
+  "type": "phrase",
+  "el": "Ζω στην Κύπρο.",
+  "ru": [
+   "Я живу на Кипре."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-mou-aresei-i-kypros",
+  "type": "phrase",
+  "el": "Μου αρέσει η Κύπρος.",
+  "ru": [
+   "Мне нравится Кипр."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-i-gynaika-mou-legetai",
+  "type": "phrase",
+  "el": "Η γυναίκα μου λέγεται…",
+  "ru": [
+   "Мою жену зовут…"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-oi-goneis-zoun",
+  "type": "phrase",
+  "el": "Οι γονείς της γυναίκας μου ζουν επίσης στη Ρωσία.",
+  "ru": [
+   "Родители моей жены тоже живут в России."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-pantremenos-q",
+  "type": "phrase",
+  "el": "Παντρεμένος;",
+  "ru": [
+   "Женат?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-poios-einai-aftos",
+  "type": "phrase",
+  "el": "Ποιος είναι αυτός;",
+  "ru": [
+   "Кто он?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-poia-einai-afti",
+  "type": "phrase",
+  "el": "Ποια είναι αυτή;",
+  "ru": [
+   "Кто она?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-pos-ton-lene",
+  "type": "phrase",
+  "el": "Πώς τον λένε;",
+  "ru": [
+   "Как его зовут?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-pos-ti-lene",
+  "type": "phrase",
+  "el": "Πώς τη λένε;",
+  "ru": [
+   "Как её зовут?"
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-spania-vlepo-ti-mama",
+  "type": "phrase",
+  "el": "Σπάνια βλέπω τη μαμά μου.",
+  "ru": [
+   "Я редко вижу маму."
+  ],
+  "tags": [],
+  "lesson": "L09"
+ },
+ {
+  "id": "p-ta-leme",
+  "type": "phrase",
+  "el": "Τα λέμε!",
+  "ru": [
+   "До встречи!",
+   "Увидимся!"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-chronia-polla",
+  "type": "phrase",
+  "el": "Χρόνια πολλά!",
+  "ru": [
+   "С праздником!",
+   "С днём рождения!"
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-kano-conj",
+  "type": "phrase",
+  "el": "κάνω, κάνεις, κάνει",
+  "ru": [
+   "я делаю, ты делаешь, он делает"
+  ],
+  "tags": [
+   "κάνω"
+  ],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-kanoume-conj",
+  "type": "phrase",
+  "el": "κάνουμε, κάνετε, κάνουν",
+  "ru": [
+   "мы делаем, вы делаете, они делают"
+  ],
+  "tags": [
+   "κάνω"
+  ],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-trogo-panta-soupa",
+  "type": "phrase",
+  "el": "Τρώω πάντα σούπα.",
+  "ru": [
+   "Я всегда ем суп."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-i-gynaika-mou-kanei-mpanio",
+  "type": "phrase",
+  "el": "Η γυναίκα μου κάνει συχνά μπάνιο στην πισίνα.",
+  "ru": [
+   "Моя жена часто купается в бассейне."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-den-epistrefo-arga",
+  "type": "phrase",
+  "el": "Συνήθως δεν επιστρέφω αργά στο σπίτι.",
+  "ru": [
+   "Обычно я не возвращаюсь домой поздно."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-echo-mathima-ellinikon",
+  "type": "phrase",
+  "el": "Έχω μάθημα ελληνικών κάθε εβδομάδα.",
+  "ru": [
+   "У меня урок греческого каждую неделю."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-kamia-fora-pino-krasi",
+  "type": "phrase",
+  "el": "Καμιά φορά πίνω κρασί.",
+  "ru": [
+   "Иногда я пью вино."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-pote-den-koimamai",
+  "type": "phrase",
+  "el": "Ποτέ δεν κοιμάμαι πολύ.",
+  "ru": [
+   "Я никогда не сплю долго."
+  ],
+  "tags": [],
+  "lesson": "L10"
+ },
+ {
+  "id": "p-o-alexis-xerei",
+  "type": "phrase",
+  "el": "Ο Αλέξης ξέρει καλά το μάθημα.",
+  "ru": [
+   "Алексис хорошо знает урок."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-giati-epistrefeis-arga",
+  "type": "phrase",
+  "el": "Γιατί επιστρέφεις σπίτι αργά;",
+  "ru": [
+   "Почему ты поздно возвращаешься домой?"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-giati-douleyo-poly",
+  "type": "phrase",
+  "el": "Γιατί τώρα δουλεύω πολύ.",
+  "ru": [
+   "Потому что сейчас много работаю."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-menoun-sto-kentro",
+  "type": "phrase",
+  "el": "Η Όλγα και η Μαρία μένουν στο κέντρο της Μόσχας.",
+  "ru": [
+   "Ольга и Мария живут в центре Москвы."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-o-kostas-gevmatizei",
+  "type": "phrase",
+  "el": "Ο Κώστας το μεσημέρι γευματίζει στο πανεπιστήμιο.",
+  "ru": [
+   "Костас днём обедает в университете."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-oi-foitites-katalavainoun",
+  "type": "phrase",
+  "el": "Οι φοιτητές καταλαβαίνουν την καθηγήτρια.",
+  "ru": [
+   "Студенты понимают преподавательницу."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-meta-to-mathima",
+  "type": "phrase",
+  "el": "Μετά το μάθημα πηγαίνω στη βιβλιοθήκη.",
+  "ru": [
+   "После урока я иду в библиотеку."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-kathe-mera-echete-mathima",
+  "type": "phrase",
+  "el": "Κάθε μέρα έχετε μάθημα;",
+  "ru": [
+   "У вас каждый день урок?"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-i-maria-diavazei",
+  "type": "phrase",
+  "el": "Στο σπίτι η Μαρία διαβάζει το μάθημα.",
+  "ru": [
+   "Дома Мария учит урок."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-mathaineis-ap-exo",
+  "type": "phrase",
+  "el": "Μαθαίνεις το κείμενο απ' έξω;",
+  "ru": [
+   "Ты учишь текст наизусть?"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-epanalamvano-ton-dialogo",
+  "type": "phrase",
+  "el": "Όχι, επαναλαμβάνω τον διάλογο.",
+  "ru": [
+   "Нет, я повторяю диалог."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-ti-kanete-to-vradi",
+  "type": "phrase",
+  "el": "Τι κάνετε το βράδυ;",
+  "ru": [
+   "Что вы делаете вечером?"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-kanoume-volta-sto-parko",
+  "type": "phrase",
+  "el": "Το βράδυ συχνά κάνουμε βόλτα στο πάρκο.",
+  "ru": [
+   "Вечером мы часто гуляем в парке."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-metafrazoun-to-keimeno",
+  "type": "phrase",
+  "el": "Ο Νίκος και ο Πέτρος μεταφράζουν το κείμενο.",
+  "ru": [
+   "Никос и Петрос переводят текст."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-syngnomi",
+  "type": "phrase",
+  "el": "Συγγνώμη!",
+  "ru": [
+   "Извините!",
+   "Простите!"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-parakalo",
+  "type": "phrase",
+  "el": "Παρακαλώ.",
+  "ru": [
+   "Пожалуйста."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-entaxei",
+  "type": "phrase",
+  "el": "Εντάξει!",
+  "ru": [
+   "Ладно!",
+   "Хорошо!",
+   "ОК!"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-kanena-provlima",
+  "type": "phrase",
+  "el": "Κανένα πρόβλημα!",
+  "ru": [
+   "Без проблем!"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-nostimo",
+  "type": "phrase",
+  "el": "Νόστιμο!",
+  "ru": [
+   "Вкусно!"
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-mou-aresei",
+  "type": "phrase",
+  "el": "Μου αρέσει.",
+  "ru": [
+   "Мне нравится."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-den-mou-aresei",
+  "type": "phrase",
+  "el": "Δεν μου αρέσει.",
+  "ru": [
+   "Мне не нравится."
+  ],
+  "tags": [],
+  "lesson": "L11"
+ },
+ {
+  "id": "p-tha-ithela",
+  "type": "phrase",
+  "el": "Θα ήθελα…",
+  "ru": [
+   "Я бы хотел(а)…"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-voitheia",
+  "type": "phrase",
+  "el": "Βοήθεια!",
+  "ru": [
+   "На помощь!"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-enan-elliniko-metrio",
+  "type": "phrase",
+  "el": "Έναν ελληνικό μέτριο, παρακαλώ.",
+  "ru": [
+   "Один греческий кофе средней сладости, пожалуйста."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-vevaios-oriste",
+  "type": "phrase",
+  "el": "Βεβαίως, ορίστε.",
+  "ru": [
+   "Конечно, вот, пожалуйста."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-ti-akrivos-echei-to-proino",
+  "type": "phrase",
+  "el": "Τι ακριβώς έχει το πρωινό;",
+  "ru": [
+   "Что именно входит в завтрак?"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-servirete-proino",
+  "type": "phrase",
+  "el": "Σερβίρετε πρωινό;",
+  "ru": [
+   "Вы подаёте завтрак?"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-choris-zachari",
+  "type": "phrase",
+  "el": "χωρίς ζάχαρη",
+  "ru": [
+   "без сахара"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-mono-me-tyri",
+  "type": "phrase",
+  "el": "Μόνο με τυρί.",
+  "ru": [
+   "Только с сыром."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-ton-logariasmo",
+  "type": "phrase",
+  "el": "Τον λογαριασμό, παρακαλώ.",
+  "ru": [
+   "Счёт, пожалуйста."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-mipos-echeis",
+  "type": "phrase",
+  "el": "Μήπως έχεις πέντε ευρώ;",
+  "ru": [
+   "У тебя случайно нет пяти евро?"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-ta-resta-sas",
+  "type": "phrase",
+  "el": "Τα ρέστα σας, κύριε.",
+  "ru": [
+   "Ваша сдача, господин."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-eimaste-entaxei",
+  "type": "phrase",
+  "el": "Είμαστε εντάξει.",
+  "ru": [
+   "Мы в расчёте."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-den-yparchei-katalogos",
+  "type": "phrase",
+  "el": "Στο τραπέζι δεν υπάρχει κατάλογος.",
+  "ru": [
+   "На столе нет меню."
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-oriste",
+  "type": "phrase",
+  "el": "Ορίστε!",
+  "ru": [
+   "Вот, держите!",
+   "Слушаю!"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-kali-orexi",
+  "type": "phrase",
+  "el": "Καλή όρεξη!",
+  "ru": [
+   "Приятного аппетита!"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-ti-tha-thelate",
+  "type": "phrase",
+  "el": "Τι θα θέλατε;",
+  "ru": [
+   "Что бы вы хотели?"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-plironete-me-karta",
+  "type": "phrase",
+  "el": "Πληρώνετε με κάρτα ή μετρητά;",
+  "ru": [
+   "Вы платите картой или наличными?"
+  ],
+  "tags": [],
+  "lesson": "L12"
+ },
+ {
+  "id": "p-oute-kryo-oute-zesti",
+  "type": "phrase",
+  "el": "ούτε κρύο ούτε ζέστη",
+  "ru": [
+   "ни холодно, ни жарко"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "p-posa-meli",
+  "type": "phrase",
+  "el": "Πόσα μέλη έχει η οικογένειά σου;",
+  "ru": [
+   "Сколько человек в твоей семье?"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "p-mia-fora-tin-evdomada",
+  "type": "phrase",
+  "el": "μια φορά την εβδομάδα",
+  "ru": [
+   "раз в неделю"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "p-dyo-fores",
+  "type": "phrase",
+  "el": "δύο φορές",
+  "ru": [
+   "два раза"
+  ],
+  "tags": [],
+  "lesson": "L13"
+ },
+ {
+  "id": "p-echo-eleuthero-chrono",
+  "type": "phrase",
+  "el": "Έχω ελεύθερο χρόνο.",
+  "ru": [
+   "У меня есть свободное время."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-otan-o-kairos",
+  "type": "phrase",
+  "el": "Όταν ο καιρός είναι καλός",
+  "ru": [
+   "Когда погода хорошая"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-oli-tin-evdomada",
+  "type": "phrase",
+  "el": "όλη την εβδομάδα",
+  "ru": [
+   "всю неделю"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-konta-se",
+  "type": "phrase",
+  "el": "κοντά σε",
+  "ru": [
+   "рядом с"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-ki-ego",
+  "type": "phrase",
+  "el": "κι εγώ",
+  "ru": [
+   "и я",
+   "я тоже"
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-otan-mageirevei-soupa",
+  "type": "phrase",
+  "el": "Όταν η γυναίκα μου μαγειρεύει σούπα, εγώ είμαι χαρούμενος.",
+  "ru": [
+   "Когда моя жена готовит суп, я радуюсь."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-otan-pigainoume-sta-vouna",
+  "type": "phrase",
+  "el": "Όταν ο καιρός είναι καλός, πηγαίνουμε στα βουνά.",
+  "ru": [
+   "Когда погода хорошая, мы ездим в горы."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-ta-troo-ola",
+  "type": "phrase",
+  "el": "Όταν το φαγητό είναι καλό, τα τρώω όλα.",
+  "ru": [
+   "Когда еда вкусная, я съедаю всё."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-otan-to-milo",
+  "type": "phrase",
+  "el": "Όταν το μήλο είναι κόκκινο, είναι νόστιμο.",
+  "ru": [
+   "Когда яблоко красное, оно вкусное."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-pao-gia-ypno-arga",
+  "type": "phrase",
+  "el": "Όταν παίζω πολύ στον υπολογιστή, πάω για ύπνο αργά.",
+  "ru": [
+   "Когда я много играю на компьютере, я поздно ложусь спать."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-otan-milao-me-kyprious",
+  "type": "phrase",
+  "el": "Όταν μιλάω με Κύπριους, καταλαβαίνω λίγο.",
+  "ru": [
+   "Когда я говорю с киприотами, я понимаю немного."
+  ],
+  "tags": [],
+  "lesson": "L14"
+ },
+ {
+  "id": "p-pao-pas-paei",
+  "type": "phrase",
+  "el": "πάω, πας, πάει",
+  "ru": [
+   "я иду, ты идёшь, он идёт"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-pame-pate-pane",
+  "type": "phrase",
+  "el": "πάμε, πάτε, πάνε",
+  "ru": [
+   "мы идём, вы идёте, они идут"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-leo-les-leei",
+  "type": "phrase",
+  "el": "λέω, λες, λέει",
+  "ru": [
+   "я говорю, ты говоришь, он говорит"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-leme-lete-lene",
+  "type": "phrase",
+  "el": "λέμε, λέτε, λένε",
+  "ru": [
+   "мы говорим, вы говорите, они говорят"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-troo-tros-troei",
+  "type": "phrase",
+  "el": "τρώω, τρως, τρώει",
+  "ru": [
+   "я ем, ты ешь, он ест"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-trome-trote-trone",
+  "type": "phrase",
+  "el": "τρώμε, τρώτε, τρώνε",
+  "ru": [
+   "мы едим, вы едите, они едят"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-akouo-akous-akouei",
+  "type": "phrase",
+  "el": "ακούω, ακούς, ακούει",
+  "ru": [
+   "я слышу, ты слышишь, он слышит"
+  ],
+  "tags": [
+   "особые глаголы"
+  ],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-xypniste",
+  "type": "phrase",
+  "el": "Ξυπνήστε!",
+  "ru": [
+   "Просыпайтесь!"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-akous-ti-mousiki",
+  "type": "phrase",
+  "el": "Ακούς τη μουσική;",
+  "ru": [
+   "Ты слышишь музыку?"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-tros-stin-taverna",
+  "type": "phrase",
+  "el": "Τρως στην ταβέρνα;",
+  "ru": [
+   "Ты ешь в таверне?"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-pame-sto-parko",
+  "type": "phrase",
+  "el": "Πάμε στο πάρκο.",
+  "ru": [
+   "Мы идём в парк."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-pou-pas-tora",
+  "type": "phrase",
+  "el": "Πού πας τώρα;",
+  "ru": [
+   "Куда ты сейчас идёшь?"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-afti-troei-kreas",
+  "type": "phrase",
+  "el": "Αυτή τρώει κρέας το μεσημέρι.",
+  "ru": [
+   "Она ест мясо в обед."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-ti-les",
+  "type": "phrase",
+  "el": "Τι λες;",
+  "ru": [
+   "Что скажешь?"
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-leme-sosta",
+  "type": "phrase",
+  "el": "Λέμε σωστά.",
+  "ru": [
+   "Мы говорим правильно."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-poulaei-frouta",
+  "type": "phrase",
+  "el": "Η γυναίκα στα αριστερά πουλάει φρούτα και λαχανικά.",
+  "ru": [
+   "Женщина слева продаёт фрукты и овощи."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-agorazei",
+  "type": "phrase",
+  "el": "Η γυναίκα στα δεξιά αγοράζει.",
+  "ru": [
+   "Женщина справа покупает."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-plironei-me-metrita",
+  "type": "phrase",
+  "el": "Πληρώνει με μετρητά.",
+  "ru": [
+   "Она платит наличными."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-foraei-fousta",
+  "type": "phrase",
+  "el": "Φοράει μια κόκκινη φούστα.",
+  "ru": [
+   "На ней красная юбка."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-ta-agoria-paizoun",
+  "type": "phrase",
+  "el": "Τα αγόρια παίζουν μπάσκετ.",
+  "ru": [
+   "Мальчики играют в баскетбол."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-i-mpala-einai-portokali",
+  "type": "phrase",
+  "el": "Η μπάλα είναι πορτοκαλί.",
+  "ru": [
+   "Мяч оранжевый."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-kapote-tha-milao",
+  "type": "phrase",
+  "el": "Κάποτε θα μιλάω πολύ καλά ελληνικά.",
+  "ru": [
+   "Когда-нибудь я буду очень хорошо говорить по-гречески."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-kati-leo",
+  "type": "phrase",
+  "el": "Κάτι λέω.",
+  "ru": [
+   "Я что-то говорю."
+  ],
+  "tags": [],
+  "lesson": "L15"
+ },
+ {
+  "id": "p-se-poion-orofo",
+  "type": "phrase",
+  "el": "Σε ποιον όροφο;",
+  "ru": [
+   "На каком этаже?"
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-ston-tetarto",
+  "type": "phrase",
+  "el": "Στον τέταρτο.",
+  "ru": [
+   "На четвёртом."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-to-spiti-opou-meno",
+  "type": "phrase",
+  "el": "Το σπίτι όπου μένω.",
+  "ru": [
+   "Дом, где я живу."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-kano-oti-thelo",
+  "type": "phrase",
+  "el": "Κάνω ό,τι θέλω.",
+  "ru": [
+   "Я делаю что хочу."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-opote-theleis",
+  "type": "phrase",
+  "el": "Όποτε θέλεις, πηγαίνεις στη θάλασσα.",
+  "ru": [
+   "Когда хочешь, ходишь на море."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-pame-opou-theleis",
+  "type": "phrase",
+  "el": "Πάμε όπου θέλεις.",
+  "ru": [
+   "Пойдём куда хочешь."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-meno-se-ena-diamerisma",
+  "type": "phrase",
+  "el": "Μένω σε ένα διαμέρισμα στη Λεμεσό.",
+  "ru": [
+   "Я живу в квартире в Лимасоле."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-ston-tetarto-orofo",
+  "type": "phrase",
+  "el": "Το διαμέρισμά μου είναι στον τέταρτο όροφο.",
+  "ru": [
+   "Моя квартира на четвёртом этаже."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-konta-sto-parko",
+  "type": "phrase",
+  "el": "Το σπίτι είναι κοντά στο πάρκο και στη θάλασσα.",
+  "ru": [
+   "Дом рядом с парком и морем."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-i-porta-einai-aspri",
+  "type": "phrase",
+  "el": "Η πόρτα είναι άσπρη.",
+  "ru": [
+   "Дверь белая."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-oute-megalo-oute-mikro",
+  "type": "phrase",
+  "el": "Το σπίτι δεν είναι ούτε μεγάλο ούτε μικρό.",
+  "ru": [
+   "Дом ни большой, ни маленький."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ },
+ {
+  "id": "p-mou-aresei-to-diamerisma",
+  "type": "phrase",
+  "el": "Μου αρέσει το διαμέρισμά μου.",
+  "ru": [
+   "Мне нравится моя квартира."
+  ],
+  "tags": [],
+  "lesson": "L16"
+ }
+]
