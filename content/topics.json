@@ -1,5 +1,13 @@
 [
  {
+  "id": "basic",
+  "title": "Basic — базовые слова",
+  "emoji": "⭐",
+  "tags": [
+   "базовые"
+  ]
+ },
+ {
   "id": "predlogi",
   "title": "Предлоги",
   "emoji": "📍",
