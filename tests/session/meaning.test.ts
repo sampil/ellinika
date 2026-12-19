@@ -56,7 +56,7 @@ const PREPS = [
 test('no option is a synonym of the answer or of another option', () => {
   for (let s = 1; s <= 200; s++) {
     for (const item of PREPS) {
-      const e = makeExercise(item, 1, PREPS, { hasVoice: true, rng: seeded(s) });
+      const e = makeExercise(item, 'recognize', 1, PREPS, { hasVoice: true, rng: seeded(s) });
       if (!('options' in e) || typeof e.options[0] === 'string') continue;
       const opts = e.options as typeof PREPS;
       for (const a of opts) for (const b of opts) if (a !== b) expect(closeMeaning(a, b)).toBe(false);
@@ -66,7 +66,7 @@ test('no option is a synonym of the answer or of another option', () => {
 
 test('«что ты слышишь?» never offers a word that sounds the same', () => {
   for (let s = 1; s <= 300; s++) {
-    const e = makeExercise(PREPS[9], 2, PREPS, { hasVoice: true, rng: seeded(s) });
+    const e = makeExercise(PREPS[9], 'recognize', 2, PREPS, { hasVoice: true, rng: seeded(s) });
     if (e.kind !== 'listen-choose') continue;
     expect(e.options.map((o) => o.id)).not.toContain('w-aftoi');
   }

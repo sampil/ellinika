@@ -299,3 +299,48 @@ h2.greek { font-size: 2.2rem; line-height: 1.15; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ——— pictures: Fluent 3D emoji and own schemes ——— */
+.picture { display: grid; place-items: center; height: 112px; }
+.picture.small { height: 76px; }
+.emoji-img { width: 104px; height: 104px; object-fit: contain; }
+.picture.small .emoji-img { width: 68px; height: 68px; }
+.emoji-text { font-size: 4.4rem; line-height: 1; }
+.picture.small .emoji-text { font-size: 3rem; }
+.ring .emoji-img { width: 26px; height: 26px; }
+.ring .emoji-text { font-size: 1.3rem; }
+.emoji-img.inline { width: 1.3em; height: 1.3em; vertical-align: -0.25em; }
+.emoji-text.inline { font-size: 1em; }
+.scheme { width: 112px; height: 112px; overflow: visible; }
+.picture.small .scheme { width: 76px; height: 76px; }
+.scheme-num { font-family: var(--serif); font-size: 4.6rem; font-weight: 700; color: var(--sea); line-height: 1; font-variant-numeric: lining-nums; }
+.picture.small .scheme-num { font-size: 3rem; }
+.scheme-combo { position: relative; display: inline-grid; place-items: center; }
+.scheme-flag { position: absolute; right: -6px; bottom: 0; font-size: 2.4rem; line-height: 1; }
+.scheme-flag.in-bubble { position: absolute; right: auto; bottom: auto; top: 24%; font-size: 2.6rem; }
+.picture.small .scheme-flag { font-size: 1.6rem; }
+.pic-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pic-option { padding: 8px; display: grid; place-items: center; }
+
+/* ——— hints, «Скажи вслух» ——— */
+.hint { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--sun-soft); color: var(--ink); font-size: 0.95rem; }
+.say-answer { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--r-tile); background: var(--sea-soft); animation: rise 0.2s ease-out; }
+.say-answer h2 { margin: 0; }
+.grade-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.option.grade { padding: 12px 4px; font-size: 0.95rem; font-weight: 600; }
+.wrong-grade { color: var(--pom); }
+.almost-grade { color: var(--sun); }
+.right-grade { color: var(--olive-deep); border-color: var(--olive); background: var(--olive-soft); }
+
+/* ——— daily goal ——— */
+.day-goal { display: flex; gap: 14px; align-items: center; background: var(--surface); border-radius: var(--r-tile); padding: 12px 14px; }
+.ring.big { width: 58px; height: 58px; margin: 0; }
+.ring.big > span { width: 48px; height: 48px; font-size: 1.4rem; }
+.day-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.day-text b { font-size: 1.05rem; }
+.day-text span { color: var(--muted); font-size: 0.9rem; }
+.day-text .streak { color: var(--sun); font-weight: 600; }
+.stats { flex-wrap: wrap; column-gap: 18px; }
+.toggle { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.95rem; align-self: flex-start; cursor: pointer; }
+.toggle input { width: 20px; height: 20px; accent-color: var(--sea); }
+.recall-mark { font-size: 0.8rem; margin-right: 4px; }

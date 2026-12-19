@@ -13,6 +13,9 @@ import { TypeGreek } from './exercises/TypeGreek';
 import { FillLetters } from './exercises/FillLetters';
 import { BuildWord } from './exercises/BuildWord';
 import { FillGap } from './exercises/FillGap';
+import { Say } from './exercises/Say';
+import { Dictation } from './exercises/Dictation';
+import { ListenPic } from './exercises/ListenPic';
 import type { ItemResult } from './types';
 
 interface Props {
@@ -24,11 +27,32 @@ interface Props {
   onMore?: () => void;
 }
 
+type Entry = { ex: Exercise; retry: boolean };
+
+/**
+ * Puts `now` right after position `at`, and `later` further on with growing gaps:
+ * 2 and 6 exercises after (when there are three), the last one at the end of the session.
+ */
+export function spread(q: Entry[], at: number, now: Exercise[], later: Exercise[]): Entry[] {
+  const out = [...q.slice(0, at + 1), ...now.map((ex) => ({ ex, retry: true })), ...q.slice(at + 1)];
+  const base = at + now.length;
+  const gaps = later.length >= 3 ? [2, 6] : [2];
+  const last = later[later.length - 1];
+  let shift = 0;
+  later.slice(0, -1).forEach((ex, i) => {
+    const p = Math.min(out.length, base + gaps[Math.min(i, gaps.length - 1)] + shift + 1);
+    out.splice(p, 0, { ex, retry: true });
+    shift++;
+  });
+  if (last) out.push({ ex: last, retry: true });
+  return out;
+}
+
 const worst = (rs: ItemResult[]): Result =>
   rs.some((r) => r.result === 'wrong') ? 'wrong' : rs.some((r) => r.result === 'almost') ? 'almost' : 'correct';
 
 export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }: Props) {
-  const [queue, setQueue] = useState<{ ex: Exercise; retry: boolean }[]>(() =>
+  const [queue, setQueue] = useState<Entry[]>(() =>
     exercises.map((ex) => ({ ex, retry: false })),
   );
   const [pos, setPos] = useState(0);
@@ -55,13 +79,15 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
     const res = worst(results);
     setScore((s) => ({ right: s.right + (res === 'wrong' ? 0 : 1), total: s.total + 1 }));
     if (res === 'wrong' && check) {
-      // Не знал: сразу карточка, а закрепляющее задание — в конце занятия.
-      const [card, follow] = check.onFail;
-      setQueue((q) => [...q.slice(0, pos + 1), { ex: card, retry: true }, ...q.slice(pos + 1), { ex: follow, retry: true }]);
-    } else if (res === 'wrong' && !current.retry) {
-      setQueue((q) => [...q, { ex: current.ex, retry: true }]);
+      // Не знал: сразу карточка, затем ещё три попытки с растущими паузами (через 2, через 6, в конце).
+      setQueue((q) => spread(q, pos, [check.card], check.steps));
+    } else if (res === 'wrong' && current.ex.onWrong && !current.retry) {
+      // Ошибся в повторе: ещё раз через пару заданий и в конце занятия.
+      setQueue((q) => spread(q, pos, [], current.ex.onWrong!));
     }
-    setFeedback(res);
+    // «Скажи вслух» уже показал ответ — сразу дальше
+    if (current.ex.kind === 'say') setPos(pos + 1);
+    else setFeedback(res);
   }
 
   const next = () => {
@@ -74,7 +100,7 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
       <div className="screen center">
         <h1>Готово!</h1>
         <p className="big-number">{score.right} из {score.total} верно</p>
-        {onMore && <button className="primary" onClick={onMore}>Ещё занятие</button>}
+        {onMore && <button className="primary" onClick={onMore}>Ещё 5 минут</button>}
         <button className="ghost" onClick={onExit}>На главную</button>
       </div>
     );
@@ -90,7 +116,7 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
       </div>
       <div className={feedback ? 'locked' : ''}>
         {ex.kind === 'intro' && <Intro key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
-        {(ex.kind === 'choose-ru' || ex.kind === 'choose-el' || ex.kind === 'listen-choose') && (
+        {(ex.kind === 'choose-ru' || ex.kind === 'choose-el' || ex.kind === 'listen-choose' || ex.kind === 'pic-choose') && (
           <Choose key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />
         )}
         {ex.kind === 'pairs' && <Pairs key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
@@ -99,6 +125,9 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
         {ex.kind === 'type-el' && <TypeGreek key={key} exercise={ex} onDone={handleDone} />}
         {ex.kind === 'fill-letters' && <FillLetters key={key} exercise={ex} onDone={handleDone} />}
         {ex.kind === 'build-word' && <BuildWord key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'say' && <Say key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
+        {ex.kind === 'dictation' && <Dictation key={key} exercise={ex} onDone={handleDone} />}
+        {ex.kind === 'listen-pic' && <ListenPic key={key} exercise={ex} onDone={handleDone} />}
         {ex.kind === 'fill-gap' && <FillGap key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
       </div>
       {feedback && <Feedback

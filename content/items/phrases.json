@@ -199,7 +199,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-esy-eisai",
@@ -211,7 +212,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-aftos-einai",
@@ -223,7 +225,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-emeis-eimaste",
@@ -235,7 +238,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-eseis-eiste",
@@ -247,7 +251,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-aftoi-einai",
@@ -259,7 +264,8 @@
   "tags": [
    "είμαι"
   ],
-  "lesson": "L02"
+  "lesson": "L02",
+  "retired": true
  },
  {
   "id": "p-gia-des",
@@ -420,7 +426,8 @@
    "Мартин живёт в Психико."
   ],
   "tags": [],
-  "lesson": "L06"
+  "lesson": "L06",
+  "retired": true
  },
  {
   "id": "p-eimai-apo-ti-chalkida",
@@ -430,7 +437,8 @@
    "Я из Халкиды, но живу в Афинах."
   ],
   "tags": [],
-  "lesson": "L06"
+  "lesson": "L06",
+  "retired": true
  },
  {
   "id": "p-pou-menete-paidia",
@@ -460,7 +468,8 @@
    "Мы с Ирини живём в Перистери."
   ],
   "tags": [],
-  "lesson": "L06"
+  "lesson": "L06",
+  "retired": true
  },
  {
   "id": "p-kala-eisai",
@@ -587,7 +596,8 @@
   "tags": [
    "притяжательные"
   ],
-  "lesson": "L08"
+  "lesson": "L08",
+  "retired": true
  },
  {
   "id": "p-i-douleia-tou",
@@ -599,7 +609,8 @@
   "tags": [
    "притяжательные"
   ],
-  "lesson": "L08"
+  "lesson": "L08",
+  "retired": true
  },
  {
   "id": "p-pou-menei-i-kathigitria",
@@ -757,7 +768,8 @@
   "tags": [
    "семья"
   ],
-  "lesson": "L09"
+  "lesson": "L09",
+  "retired": true
  },
  {
   "id": "p-poios-einai-aftos",
@@ -845,7 +857,8 @@
   "tags": [
    "κάνω"
   ],
-  "lesson": "L10"
+  "lesson": "L10",
+  "retired": true
  },
  {
   "id": "p-kanoume-conj",
@@ -857,7 +870,8 @@
   "tags": [
    "κάνω"
   ],
-  "lesson": "L10"
+  "lesson": "L10",
+  "retired": true
  },
  {
   "id": "p-trogo-panta-soupa",
@@ -1412,7 +1426,8 @@
    "Когда погода хорошая"
   ],
   "tags": [],
-  "lesson": "L14"
+  "lesson": "L14",
+  "retired": true
  },
  {
   "id": "p-oli-tin-evdomada",
@@ -1432,7 +1447,8 @@
    "рядом с"
   ],
   "tags": [],
-  "lesson": "L14"
+  "lesson": "L14",
+  "retired": true
  },
  {
   "id": "p-ki-ego",
@@ -1515,7 +1531,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-pame-pate-pane",
@@ -1527,7 +1544,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-leo-les-leei",
@@ -1539,7 +1557,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-leme-lete-lene",
@@ -1551,7 +1570,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-troo-tros-troei",
@@ -1563,7 +1583,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-trome-trote-trone",
@@ -1575,7 +1596,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-akouo-akous-akouei",
@@ -1587,7 +1609,8 @@
   "tags": [
    "особые глаголы"
   ],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-xypniste",
@@ -1747,7 +1770,8 @@
    "Я что-то говорю."
   ],
   "tags": [],
-  "lesson": "L15"
+  "lesson": "L15",
+  "retired": true
  },
  {
   "id": "p-se-poion-orofo",
@@ -1977,7 +2001,8 @@
   "tags": [
    "город"
   ],
-  "lesson": "L18"
+  "lesson": "L18",
+  "retired": true
  },
  {
   "id": "p-i-protevousa-tis-elladas",
@@ -2002,7 +2027,8 @@
   "tags": [
    "комната"
   ],
-  "lesson": "L19"
+  "lesson": "L19",
+  "pic": "scene:on:shelf"
  },
  {
   "id": "p-mesa-stin-ntoulapa",
@@ -2014,7 +2040,8 @@
   "tags": [
    "комната"
   ],
-  "lesson": "L19"
+  "lesson": "L19",
+  "pic": "scene:in:wardrobe"
  },
  {
   "id": "p-i-mpala-piso-apo-tin-karekla",
@@ -2026,7 +2053,8 @@
   "tags": [
    "комната"
   ],
-  "lesson": "L19"
+  "lesson": "L19",
+  "pic": "scene:behind:chair"
  },
  {
   "id": "p-anamesa-stin-karekla",
@@ -2038,7 +2066,8 @@
   "tags": [
    "комната"
   ],
-  "lesson": "L19"
+  "lesson": "L19",
+  "pic": "scene:between:chair:sofa"
  },
  {
   "id": "p-kathetai-ston-kanape",
@@ -2087,7 +2116,8 @@
   "tags": [
    "базовые"
   ],
-  "lesson": "L20"
+  "lesson": "L20",
+  "retired": true
  },
  {
   "id": "p-mas-sas-tous",
@@ -2099,7 +2129,8 @@
   "tags": [
    "базовые"
   ],
-  "lesson": "L20"
+  "lesson": "L20",
+  "retired": true
  },
  {
   "id": "p-me-vlepeis",

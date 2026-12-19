@@ -10,6 +10,8 @@ import { normalize, stripTonos } from '../text/greek';
 import { elWithArticle, ruOf } from './display';
 import { Example } from './Feedback';
 import { useProgress } from './useProgress';
+import { getAloud } from '../profiles/settings';
+import { Emoji, Picture } from './Picture';
 
 interface Props {
   profileId: ProfileId;
@@ -42,7 +44,7 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
 
   const start = () => {
     if (!data) return;
-    onStart(buildSession({ items, pool, states: data.states, events: data.events, now: new Date(), hasVoice, rng: Math.random }));
+    onStart(buildSession({ items, pool, states: data.states, events: data.events, now: new Date(), hasVoice, rng: Math.random, aloud: getAloud() }));
   };
   useEffect(() => {
     if (autoStart && data) start();
@@ -62,7 +64,7 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
     <div className="screen">
       <div className="topic-head">
         <button className="ghost" onClick={onBack} aria-label="Назад">←</button>
-        <h1><span aria-hidden="true">{emoji}</span> {title}</h1>
+        <h1><Emoji glyph={emoji} className="inline" /> {title}</h1>
       </div>
       <p className="hint-line">{p.total} · выучено {p.learned} · встречалось {p.seen}</p>
       <div className="bar" aria-hidden="true"><div style={{ width: `${(p.learned / Math.max(1, p.total)) * 100}%` }} /></div>
@@ -76,6 +78,7 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
       <ul className="words" aria-label="Слова">
         {shown.map((i) => {
           const level = data.states.get(i.id)?.level ?? 0;
+          const recall = (data.states.get(i.id)?.recall?.level ?? 0) >= 2;
           const focused = data.focus.has(i.id);
           return (
             <li key={i.id} className={open === i.id ? 'open' : ''}>
@@ -85,11 +88,14 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
               >
                 <span className="word-el greek">{elWithArticle(i)}</span>
                 <span className="word-ru">{ruOf(i)}</span>
-                <span className="word-state" aria-label={`${i.el}: ${focused ? 'подтянуть' : LEVEL_LABEL[level]}`}>
+                <span className="word-state" aria-label={`${i.el}: ${focused ? 'подтянуть' : LEVEL_LABEL[level]}${recall ? ', вспоминаю' : ''}`}>
                   {focused && '🎯 '}
+                  {recall && <span className="recall-mark" title="Вспоминаю сам">✍️</span>}
                   {[1, 2, 3, 4].map((n) => <i key={n} className={n <= level ? 'dot on' : 'dot'} />)}
                 </span>
               </button>
+              {open === i.id && <Picture item={i} small />}
+              {open === i.id && i.hint && <p className="hint">💡 {i.hint}</p>}
               {open === i.id && i.type === 'word' && i.example && <Example example={i.example} hasVoice={hasVoice} />}
               {open === i.id && (
                 <div className="mark-row">

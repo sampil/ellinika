@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { speak } from '../../audio/speak';
 import { elWithArticle, ruOf } from '../display';
+import { Picture } from '../Picture';
 import { SpeakButton } from '../SpeakButton';
 import type { ExerciseProps } from '../types';
 
-type Props = ExerciseProps<'choose-ru' | 'choose-el' | 'listen-choose'>;
+type Props = ExerciseProps<'choose-ru' | 'choose-el' | 'listen-choose' | 'pic-choose'>;
 
 export function Choose({ exercise, onDone, hasVoice = false }: Props) {
   const { kind, item, options } = exercise;
@@ -37,8 +38,14 @@ export function Choose({ exercise, onDone, hasVoice = false }: Props) {
       {kind === 'choose-el' && (
         <>
           <p className="label">Выбери по-гречески</p>
-          {item.type === 'word' && item.emoji && <div className="emoji">{item.emoji}</div>}
+          <Picture item={item} />
           <h2>{ruOf(item)}</h2>
+        </>
+      )}
+      {kind === 'pic-choose' && (
+        <>
+          <p className="label">Что на картинке? Выбери по-гречески</p>
+          <Picture item={item} />
         </>
       )}
       {kind === 'listen-choose' && (

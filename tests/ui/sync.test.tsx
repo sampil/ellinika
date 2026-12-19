@@ -53,14 +53,14 @@ test('offline at first entry: code is kept and the app opens', async () => {
 test('picking a profile syncs: progress from another device shows up, local progress goes up', async () => {
   setFamilyCode('GOOD');
   const s = server([{
-    id: 'r1', profileId: 'katherine', itemId: 'w-thalassa', exercise: 'intro', result: 'intro',
+    id: 'r1', profileId: 'katherine', itemId: 'w-thalassa', exercise: 'choose-ru', result: 'known',
     at: new Date().toISOString(), deviceId: 'her-phone',
   }]);
   const user = userEvent.setup();
   render(<App content={content} api={s.api} />);
   await user.click(screen.getByRole('button', { name: 'Кэтрин' }));
   expect(await screen.findByLabelText('Новых: 2')).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Начать' }));
+  await user.click(screen.getByRole('button', { name: /^Начать/ }));
   await user.type(await screen.findByRole('textbox'), 'λάθος');
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
   await user.click(screen.getByRole('button', { name: 'Закончить' }));

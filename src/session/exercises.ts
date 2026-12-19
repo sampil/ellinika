@@ -1,35 +1,54 @@
 import type { Item, Phrase, Word } from '../content/types';
 import { normalize, stripTonos } from '../text/greek';
 import { acceptedAnswers, closeMeaning, soundsAlike } from './meaning';
+import { hasExactPicture, pictureKey } from '../content/picture';
+import type { Skill } from '../srs/srs';
 
 /**
  * First meeting with an item in the app: a quick test instead of a card, because most of the
- * notebook was already studied in class. easy — counts as known (Easy) when answered right;
- * onFail — the card and a later exercise, shown when the answer is wrong.
+ * notebook was already studied in class. easy — counts as known (Easy) when answered right.
+ * A wrong answer brings the card and three more tries spread over the session (learning steps).
  */
 export interface Check {
   easy: boolean;
-  onFail: [Exercise, Exercise];
+  card: Exercise;
+  steps: Exercise[];
 }
 
-export type Exercise =
+type Base =
   | { kind: 'intro'; item: Item }
-  | { kind: 'choose-ru' | 'choose-el' | 'listen-choose'; item: Item; options: Item[]; check?: Check }
+  | { kind: 'choose-ru' | 'choose-el' | 'listen-choose'; item: Item; options: Item[] }
   | { kind: 'pairs'; items: Word[] }
-  | { kind: 'article'; item: Word; check?: Check }
-  | { kind: 'build-phrase'; item: Phrase; tiles: string[]; check?: Check }
+  | { kind: 'article'; item: Word }
+  | { kind: 'build-phrase'; item: Phrase; tiles: string[] }
   /** accept — Greek of synonyms: the Russian prompt fits them too, so typing one is right. */
-  | { kind: 'type-el'; item: Word; check?: Check; accept?: string[] }
+  | { kind: 'type-el'; item: Word; accept?: string[] }
   /** Word with some letters hidden; bank = hidden letters + lookalikes. gaps index lettersOf(el). */
   | { kind: 'fill-letters'; item: Word; gaps: number[]; bank: string[] }
   /** Assemble the word from its shuffled letters plus 2 lookalikes. */
   | { kind: 'build-word'; item: Word; letters: string[] }
   /** A phrase with one word missing (gap indexes the phrase's words); pick the word or its form. */
-  | { kind: 'fill-gap'; item: Item; phrase: Phrase; gap: number; options: string[] };
+  | { kind: 'fill-gap'; item: Item; phrase: Phrase; gap: number; options: string[] }
+  /** Say it aloud, then see and hear the answer and grade yourself. prompt — what the question shows. */
+  | { kind: 'say'; item: Item; prompt: 'ru' | 'picture' }
+  /** Hear it, write it. */
+  | { kind: 'dictation'; item: Item }
+  /** An exact picture, pick the Greek word. */
+  | { kind: 'pic-choose'; item: Word; options: Item[] }
+  /** Hear a word, pick its picture out of four. */
+  | { kind: 'listen-pic'; item: Word; options: Word[] };
+
+export type Exercise = Base & {
+  check?: Check;
+  /** More tries later in the session when the answer is wrong (never for a retry itself). */
+  onWrong?: Exercise[];
+};
 
 export interface ExerciseOpts {
   hasVoice: boolean;
   rng: () => number;
+  /** The learner may speak aloud now: «Скажи вслух» is offered. */
+  aloud?: boolean;
 }
 
 export function shuffle<T>(xs: T[], rng: () => number): T[] {
@@ -207,18 +226,38 @@ function fillGap(item: Item, pool: Item[], rng: () => number): Exercise | null {
   return null;
 }
 
-function kindsFor(item: Item, level: number, hasVoice: boolean): Exercise['kind'][] {
-  if (level <= 0) return ['intro'];
-  if (item.type === 'phrase') return level === 1 ? ['choose-ru'] : ['build-phrase', 'fill-gap'];
-  const article = item.pos === 'noun' && item.article ? (['article'] as const) : [];
-  const listen = hasVoice ? (['listen-choose'] as const) : [];
-  const build = canBuildWord(item) ? (['build-word'] as const) : [];
-  switch (level) {
-    case 1: return ['choose-ru', 'choose-el'];
-    case 2: return ['choose-el', ...listen, ...article, 'fill-letters', ...build, 'fill-gap'];
-    case 3: return ['fill-letters', 'type-el', ...build, 'fill-gap', ...listen, ...article];
-    default: return ['type-el', 'type-el', 'fill-letters', ...build, 'fill-gap'];
+/** Short enough to write down by ear. */
+const canDictate = (i: Item) => i.el.split(/\s+/).length <= 4;
+
+/**
+ * Exercises by skill and level. Recognition: from picking a translation to picking by ear.
+ * Recall: from filling letters to writing and saying the word with nothing to pick from.
+ * «Скажи вслух» is in twice: it is the quickest full recall, and speaking is half the exam.
+ */
+function kindsFor(item: Item, skill: Skill, level: number, opts: ExerciseOpts): Base['kind'][] {
+  if (level <= 0 && skill === 'recognize') return ['intro'];
+  const v = opts.hasVoice;
+  const say = opts.aloud ? (['say', 'say'] as const) : [];
+  const listen = v ? (['listen-choose'] as const) : [];
+  if (item.type === 'phrase') {
+    if (skill === 'recognize') return level <= 1 ? ['choose-ru'] : ['choose-ru', 'fill-gap', ...listen];
+    const dict = v && canDictate(item) ? (['dictation'] as const) : [];
+    if (level <= 1) return ['build-phrase', ...say];
+    return level === 2 ? ['build-phrase', ...say, ...dict] : [...say, ...dict, 'build-phrase', 'fill-gap'];
   }
+  const pic = hasExactPicture(item) ? (['pic-choose'] as const) : [];
+  const listenPic = v && hasExactPicture(item) ? (['listen-pic'] as const) : [];
+  if (skill === 'recognize') {
+    if (level <= 1) return ['choose-ru', 'choose-el', ...pic];
+    if (level === 2) return ['choose-ru', 'choose-el', ...listen, ...pic, ...listenPic, 'fill-gap'];
+    return [...listen, ...listen, ...listenPic, ...pic, 'fill-gap', 'choose-ru'];
+  }
+  const article = item.pos === 'noun' && item.article ? (['article'] as const) : [];
+  const build = canBuildWord(item) ? (['build-word'] as const) : [];
+  const dict = v ? (['dictation'] as const) : [];
+  if (level <= 1) return ['fill-letters', ...build, ...article, ...say];
+  if (level === 2) return ['fill-letters', ...build, 'type-el', ...article, ...say, ...dict];
+  return ['type-el', 'type-el', ...say, ...dict, 'fill-letters'];
 }
 
 function typeEl(item: Word, pool: Item[]): Exercise {
@@ -226,8 +265,32 @@ function typeEl(item: Word, pool: Item[]): Exercise {
   return accept.length ? { kind: 'type-el', item, accept } : { kind: 'type-el', item };
 }
 
-export function makeExercise(item: Item, level: number, pool: Item[], opts: ExerciseOpts): Exercise {
-  const kind = pick(kindsFor(item, level, opts.hasVoice), opts.rng);
+/** Other words with exact pictures, unlike the item's: same topic first. */
+function pictureOptions(item: Word, pool: Item[], rng: () => number): Word[] {
+  const key = pictureKey(item);
+  const tags = new Set(item.tags);
+  const cands = pool.filter((p): p is Word =>
+    p.type === 'word' && p.id !== item.id && !p.retired && hasExactPicture(p) && pictureKey(p) !== key &&
+    !closeMeaning(p, item) && !soundsAlike(p.el, item.el));
+  const ranked = shuffle(cands, rng).sort((a, b) => Number(b.tags.some((t) => tags.has(t))) - Number(a.tags.some((t) => tags.has(t))));
+  const chosen: Word[] = [];
+  for (const p of ranked) {
+    if (chosen.some((c) => pictureKey(c) === pictureKey(p) || closeMeaning(c, p) || soundsAlike(c.el, p.el))) continue;
+    chosen.push(p);
+    if (chosen.length === 3) break;
+  }
+  return chosen;
+}
+
+export function makeIntro(item: Item): Exercise {
+  return { kind: 'intro', item };
+}
+
+export function makeExercise(item: Item, skill: Skill, level: number, pool: Item[], opts: ExerciseOpts): Exercise {
+  const kind = pick(kindsFor(item, skill, level, opts), opts.rng);
+  const fallback = (): Exercise =>
+    item.type === 'word' ? (skill === 'recall' ? fillLetters(item, opts.rng) : typeEl(item, pool))
+      : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) };
   switch (kind) {
     case 'intro':
       return { kind, item };
@@ -239,23 +302,41 @@ export function makeExercise(item: Item, level: number, pool: Item[], opts: Exer
       return fillLetters(item as Word, opts.rng);
     case 'build-word':
       return buildWord(item as Word, opts.rng);
+    case 'say':
+      return { kind, item, prompt: hasExactPicture(item) && opts.rng() < 0.4 ? 'picture' : 'ru' };
+    case 'dictation':
+      return { kind, item };
     case 'fill-gap':
       return fillGap(item, pool, opts.rng) ??
-        (item.type === 'word' ? fillLetters(item, opts.rng) : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) });
+        (item.type === 'word'
+          ? (skill === 'recall' ? fillLetters(item, opts.rng) : makeExercise(item, skill, 1, pool, opts))
+          : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) });
     case 'build-phrase':
       return { kind, item: item as Phrase, tiles: buildTiles(item as Phrase, pool, opts.rng) };
+    case 'listen-pic': {
+      const d = pictureOptions(item as Word, pool, opts.rng);
+      if (d.length === 3) return { kind, item: item as Word, options: shuffle([item as Word, ...d], opts.rng) };
+      return makeChoice('listen-choose', item, pool, opts, fallback);
+    }
+    case 'pic-choose':
     case 'choose-ru':
     case 'choose-el':
-    case 'listen-choose': {
-      const d = distractors(item, pool, opts.rng, kind);
-      if (d.length < 3) {
-        return item.type === 'word'
-          ? typeEl(item, pool)
-          : { kind: 'build-phrase', item, tiles: buildTiles(item, pool, opts.rng) };
-      }
-      return { kind, item, options: shuffle([item, ...d], opts.rng) };
-    }
+    case 'listen-choose':
+      return makeChoice(kind, item, pool, opts, fallback);
     default:
       throw new Error(`unexpected kind ${kind}`);
   }
+}
+
+function makeChoice(
+  kind: 'pic-choose' | 'choose-ru' | 'choose-el' | 'listen-choose', item: Item, pool: Item[], opts: ExerciseOpts,
+  fallback: () => Exercise,
+): Exercise {
+  const key = pictureKey(item);
+  // a picture question must have one answer: no other option drawn the same way
+  const d = distractors(item, kind === 'pic-choose' ? pool.filter((p) => pictureKey(p) !== key) : pool, opts.rng,
+    kind === 'pic-choose' ? 'choose-el' : kind);
+  if (d.length < 3) return fallback();
+  const options = shuffle([item, ...d], opts.rng);
+  return kind === 'pic-choose' ? { kind, item: item as Word, options } : { kind, item, options };
 }

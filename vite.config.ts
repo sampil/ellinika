@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // шрифты тоже в офлайн-кэш: приложение должно работать без сети
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2,webp}'] },
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         name: 'Ellinika',

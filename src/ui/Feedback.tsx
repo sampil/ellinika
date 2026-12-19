@@ -52,6 +52,7 @@ export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) 
           {hasVoice && <SpeakButton text={shown.el} />}
         </p>
       )}
+      {shown?.hint && result !== 'correct' && result !== 'known' && <p className="hint">💡 {shown.hint}</p>}
       {item && shown === item && item.type === 'word' && item.example && <Example example={item.example} hasVoice={hasVoice} />}
       {item && onMark && (
         <div className="mark-row">

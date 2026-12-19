@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'other'];
 const ARTICLES = ['ο', 'η', 'το', 'οι', 'τα'];
 const LATIN = /[a-zA-Z]/;
+/** Own pictures, drawn in src/ui/pictures.tsx. */
+const PIC = /^(place:(on|above|under|in|out|next|front|behind|between|near|far|left|right)|obj:(table|shelf|wardrobe)|day:(today|tomorrow|yesterday)|time:(before|after|now|later)|pron:(1s|2s|3sm|3sf|3sn|1p|2p|3pm|3pf|3pn)(:acc)?|color:#[0-9a-f]{6}|ord:[1-9]|num:\d{1,3}|nat:\S+:(m|f)|lang:\S+|scene:(on|in|behind|between):(shelf|wardrobe|chair|sofa|table)(:(shelf|wardrobe|chair|sofa|table))?)$/u;
 
 type Rec = Record<string, unknown>;
 
@@ -66,6 +68,29 @@ export function validate({ words, phrases, lessons, lock, topics = [] }: Validat
   };
   for (const w of words as Rec[]) check(w, 'word');
   for (const p of phrases as Rec[]) check(p, 'phrase');
+
+  // pictures, hints and opposites
+  const wordIds = new Set((words as Rec[]).map((w) => String(w.id)));
+  const exactSeen = new Map<string, string>();
+  for (const it of [...(words as Rec[]), ...(phrases as Rec[])]) {
+    const id = String(it.id);
+    if (it.pic !== undefined && (typeof it.pic !== 'string' || !PIC.test(it.pic))) errors.push(`${id}: bad pic ${String(it.pic)}`);
+    if (it.hint !== undefined && (typeof it.hint !== 'string' || !it.hint.trim())) errors.push(`${id}: bad hint`);
+    if (it.exact !== undefined) {
+      const key = it.pic ? `pic:${String(it.pic)}` : it.emoji ? `emoji:${String(it.emoji)}` : null;
+      if (it.type !== 'word' || it.exact !== true || !key) errors.push(`${id}: exact needs a word with a picture`);
+      else if (!it.retired) {
+        // an exact picture is a question with one answer: no two words may share it
+        if (exactSeen.has(key)) errors.push(`${id}: exact picture ${key} is also ${exactSeen.get(key)}`);
+        exactSeen.set(key, id);
+      }
+    }
+    if (it.opposite !== undefined) {
+      const o = (words as Rec[]).find((w) => w.id === it.opposite);
+      if (it.type !== 'word' || !wordIds.has(String(it.opposite)) || it.opposite === it.id) errors.push(`${id}: bad opposite ${String(it.opposite)}`);
+      else if (o && o.opposite !== it.id) errors.push(`${id}: opposite ${String(it.opposite)} does not point back`);
+    }
+  }
 
   if (!Array.isArray(topics)) errors.push('topics.json must be an array');
   else {

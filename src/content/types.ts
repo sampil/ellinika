@@ -9,6 +9,14 @@ export interface Word {
   pos: Pos;
   ru: string[];
   emoji?: string;
+  /** Own drawn picture (scheme), see src/ui/pictures: «place:on», «num:17», «color:#c33»… */
+  pic?: string;
+  /** The picture means exactly this word: it may be asked without the Russian. */
+  exact?: boolean;
+  /** Memory hook: a Russian word that sounds alike, or a short association. */
+  hint?: string;
+  /** Id of the opposite word («открытый» ↔ «закрытый»): the two are not introduced together. */
+  opposite?: string;
   plural?: string;
   example?: { el: string; ru: string };
   tags: string[];
@@ -22,6 +30,9 @@ export interface Phrase {
   el: string;
   ru: string[];
   tiles?: string[];
+  /** Own drawn picture, only when the whole phrase is about where things are. */
+  pic?: string;
+  hint?: string;
   tags: string[];
   lesson: string;
   retired?: boolean;

@@ -28,7 +28,7 @@ test('recently added: lessons added in the last 14 days before the newest one', 
 
 test('topic progress counts met and learned items', () => {
   const items = [word('w-a', 'α', 'а'), word('w-b', 'β', 'б'), word('w-c', 'γ', 'в')];
-  const states = computeStates([event('w-a', 'known', '2026-12-08T10:00:00Z'), event('w-b', 'intro', '2026-12-08T10:00:00Z')]);
+  const states = computeStates([event('w-a', 'known', '2026-12-08T10:00:00Z'), event('w-b', 'wrong', '2026-12-08T10:00:00Z')]);
   expect(topicProgress(items, states)).toEqual({ total: 3, seen: 2, learned: 1 });
 });
 

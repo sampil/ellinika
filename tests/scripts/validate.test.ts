@@ -69,3 +69,18 @@ test('topics: unique ids, need a title and match at least one item', () => {
   expect(errs).toContain('topic empty matches no items');
   expect(errs).toContain('invalid topic "notitle"');
 });
+
+test('pictures: a known scheme, exact only with a picture, no two exact words share one', () => {
+  expect(run([word({ pic: 'place:on', exact: true })])).toEqual([]);
+  expect(run([word({ pic: 'nonsense' })]).join('\n')).toContain('bad pic');
+  expect(run([word({ exact: true })]).join('\n')).toContain('exact needs a word with a picture');
+  const errs = run([word({ emoji: '🌊', exact: true }), word({ id: 'w-pelagos', el: 'πέλαγος', emoji: '🌊', exact: true })]);
+  expect(errs.join('\n')).toContain('exact picture emoji:🌊 is also w-thalassa');
+});
+
+test('opposites point at a word and back', () => {
+  const a = word({ id: 'w-a', el: 'α', opposite: 'w-b' });
+  expect(run([a, word({ id: 'w-b', el: 'β', opposite: 'w-a' })])).toEqual([]);
+  expect(run([a, word({ id: 'w-b', el: 'β' })]).join('\n')).toContain('does not point back');
+  expect(run([word({ id: 'w-a', el: 'α', opposite: 'w-zz' })]).join('\n')).toContain('bad opposite');
+});

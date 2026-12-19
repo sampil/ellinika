@@ -3,6 +3,7 @@ import { lettersOf } from '../../session/exercises';
 import { checkTyped } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
+import { Picture } from '../Picture';
 
 export function FillLetters({ exercise, onDone }: ExerciseProps<'fill-letters'>) {
   const { item, gaps, bank } = exercise;
@@ -26,7 +27,7 @@ export function FillLetters({ exercise, onDone }: ExerciseProps<'fill-letters'>)
   return (
     <div className="card">
       <p className="label">Вставь пропущенные буквы</p>
-      {item.emoji && <div className="emoji">{item.emoji}</div>}
+      <Picture item={item} />
       <h2>{ruOf(item)}</h2>
       <div className="letters-word greek" aria-label="Слово с пропусками">
         {letters.map((c, i) => {

@@ -1,4 +1,10 @@
-import { makeExercise, tilesOf, lettersOf, wordsOf, type Exercise } from '../../src/session/exercises';
+import { makeExercise as make, tilesOf, lettersOf, wordsOf, type Exercise, type ExerciseOpts } from '../../src/session/exercises';
+import { skillOf, type Skill } from '../../src/srs/srs';
+import type { Item } from '../../src/content/types';
+
+const makeExercise = (item: Item, level: number, pool: Item[], opts: ExerciseOpts, skill: Skill = 'recognize') =>
+  make(item, skill, level, pool, opts);
+const recall = (item: Item, level: number, pool: Item[], opts: ExerciseOpts) => make(item, 'recall', level, pool, opts);
 import { normalize } from '../../src/text/greek';
 import { phrase, POOL, seeded, word } from '../fixtures';
 import type { Word } from '../../src/content/types';
@@ -23,6 +29,7 @@ test('no listening exercises without a greek voice', () => {
   const rng = seeded(5);
   for (let i = 0; i < 200; i++) {
     expect(makeExercise(thalassa, 2, POOL, { hasVoice: false, rng }).kind).not.toBe('listen-choose');
+    expect(['dictation', 'listen-pic']).not.toContain(recall(thalassa, 3, POOL, { hasVoice: false, rng }).kind);
   }
 });
 
@@ -30,7 +37,7 @@ test('article exercise is never given for a verb', () => {
   const rng = seeded(7);
   const verb = POOL.find((p) => p.id === 'w-grafo')!;
   for (let i = 0; i < 200; i++) {
-    expect(makeExercise(verb, 2, POOL, { hasVoice: true, rng }).kind).not.toBe('article');
+    expect(recall(verb, 2, POOL, { hasVoice: true, rng }).kind).not.toBe('article');
   }
 });
 
@@ -42,16 +49,19 @@ test('tiny pool falls back to typing', () => {
 /** Retry with other seeds until the wanted kind comes up (the kind is picked at random). */
 function until<K extends Exercise['kind']>(kind: K, item: (typeof POOL)[number], level: number, pool = POOL, seed = 1): Extract<Exercise, { kind: K }> {
   for (let s = seed; s < seed + 500; s++) {
-    const ex = makeExercise(item, level, pool, { hasVoice: true, rng: seeded(s) });
+    const ex = makeExercise(item, level, pool, { hasVoice: true, rng: seeded(s) }, skillOf(kind) ?? 'recognize');
     if (ex.kind === kind) return ex as Extract<Exercise, { kind: K }>;
   }
   throw new Error(`no ${kind}`);
 }
 
-test('level 0 is an intro; phrases at level 2 are tile building or a missing word', () => {
+test('level 0 is an intro; a phrase at level 2: recognised in a sentence or by ear, recalled by building or dictation', () => {
   expect(makeExercise(thalassa, 0, POOL, { hasVoice: true, rng: seeded(1) }).kind).toBe('intro');
-  const kinds = new Set(Array.from({ length: 40 }, (_, s) => makeExercise(POOL[10], 2, POOL, { hasVoice: true, rng: seeded(s) }).kind));
+  const kinds = new Set(Array.from({ length: 60 }, (_, s) => makeExercise(POOL[10], 2, POOL, { hasVoice: true, rng: seeded(s) }).kind));
+  // two phrases only: too few options to choose from, so building the phrase stands in
   expect([...kinds].sort()).toEqual(['build-phrase', 'fill-gap']);
+  const rkinds = new Set(Array.from({ length: 60 }, (_, s) => recall(POOL[10], 2, POOL, { hasVoice: true, rng: seeded(s), aloud: true }).kind));
+  expect([...rkinds].sort()).toEqual(['build-phrase', 'dictation', 'say']);
   const ex = until('build-phrase', POOL[10], 2);
   expect(ex.kind).toBe('build-phrase');
   if (ex.kind === 'build-phrase') expect(ex.tiles).toEqual(expect.arrayContaining(['Τι', 'κάνεις']));
@@ -111,14 +121,14 @@ describe('similar options', () => {
 });
 
 describe('writing exercises', () => {
-  const kinds = (item: (typeof POOL)[number], level: number, n = 300) => {
+  const kinds = (item: (typeof POOL)[number], level: number, n = 300, skill: Skill = 'recall') => {
     const rng = seeded(11);
-    return Array.from({ length: n }, () => makeExercise(item, level, POOL, { hasVoice: true, rng }).kind);
+    return Array.from({ length: n }, () => makeExercise(item, level, POOL, { hasVoice: true, rng }, skill).kind);
   };
-  const writing = new Set<Exercise['kind']>(['type-el', 'fill-letters', 'build-word']);
+  const writing = new Set<Exercise['kind']>(['type-el', 'fill-letters', 'build-word', 'dictation']);
 
   it('a word on first check is never a writing exercise', () => {
-    expect(kinds(thalassa, 1).some((k) => writing.has(k))).toBe(false);
+    expect(kinds(thalassa, 1, 300, 'recognize').some((k) => writing.has(k))).toBe(false);
   });
 
   it('a word met before gets letters to fill and to assemble', () => {
@@ -127,9 +137,15 @@ describe('writing exercises', () => {
     expect(k).toContain('build-word');
   });
 
-  it('well-known words are mostly written: at least half at level 3, all at level 4', () => {
-    expect(kinds(thalassa, 3).filter((k) => writing.has(k)).length).toBeGreaterThan(150);
-    expect(kinds(thalassa, 4).every((k) => writing.has(k))).toBe(true);
+  it('well-recalled words are written or dictated (when speaking aloud is off)', () => {
+    expect(kinds(thalassa, 3).every((k) => writing.has(k))).toBe(true);
+    expect(kinds(thalassa, 4)).toContain('dictation');
+  });
+
+  it('with speaking aloud on, recall often asks to say the word', () => {
+    const rng = seeded(4);
+    const k = Array.from({ length: 200 }, () => recall(thalassa, 3, POOL, { hasVoice: true, rng, aloud: true }).kind);
+    expect(k.filter((x) => x === 'say').length).toBeGreaterThan(40);
   });
 
   it('fill-letters hides 1–3 letters by word length and offers them with lookalikes', () => {
@@ -137,8 +153,8 @@ describe('writing exercises', () => {
     for (const [el, gapsWanted] of cases) {
       const w = word(`w-${el}`, el, 'x', { pos: 'noun' });
       for (let s = 1; s < 20; s++) {
-        let ex = makeExercise(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(s) });
-        for (let t = s * 7; ex.kind !== 'fill-letters'; t++) ex = makeExercise(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(t) });
+        let ex = recall(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(s) });
+        for (let t = s * 7; ex.kind !== 'fill-letters'; t++) ex = recall(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(t) });
         const letters = lettersOf(el);
         expect(ex.gaps).toHaveLength(gapsWanted);
         expect(new Set(ex.gaps).size).toBe(gapsWanted);
@@ -157,14 +173,14 @@ describe('writing exercises', () => {
   it('fill-letters never hides a space', () => {
     const w = word('w-two', 'καλή μέρα', 'x');
     for (let s = 1; s < 40; s++) {
-      const ex = makeExercise(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(s) });
+      const ex = recall(w, 4, [w, ...POOL], { hasVoice: false, rng: seeded(s) });
       if (ex.kind === 'fill-letters') expect(ex.gaps.every((g) => lettersOf(w.el)[g] !== ' ')).toBe(true);
     }
   });
 
   it('build-word gives all letters of the word plus 2 extra', () => {
     for (let s = 1; s < 60; s++) {
-      const ex = makeExercise(thalassa, 2, POOL, { hasVoice: false, rng: seeded(s) });
+      const ex = recall(thalassa, 2, POOL, { hasVoice: false, rng: seeded(s) });
       if (ex.kind !== 'build-word') continue;
       const bank = [...ex.letters];
       for (const l of lettersOf('θάλασσα')) bank.splice(bank.indexOf(l), 1);

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { checkTyped } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
+import { Picture } from '../Picture';
 
 export function BuildWord({ exercise, onDone }: ExerciseProps<'build-word'>) {
   const { item, letters } = exercise;
@@ -12,7 +13,7 @@ export function BuildWord({ exercise, onDone }: ExerciseProps<'build-word'>) {
   return (
     <div className="card">
       <p className="label">Собери слово из букв</p>
-      {item.emoji && <div className="emoji">{item.emoji}</div>}
+      <Picture item={item} />
       <h2>{ruOf(item)}</h2>
       <div className="answer-line letters-word greek" aria-label="Ответ">
         {picked.map((i) => (

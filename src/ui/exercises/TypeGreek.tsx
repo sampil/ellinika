@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { checkTyped } from '../../text/greek';
 import { elWithArticle, ruOf } from '../display';
 import type { ExerciseProps } from '../types';
+import { Picture } from '../Picture';
 
 const RANK = { wrong: 0, almost: 1, correct: 2 } as const;
 
@@ -22,7 +23,7 @@ export function TypeGreek({ exercise, onDone }: ExerciseProps<'type-el'>) {
       }}
     >
       <p className="label">Напиши по-гречески</p>
-      {item.emoji && <div className="emoji">{item.emoji}</div>}
+      <Picture item={item} />
       <h2>{ruOf(item)}</h2>
       <input
         className="greek-input greek"

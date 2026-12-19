@@ -25,7 +25,7 @@ test('home lists topics; a topic shows its words and starts a session only with 
   await user.click(await screen.findByRole('button', { name: /Предлоги/ }));
   const list = await screen.findByRole('list', { name: 'Слова' });
   expect(within(list).getAllByRole('listitem')).toHaveLength(3);
-  await user.click(screen.getByRole('button', { name: 'Начать' }));
+  await user.click(screen.getByRole('button', { name: /^Начать/ }));
   for (let n = 0; n < 3; n++) {
     await screen.findByRole('button', { name: 'Закончить' });
     const box = screen.queryByRole('textbox');
@@ -51,10 +51,10 @@ test('a word can be marked «знаю» and «подтянуть» from the topi
   await user.click(await screen.findByRole('button', { name: /σε/ }));
   await user.click(screen.getByRole('button', { name: 'Знаю' }));
   await waitFor(async () => expect((await getEvents('semyon')).map((e) => e.result)).toEqual(['known']));
-  expect(await screen.findByLabelText('σε: выучено')).toBeInTheDocument();
+  expect(await screen.findByLabelText(/^σε: выучено/)).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: /σε/ }));
   await user.click(screen.getByRole('button', { name: 'Подтянуть' }));
-  expect(await screen.findByLabelText('σε: подтянуть')).toBeInTheDocument();
+  expect(await screen.findByLabelText(/^σε: подтянуть/)).toBeInTheDocument();
 });
 
 test('«Все слова» searches by Greek and by Russian', async () => {
@@ -71,7 +71,7 @@ test('«Все слова» searches by Greek and by Russian', async () => {
 test('after an answer, the word can be marked from the feedback panel', async () => {
   const user = userEvent.setup();
   render(<App content={{ ...content, items: [items[0]] }} api={null} />);
-  await user.click(await screen.findByRole('button', { name: 'Начать' }));
+  await user.click(await screen.findByRole('button', { name: /^Начать/ }));
   await user.type(await screen.findByRole('textbox'), 'λάθος');
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
   await user.click(await screen.findByRole('button', { name: 'Подтянуть' }));

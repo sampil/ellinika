@@ -23,3 +23,10 @@ export function topicProgress(items: Item[], states: Map<string, ItemState>) {
   const levels = items.map((i) => states.get(i.id)?.level ?? 0);
   return { total: items.length, seen: levels.filter((l) => l >= 1).length, learned: levels.filter((l) => l >= 2).length };
 }
+
+/** New words of these lessons come first: the lesson with the teacher is still fresh. */
+export const FRESH_LESSON_DAYS = 7;
+
+export function freshLessons(lessons: Lesson[], now: Date): Set<string> {
+  return new Set(lessons.filter((l) => now.getTime() - Date.parse(l.added) <= FRESH_LESSON_DAYS * 864e5).map((l) => l.id));
+}
