@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { checkForUpdate, type UpdateResult } from '../pwa/update';
+import { buildLabel, checkForUpdate, type UpdateResult } from '../pwa/update';
 
 const MESSAGE: Record<UpdateResult, string> = {
   updated: 'Обновляю…',
@@ -21,6 +21,7 @@ export function UpdateButton({ check = checkForUpdate }: { check?: () => Promise
       </button>
       {state === 'busy' && <span className="update-note">Проверяю…</span>}
       {state !== 'idle' && state !== 'busy' && <span className="update-note" role="status">{MESSAGE[state]}</span>}
+      {state === 'idle' && buildLabel() && <span className="update-note">Версия от {buildLabel()}</span>}
     </div>
   );
 }
