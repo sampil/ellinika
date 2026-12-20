@@ -242,3 +242,10 @@ describe('missing word in a phrase', () => {
     expect(normalize(wordsOf(ex.phrase)[ex.gap].core)).toBe('είμαι');
   });
 });
+
+test('writing a word: other words that sound the same are known, so writing one of them is not a slip', () => {
+  const afti = word('w-afti', 'αυτή', 'она');
+  const pool = [afti, word('w-aftoi', 'αυτοί', 'они (м. р.)'), ...POOL];
+  const ex = until('type-el', afti, 3, pool);
+  expect(ex.others).toEqual(['αυτοί']);
+});

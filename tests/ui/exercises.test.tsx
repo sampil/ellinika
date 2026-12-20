@@ -18,7 +18,7 @@ test('Choose: clicking the right option reports correct', async () => {
   const options = [thalassa, POOL[1], POOL[2], POOL[3]];
   render(<Choose exercise={{ kind: 'choose-ru', item: thalassa, options }} onDone={onDone} hasVoice={false} />);
   await userEvent.click(screen.getByRole('button', { name: 'море' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'correct' })]);
 });
 
 test('Choose: clicking a wrong option reports wrong', async () => {
@@ -26,7 +26,7 @@ test('Choose: clicking a wrong option reports wrong', async () => {
   const options = [thalassa, POOL[1], POOL[2], POOL[3]];
   render(<Choose exercise={{ kind: 'choose-el', item: thalassa, options }} onDone={onDone} hasVoice={false} />);
   await userEvent.click(screen.getByRole('button', { name: 'το σπίτι' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'wrong' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'wrong' })]);
 });
 
 test('TypeGreek: no tonos reports almost', async () => {
@@ -34,7 +34,7 @@ test('TypeGreek: no tonos reports almost', async () => {
   render(<TypeGreek exercise={{ kind: 'type-el', item: thalassa }} onDone={onDone} />);
   await userEvent.type(screen.getByRole('textbox'), 'θαλασσα');
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'almost' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'almost' })]);
 });
 
 test('TypeGreek: article plus word is accepted', async () => {
@@ -42,7 +42,7 @@ test('TypeGreek: article plus word is accepted', async () => {
   render(<TypeGreek exercise={{ kind: 'type-el', item: thalassa }} onDone={onDone} />);
   await userEvent.type(screen.getByRole('textbox'), 'η θάλασσα');
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'correct' })]);
 });
 
 test('TypeGreek: a synonym that fits the prompt is right too', async () => {
@@ -51,7 +51,7 @@ test('TypeGreek: a synonym that fits the prompt is right too', async () => {
   render(<TypeGreek exercise={{ kind: 'type-el', item: kamia, accept: ['μερικές φορές'] }} onDone={onDone} />);
   await userEvent.type(screen.getByRole('textbox'), 'μερικές φορές');
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-kamia', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-kamia', result: 'correct' })]);
 });
 
 test('BuildPhrase: tiles in the right order report correct', async () => {
@@ -61,7 +61,7 @@ test('BuildPhrase: tiles in the right order report correct', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Τι' }));
   await userEvent.click(screen.getByRole('button', { name: 'κάνεις' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-ti-kaneis', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'p-ti-kaneis', result: 'correct' })]);
 });
 
 test('BuildPhrase: an extra wrong tile makes the answer wrong', async () => {
@@ -70,14 +70,14 @@ test('BuildPhrase: an extra wrong tile makes the answer wrong', async () => {
   render(<BuildPhrase exercise={{ kind: 'build-phrase', item: p, tiles: ['κάνεις', 'σπίτι', 'Τι'] }} onDone={onDone} />);
   for (const t of ['Τι', 'κάνεις', 'σπίτι']) await userEvent.click(screen.getByRole('button', { name: t }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-ti-kaneis', result: 'wrong' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'p-ti-kaneis', result: 'wrong' })]);
 });
 
 test('Article: wrong article reports wrong', async () => {
   const onDone = vi.fn();
   render(<Article exercise={{ kind: 'article', item: thalassa }} onDone={onDone} />);
   await userEvent.click(screen.getByRole('button', { name: 'το' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'wrong' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'wrong' })]);
 });
 
 test('Pairs: matching all on first try reports correct for each', async () => {
@@ -98,7 +98,7 @@ test('BuildPhrase: a phrase with a comma is built from punctuation-free tiles', 
   await userEvent.click(screen.getByRole('button', { name: 'Καλά' }));
   await userEvent.click(screen.getByRole('button', { name: 'ευχαριστώ' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-kala', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'p-kala', result: 'correct' })]);
 });
 
 // θάλασσα: θ ά λ α σ σ α — gaps at 1 (ά) and 3 (α)
@@ -109,7 +109,7 @@ test('FillLetters: the right letters in the gaps report correct', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'ά' }));
   await userEvent.click(screen.getByRole('button', { name: 'α' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'correct' })]);
 });
 
 test('FillLetters: a letter without tonos is almost, a wrong letter is wrong', async () => {
@@ -118,13 +118,13 @@ test('FillLetters: a letter without tonos is almost, a wrong letter is wrong', a
   await userEvent.click(screen.getAllByRole('button', { name: 'α' })[0]);
   await userEvent.click(screen.getAllByRole('button', { name: 'α' })[0]);
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'w-thalassa', result: 'almost' }]);
+  expect(onDone).toHaveBeenLastCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'almost' })]);
   unmount();
   render(<FillLetters exercise={{ kind: 'fill-letters', item: thalassa, gaps: [1, 3], bank: ['ά', 'α', 'ε'] }} onDone={onDone} />);
   await userEvent.click(screen.getByRole('button', { name: 'ά' }));
   await userEvent.click(screen.getByRole('button', { name: 'ε' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'w-thalassa', result: 'wrong' }]);
+  expect(onDone).toHaveBeenLastCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'wrong' })]);
 });
 
 test('FillLetters: tapping a filled gap takes the letter back', async () => {
@@ -135,7 +135,7 @@ test('FillLetters: tapping a filled gap takes the letter back', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'ά' }));
   await userEvent.click(screen.getByRole('button', { name: 'α' }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'correct' })]);
 });
 
 test('BuildWord: letters in the right order report correct', async () => {
@@ -144,7 +144,7 @@ test('BuildWord: letters in the right order report correct', async () => {
   render(<BuildWord exercise={{ kind: 'build-word', item: spiti, letters: ['ι', 'τ', 'π', 'ί', 'σ', 'ο', 'η'] }} onDone={onDone} />);
   for (const l of ['σ', 'π', 'ί', 'τ', 'ι']) await userEvent.click(screen.getByRole('button', { name: l }));
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-spiti', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-spiti', result: 'correct' })]);
 });
 
 test('FillGap: shows the phrase with a gap and reports the picked form', async () => {
@@ -153,6 +153,6 @@ test('FillGap: shows the phrase with a gap and reports the picked form', async (
   render(<FillGap exercise={{ kind: 'fill-gap', item: p, phrase: p, gap: 0, options: ['Είσαι', 'Είμαι', 'Είναι', 'Είμαστε'] }} onDone={onDone} />);
   expect(screen.getByLabelText('Фраза с пропуском').textContent).toContain('_____ από τη Ρωσία.');
   await userEvent.click(screen.getByRole('button', { name: 'Είσαι' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'p-eimai', result: 'wrong' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'p-eimai', result: 'wrong' })]);
   expect(screen.getByLabelText('Фраза с пропуском').textContent).toContain('Είμαι από τη Ρωσία.');
 });

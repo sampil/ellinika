@@ -344,3 +344,23 @@ h2.greek { font-size: 2.2rem; line-height: 1.15; font-weight: 600; }
 .toggle { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.95rem; align-self: flex-start; cursor: pointer; }
 .toggle input { width: 20px; height: 20px; accent-color: var(--sea); }
 .recall-mark { font-size: 0.8rem; margin-right: 4px; }
+
+/* ——— spelling slip ——— */
+mark.slip { background: var(--sun-soft); color: var(--sun); border-bottom: 2px solid var(--sun); border-radius: 3px; padding: 0 1px; }
+.feedback .typed { color: var(--muted); margin: 0; }
+
+/* ——— complaints ——— */
+.report-btn { font-size: 1.1rem; padding: 4px 8px; color: var(--muted); }
+.feedback .chip.report { align-self: flex-start; color: var(--muted); background: transparent; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 50; animation: rise 0.15s ease-out; }
+.sheet { width: 100%; max-width: 520px; background: var(--surface); border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; animation: slide-up 0.2s ease-out; }
+.sheet h3 { margin: 0; }
+.sheet-item { margin: 0; color: var(--muted); }
+.reasons { display: flex; flex-wrap: wrap; gap: 8px; }
+.reasons .chip { color: var(--ink); background: transparent; }
+.reasons .chip.on { color: var(--surface); background: var(--sea); border-color: var(--sea); }
+.report-comment { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
+.sheet-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.sheet-actions .primary { flex: 1; }
+.sheet-done { text-align: center; font-weight: 600; color: var(--olive); margin: 12px 0; }
+.mark-row .chip.report { color: var(--muted); background: transparent; }

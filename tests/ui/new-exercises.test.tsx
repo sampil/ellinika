@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Say } from '../../src/ui/exercises/Say';
+import { TypeGreek } from '../../src/ui/exercises/TypeGreek';
 import { Dictation } from '../../src/ui/exercises/Dictation';
 import { ListenPic } from '../../src/ui/exercises/ListenPic';
 import { Choose } from '../../src/ui/exercises/Choose';
@@ -24,7 +25,7 @@ test('Say: the answer is hidden until asked, then the learner grades themself', 
   expect(screen.getByText(/η θάλασσα/)).toBeInTheDocument();
   expect(screen.getByText(/талассотерапия/)).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'С трудом' }));
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-thalassa', result: 'almost' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'almost' })]);
 });
 
 test('Say with a picture prompt shows no Russian before the answer', () => {
@@ -40,12 +41,12 @@ test('Dictation: punctuation does not count, a missing tonos is almost', async (
   const { unmount } = render(<Dictation exercise={{ kind: 'dictation', item: p }} onDone={onDone} />);
   await userEvent.type(screen.getByRole('textbox'), 'καλά ευχαριστώ');
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'p-x', result: 'correct' }]);
+  expect(onDone).toHaveBeenLastCalledWith([expect.objectContaining({ itemId: 'p-x', result: 'correct' })]);
   unmount();
   render(<Dictation exercise={{ kind: 'dictation', item: thalassa }} onDone={onDone} />);
   await userEvent.type(screen.getByRole('textbox'), 'θαλασσα');
   await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
-  expect(onDone).toHaveBeenLastCalledWith([{ itemId: 'w-thalassa', result: 'almost' }]);
+  expect(onDone).toHaveBeenLastCalledWith([expect.objectContaining({ itemId: 'w-thalassa', result: 'almost' })]);
 });
 
 test('ListenPic: four pictures, the right one reports correct', async () => {
@@ -55,7 +56,7 @@ test('ListenPic: four pictures, the right one reports correct', async () => {
   const buttons = screen.getAllByRole('button', { name: /Картинка/ });
   expect(buttons).toHaveLength(4);
   await userEvent.click(buttons[1]);
-  expect(onDone).toHaveBeenCalledWith([{ itemId: 'w-n2', result: 'correct' }]);
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ itemId: 'w-n2', result: 'correct' })]);
 });
 
 test('pic-choose: the picture is the question, no Russian is shown', () => {
@@ -98,4 +99,32 @@ test('after «Скажи вслух» the session goes on without a feedback pan
   await user.click(screen.getByRole('button', { name: 'Вспомнил' }));
   expect(await screen.findByText('Готово!')).toBeInTheDocument();
   expect((await getEvents('semyon')).map((e) => [e.exercise, e.result])).toEqual([['say', 'correct']]);
+});
+
+test('a spelling slip: «almost», the letters written otherwise are marked, one more try at the end', async () => {
+  const user = userEvent.setup();
+  const parathyro = noun('w-parathyro', 'παράθυρο', 'окно', 'το');
+  const other = noun('w-spiti', 'σπίτι', 'дом', 'το');
+  render(<SessionScreen profileId="semyon" hasVoice={false} onExit={() => {}} exercises={[
+    { kind: 'type-el', item: parathyro, onWrong: [{ kind: 'type-el', item: parathyro }] },
+    { kind: 'type-el', item: other },
+  ]} />);
+  await user.type(screen.getByRole('textbox'), 'παράθιρο');
+  await user.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(await screen.findByText(/Вспомнил! Но пишется чуть иначе/)).toBeInTheDocument();
+  expect(screen.getByText('υ').tagName).toBe('MARK');
+  await user.click(screen.getByRole('button', { name: 'Дальше' }));
+  await user.type(await screen.findByRole('textbox'), 'σπίτι');
+  await user.click(screen.getByRole('button', { name: 'Проверить' }));
+  await user.click(await screen.findByRole('button', { name: 'Дальше' }));
+  expect(await screen.findByText('окно')).toBeInTheDocument();
+  expect((await getEvents('semyon')).map((e) => e.result)).toEqual(['almost', 'correct']);
+});
+
+test('typing another word that only sounds the same is wrong, not a slip', async () => {
+  const onDone = vi.fn();
+  render(<TypeGreek exercise={{ kind: 'type-el', item: word('w-afti', 'αυτή', 'она'), others: ['αυτοί'] }} onDone={onDone} />);
+  await userEvent.type(screen.getByRole('textbox'), 'αυτοί');
+  await userEvent.click(screen.getByRole('button', { name: 'Проверить' }));
+  expect(onDone).toHaveBeenCalledWith([expect.objectContaining({ result: 'wrong' })]);
 });

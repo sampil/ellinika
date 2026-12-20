@@ -98,3 +98,22 @@ test('broken requests get an answer, not a crash', () => {
   const g = fakeGoogle('C');
   expect(g.call({ action: 'dance', code: 'C' })).toEqual({ ok: false, error: 'bad-request' });
 });
+
+const rep = (id: string, over: Record<string, unknown> = {}) => ({
+  id, profileId: 'semyon', itemId: 'w-thalassa', where: 'type-el', reasons: ['picture', 'other'],
+  comment: 'не та картинка', context: 'w-thalassa: θάλασσα — море', at: '2026-12-20T10:00:00.000Z', deviceId: 'd1', ...over,
+});
+
+test('complaints: stored once each, listed until resolved, nothing is deleted', () => {
+  const g = fakeGoogle('C');
+  expect(g.call({ action: 'report', code: 'WRONG', reports: [rep('r1')] })).toEqual({ ok: false, error: 'bad-code' });
+  expect(g.call({ action: 'report', code: 'C', reports: [rep('r1'), rep('r2'), rep('r3', { profileId: 'stranger' })] })).toEqual({ ok: true, added: 2 });
+  expect(g.call({ action: 'report', code: 'C', reports: [rep('r1')] })).toEqual({ ok: true, added: 0 });
+  const open = g.call({ action: 'reports', code: 'C' });
+  expect(open.reports.map((r: { id: string }) => r.id)).toEqual(['r1', 'r2']);
+  expect(open.reports[0]).toMatchObject({ itemId: 'w-thalassa', reasons: 'picture, other', comment: 'не та картинка', at: '2026-12-20T10:00:00.000Z' });
+  expect(g.call({ action: 'resolve', code: 'C', ids: ['r1'], note: 'картинка заменена' })).toEqual({ ok: true, resolved: 1 });
+  expect(g.call({ action: 'reports', code: 'C' }).reports.map((r: { id: string }) => r.id)).toEqual(['r2']);
+  expect(g.sheets.get('reports')!.rows).toHaveLength(3);
+  expect(g.sheets.get('log')).toBeUndefined();
+});

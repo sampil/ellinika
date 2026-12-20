@@ -1,6 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { clear } from 'idb-keyval';
+import { addReport, getUnsentReports, type Report } from '../../src/reports/reports';
+import { syncProfile } from '../../src/sync/sync';
 import { App } from '../../src/ui/App';
 import { getPending, type ReviewEvent } from '../../src/progress/store';
 import { SyncError, type SyncApi } from '../../src/sync/api';
@@ -75,4 +77,20 @@ test('a code rejected during sync sends the user back to the code screen', async
   await user.click(screen.getByRole('button', { name: 'Семён' }));
   expect(await screen.findByLabelText('Семейный код')).toBeInTheDocument();
   expect(getFamilyCode()).toBeNull();
+});
+
+test('complaints go to the server with the sync; if the server cannot take them yet, they wait', async () => {
+  const { api, pushed } = server();
+  const got: Report[] = [];
+  let up = false;
+  const withReports: SyncApi = { ...api, report: async (_c, rs) => { if (!up) throw new SyncError('network'); got.push(...rs); } };
+  await addReport({ profileId: 'semyon', itemId: 'w-thalassa', where: 'list', reasons: ['other'], comment: 'x', context: 'c' });
+  await syncProfile(withReports, 'GOOD', 'semyon');
+  expect(got).toHaveLength(0);
+  expect(await getUnsentReports('semyon')).toHaveLength(1);
+  up = true;
+  await syncProfile(withReports, 'GOOD', 'semyon');
+  expect(got.map((r) => r.comment)).toEqual(['x']);
+  expect(await getUnsentReports('semyon')).toHaveLength(0);
+  expect(pushed).toHaveLength(0);
 });

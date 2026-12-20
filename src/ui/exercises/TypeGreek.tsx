@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { checkTyped } from '../../text/greek';
+import { bestAnswer, normalize, stripTonos } from '../../text/greek';
 import { elWithArticle, ruOf } from '../display';
 import type { ExerciseProps } from '../types';
 import { Picture } from '../Picture';
-
-const RANK = { wrong: 0, almost: 1, correct: 2 } as const;
 
 export function TypeGreek({ exercise, onDone }: ExerciseProps<'type-el'>) {
   const { item } = exercise;
   const [value, setValue] = useState('');
   const check = () => {
     // a synonym fits the Russian prompt as well (καμιά φορά / μερικές φορές — «иногда»)
-    const results = [item.el, elWithArticle(item), ...(exercise.accept ?? [])].map((t) => checkTyped(value, t));
-    onDone([{ itemId: item.id, result: results.reduce((x, y) => (RANK[y] > RANK[x] ? y : x)) }]);
+    const r = bestAnswer(value, [item.el, elWithArticle(item), ...(exercise.accept ?? [])]);
+    // another word that only sounds the same (αυτοί for «она») is a wrong word, not a slip
+    const bare = (s: string) => stripTonos(normalize(s));
+    const other = (exercise.others ?? []).some((o) => bare(o) === bare(value));
+    onDone([{ itemId: item.id, ...(other ? { result: 'wrong' as const } : r), typed: value }]);
   };
   return (
     <form

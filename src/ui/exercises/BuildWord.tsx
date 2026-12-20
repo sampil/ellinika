@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { checkTyped } from '../../text/greek';
+import { checkAnswer } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
 import { Picture } from '../Picture';
@@ -8,7 +8,8 @@ export function BuildWord({ exercise, onDone }: ExerciseProps<'build-word'>) {
   const { item, letters } = exercise;
   const [picked, setPicked] = useState<number[]>([]);
   const check = () => {
-    onDone([{ itemId: item.id, result: checkTyped(picked.map((i) => letters[i]).join(''), item.el) }]);
+    const typed = picked.map((i) => letters[i]).join('');
+    onDone([{ itemId: item.id, ...checkAnswer(typed, item.el), typed }]);
   };
   return (
     <div className="card">

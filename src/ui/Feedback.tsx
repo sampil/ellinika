@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { Mark } from '../progress/marks';
+import { useEffect, type ReactNode } from 'react';
+import { spellingDiff, type Slip } from '../text/greek';
 import { speak } from '../audio/speak';
 import type { Exercise } from '../session/exercises';
 import type { Result } from '../progress/store';
@@ -9,17 +9,15 @@ import { SpeakButton } from './SpeakButton';
 interface Props {
   exercise: Exercise;
   result: Result;
+  /** Why the answer is «almost»: only the stress, or only the spelling. */
+  slip?: Slip;
+  /** What was written. */
+  typed?: string;
   hasVoice: boolean;
   onNext: () => void;
-  /** Mark the item yourself: «знаю», «не знаю», «подтянуть». */
-  onMark?: (mark: Mark) => void;
+  /** Extra controls under the answer (the complaint button). */
+  children?: ReactNode;
 }
-
-const MARKS: { mark: Mark; label: string }[] = [
-  { mark: 'know', label: 'Знаю' },
-  { mark: 'dont-know', label: 'Не знаю' },
-  { mark: 'focus', label: 'Подтянуть' },
-];
 
 /** A short sentence showing how the word is used. */
 export function Example({ example, hasVoice }: { example: { el: string; ru: string }; hasVoice: boolean }) {
@@ -32,19 +30,38 @@ export function Example({ example, hasVoice }: { example: { el: string; ru: stri
   );
 }
 
-export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) {
-  const [marked, setMarked] = useState<Mark | null>(null);
+/** The right spelling with the letters written otherwise marked. */
+function Spelling({ typed, el }: { typed: string; el: string }) {
+  return (
+    <>
+      {spellingDiff(typed, el).map((r, i) => (r.wrong ? <mark key={i} className="slip">{r.text}</mark> : <span key={i}>{r.text}</span>))}
+    </>
+  );
+}
+
+export function Feedback({ exercise, result, slip, typed, hasVoice, onNext, children }: Props) {
   const item = 'item' in exercise ? exercise.item : null;
   // in a sentence exercise the answer is the whole phrase
   const shown = exercise.kind === 'fill-gap' ? exercise.phrase : item;
   useEffect(() => {
     if (hasVoice && shown) speak(shown.el, { queue: true });
   }, [hasVoice, shown]);
-  const title = result === 'correct' || result === 'known' ? 'Верно!' : result === 'almost' ? 'Почти!' : 'Не совсем';
+  const spelling = result === 'almost' && slip === 'spelling' && !!typed;
+  const title = result === 'correct' || result === 'known' ? 'Верно!' : spelling ? 'Вспомнил! Но пишется чуть иначе' : result === 'almost' ? 'Почти!' : 'Не совсем';
+  const article = shown && shown.type === 'word' && shown.article ? `${shown.article} ` : '';
   return (
     <div className={`feedback ${result}`} role="status">
       <h3>{title}</h3>
-      {shown && (
+      {shown && spelling && (
+        <>
+          <p className="typed">Ты написал: <span className="greek">{typed}</span></p>
+          <p>
+            Правильно: <span className="greek">{article}<Spelling typed={typed.replace(article.trim(), '').trim()} el={shown.el} /></span> — {ruOf(shown)}{' '}
+            {hasVoice && <SpeakButton text={shown.el} />}
+          </p>
+        </>
+      )}
+      {shown && !spelling && (
         <p>
           {result === 'almost' && 'Ударение: '}
           {result === 'wrong' && 'Правильно: '}
@@ -54,18 +71,7 @@ export function Feedback({ exercise, result, hasVoice, onNext, onMark }: Props) 
       )}
       {shown?.hint && result !== 'correct' && result !== 'known' && <p className="hint">💡 {shown.hint}</p>}
       {item && shown === item && item.type === 'word' && item.example && <Example example={item.example} hasVoice={hasVoice} />}
-      {item && onMark && (
-        <div className="mark-row">
-          {MARKS.map(({ mark, label }) => (
-            <button
-              key={mark} className={`chip ${marked === mark ? 'on' : ''}`} disabled={!!marked && marked !== mark}
-              onClick={() => { if (!marked) { setMarked(mark); onMark(mark); } }}
-            >
-              {marked === mark ? `✓ ${label}` : label}
-            </button>
-          ))}
-        </div>
-      )}
+      {children}
       <button className="primary" onClick={onNext} autoFocus>
         Дальше
       </button>

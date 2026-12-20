@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { getDeviceId, type ProfileId } from '../profiles/profiles';
 import { appendEvent, type Result } from '../progress/store';
-import { markItem } from '../progress/marks';
+import type { Slip } from '../text/greek';
 import type { Exercise } from '../session/exercises';
 import { Feedback } from './Feedback';
+import { ReportButton } from './Report';
 import { Article } from './exercises/Article';
 import { BuildPhrase } from './exercises/BuildPhrase';
 import { Choose } from './exercises/Choose';
@@ -56,7 +57,7 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
     exercises.map((ex) => ({ ex, retry: false })),
   );
   const [pos, setPos] = useState(0);
-  const [feedback, setFeedback] = useState<Result | null>(null);
+  const [feedback, setFeedback] = useState<{ result: Result; slip?: Slip; typed?: string } | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
 
   const current = queue[pos];
@@ -85,9 +86,15 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
       // Ошибся в повторе: ещё раз через пару заданий и в конце занятия.
       setQueue((q) => spread(q, pos, [], current.ex.onWrong!));
     }
+    const slip = results.length === 1 ? results[0].slip : undefined;
+    if (res === 'almost' && slip === 'spelling' && !check && !current.retry) {
+      // Вспомнил, но описался: ещё раз написать в конце занятия.
+      const { onWrong: _w, ...again } = current.ex;
+      setQueue((q) => spread(q, pos, [], [again as Exercise]));
+    }
     // «Скажи вслух» уже показал ответ — сразу дальше
     if (current.ex.kind === 'say') setPos(pos + 1);
-    else setFeedback(res);
+    else setFeedback({ result: res, slip, typed: results.length === 1 ? results[0].typed : undefined });
   }
 
   const next = () => {
@@ -108,11 +115,13 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
 
   const ex = current.ex;
   const key = `${pos}`;
+  const reportItem = 'item' in ex ? ex.item : ex.kind === 'pairs' ? ex.items[0] : null;
   return (
     <div className="screen session">
       <div className="topbar">
         <button className="ghost" aria-label="Закончить" onClick={onExit}>✕</button>
         <div className="progress"><div style={{ width: `${(pos / queue.length) * 100}%` }} /></div>
+        {reportItem && <ReportButton key={`r${pos}`} profileId={profileId} item={reportItem} exercise={ex} where={ex.kind} />}
       </div>
       <div className={feedback ? 'locked' : ''}>
         {ex.kind === 'intro' && <Intro key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
@@ -131,9 +140,10 @@ export function SessionScreen({ profileId, exercises, hasVoice, onExit, onMore }
         {ex.kind === 'fill-gap' && <FillGap key={key} exercise={ex} onDone={handleDone} hasVoice={hasVoice} />}
       </div>
       {feedback && <Feedback
-          exercise={ex} result={feedback} hasVoice={hasVoice} onNext={next}
-          onMark={'item' in ex ? (m) => { void markItem(profileId, ex.item.id, m); } : undefined}
-        />}
+          exercise={ex} result={feedback.result} slip={feedback.slip} typed={feedback.typed} hasVoice={hasVoice} onNext={next}
+        >
+          {reportItem && <ReportButton profileId={profileId} item={reportItem} exercise={ex} where={ex.kind} answer={feedback.typed} label="⚑ Пожаловаться" className="chip report" />}
+        </Feedback>}
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { elWithArticle, ruOf } from './display';
 import { Example } from './Feedback';
 import { useProgress } from './useProgress';
 import { getAloud } from '../profiles/settings';
+import { ReportButton } from './Report';
 import { Emoji, Picture } from './Picture';
 
 interface Props {
@@ -104,6 +105,7 @@ export function WordsScreen({ profileId, title, emoji, items, pool, hasVoice, se
                   <button className="chip" onClick={() => mark(i.id, focused ? 'unfocus' : 'focus')}>
                     {focused ? 'Не подтягивать' : 'Подтянуть'}
                   </button>
+                  <ReportButton profileId={profileId} item={i} where="list" label="⚑ Пожаловаться" className="chip report" />
                 </div>
               )}
             </li>

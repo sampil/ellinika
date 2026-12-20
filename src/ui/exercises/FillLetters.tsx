@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { lettersOf } from '../../session/exercises';
-import { checkTyped } from '../../text/greek';
+import { checkAnswer } from '../../text/greek';
 import { ruOf } from '../display';
 import type { ExerciseProps } from '../types';
 import { Picture } from '../Picture';
@@ -22,7 +22,8 @@ export function FillLetters({ exercise, onDone }: ExerciseProps<'fill-letters'>)
       const k = gaps.indexOf(i);
       return k < 0 ? c : bank[filled[k]!];
     });
-    onDone([{ itemId: item.id, result: checkTyped(word.join(''), item.el) }]);
+    const typed = word.join('');
+    onDone([{ itemId: item.id, ...checkAnswer(typed, item.el, { typos: false }), typed }]);
   };
   return (
     <div className="card">

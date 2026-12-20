@@ -1,5 +1,6 @@
 import type { ProfileId } from '../profiles/profiles';
 import type { ReviewEvent } from '../progress/store';
+import type { Report } from '../reports/reports';
 
 export class SyncError extends Error {
   constructor(public readonly kind: 'bad-code' | 'network') {
@@ -12,6 +13,8 @@ export interface SyncApi {
   checkCode(code: string): Promise<boolean>;
   push(code: string, events: ReviewEvent[]): Promise<void>;
   pull(code: string, profileId: ProfileId, since: string | null): Promise<{ events: ReviewEvent[]; cursor: string | null }>;
+  /** Send complaints; optional, so a fake api in tests may leave it out. */
+  report?(code: string, reports: Report[]): Promise<void>;
 }
 
 type Reply = { ok: true; [k: string]: unknown } | { ok: false; error: string };
@@ -54,6 +57,9 @@ export function createApi(opts: { url: string; fetch?: typeof fetch }): SyncApi 
     async pull(code, profileId, since) {
       const r = await must({ action: 'pull', code, profileId, since });
       return { events: r.events as ReviewEvent[], cursor: (r.cursor as string) ?? null };
+    },
+    async report(code, reports) {
+      await must({ action: 'report', code, reports });
     },
   };
 }

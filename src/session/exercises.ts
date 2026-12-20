@@ -22,7 +22,7 @@ type Base =
   | { kind: 'article'; item: Word }
   | { kind: 'build-phrase'; item: Phrase; tiles: string[] }
   /** accept — Greek of synonyms: the Russian prompt fits them too, so typing one is right. */
-  | { kind: 'type-el'; item: Word; accept?: string[] }
+  | { kind: 'type-el'; item: Word; accept?: string[]; /** other words that sound the same: writing one is not a slip */ others?: string[] }
   /** Word with some letters hidden; bank = hidden letters + lookalikes. gaps index lettersOf(el). */
   | { kind: 'fill-letters'; item: Word; gaps: number[]; bank: string[] }
   /** Assemble the word from its shuffled letters plus 2 lookalikes. */
@@ -262,7 +262,10 @@ function kindsFor(item: Item, skill: Skill, level: number, opts: ExerciseOpts): 
 
 function typeEl(item: Word, pool: Item[]): Exercise {
   const accept = acceptedAnswers(item, pool);
-  return accept.length ? { kind: 'type-el', item, accept } : { kind: 'type-el', item };
+  const others = pool
+    .filter((p) => p.id !== item.id && !p.retired && soundsAlike(p.el, item.el) && !accept.includes(p.el))
+    .map((p) => p.el);
+  return { kind: 'type-el', item, ...(accept.length ? { accept } : {}), ...(others.length ? { others } : {}) };
 }
 
 /** Other words with exact pictures, unlike the item's: same topic first. */

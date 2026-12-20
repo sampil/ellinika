@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { clear } from 'idb-keyval';
 import { App } from '../../src/ui/App';
 import { getEvents } from '../../src/progress/store';
+import { getReports } from '../../src/reports/reports';
 import { setCurrentProfile } from '../../src/profiles/profiles';
 import type { Topic } from '../../src/content/types';
 import { noun, word } from '../fixtures';
@@ -68,14 +69,37 @@ test('«Все слова» searches by Greek and by Russian', async () => {
   expect(within(screen.getByRole('list', { name: 'Слова' })).getByText('το σπίτι')).toBeInTheDocument();
 });
 
-test('after an answer, the word can be marked from the feedback panel', async () => {
+test('after an answer there are no own marks, but a complaint can be left', async () => {
   const user = userEvent.setup();
   render(<App content={{ ...content, items: [items[0]] }} api={null} />);
   await user.click(await screen.findByRole('button', { name: /^Начать/ }));
   await user.type(await screen.findByRole('textbox'), 'λάθος');
   await user.click(screen.getByRole('button', { name: 'Проверить' }));
-  await user.click(await screen.findByRole('button', { name: 'Подтянуть' }));
-  await waitFor(async () => expect((await getEvents('semyon')).map((e) => e.result)).toEqual(['wrong', 'focus']));
+  const panel = await screen.findByRole('status');
+  expect(within(panel).queryByRole('button', { name: 'Подтянуть' })).toBeNull();
+  expect(within(panel).queryByRole('button', { name: 'Знаю' })).toBeNull();
+  await user.click(within(panel).getByRole('button', { name: 'Пожаловаться' }));
+  const sheet = await screen.findByRole('dialog', { name: 'Пожаловаться' });
+  expect(within(sheet).getByRole('button', { name: 'Отправить' })).toBeDisabled();
+  await user.click(within(sheet).getByRole('button', { name: 'Картинка не та' }));
+  await user.type(within(sheet).getByLabelText('Комментарий'), 'тут волна, а не море');
+  await user.click(within(sheet).getByRole('button', { name: 'Отправить' }));
+  expect(await screen.findByText(/Жалоба сохранена/)).toBeInTheDocument();
+  const [r] = await getReports('semyon');
+  expect(r).toMatchObject({ itemId: 'w-thalassa', reasons: ['picture'], comment: 'тут волна, а не море', where: expect.any(String), profileId: 'semyon' });
+  expect(r.context).toContain('w-thalassa: θάλασσα — море');
+  expect((await getEvents('semyon')).map((e) => e.result)).toEqual(['wrong']);
+});
+
+test('a word in the list can be complained about', async () => {
+  const user = userEvent.setup();
+  render(<App content={content} api={null} />);
+  await user.click(await screen.findByRole('button', { name: /Предлоги/ }));
+  await user.click(await screen.findByRole('button', { name: /σε/ }));
+  await user.click(screen.getByRole('button', { name: 'Пожаловаться' }));
+  await user.click(screen.getByRole('button', { name: 'Удалить слово' }));
+  await user.click(screen.getByRole('button', { name: 'Отправить' }));
+  await waitFor(async () => expect((await getReports('semyon')).map((r) => [r.itemId, r.where, r.reasons])).toEqual([['w-se', 'list', ['remove']]]));
 });
 
 test('tapping a word in the list shows its usage example', async () => {
